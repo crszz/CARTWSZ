@@ -205,19 +205,115 @@ box-sizing: border-box;
 }
 .tgh-card-content .tgh-label {
 display:inline-block; padding:0; border-radius:0;
-font-size:.65rem; font-weight:700; letter-spacing:.1em; text-transform:uppercase;
+font-size:.75rem; font-weight:700; letter-spacing:.1em; text-transform:uppercase;
 margin-bottom:10px; width:fit-content;
 background:none; border:none;
 }
 .tgh-card-content .tgh-label--creator{color:var(--accent);}
 .tgh-card-content .tgh-label--brand{color:var(--blue);}
-.tgh-card-content h3 { font-size: clamp(1rem, 1.8cqw, 1.35rem); margin-bottom: 8px; letter-spacing:-.03em; color: var(--ink); }
-.tgh-card-content p { font-size: clamp(.74rem, 1.1cqw, .88rem); line-height: 1.5; color: var(--muted); margin:0; }
+/* +15% en tipografía de las cards de El Problema Real */
+.tgh-card-content h3 { font-size: clamp(1.15rem, 2.07cqw, 1.55rem); margin-bottom: 8px; letter-spacing:-.03em; color: var(--ink); }
+.tgh-card-content p { font-size: clamp(.85rem, 1.27cqw, 1.01rem); line-height: 1.5; color: var(--muted); margin:0; }
 .tgh-card-content strong { color: var(--ink); }
 .tgh-card-content .tgh-stat {
 display:inline-flex; align-items:center; gap:6px; margin-top:12px; padding:6px 12px;
 border-radius:10px; background:rgba(255,255,255,.05); border:1px solid rgba(255,255,255,.08);
-font-size:clamp(.65rem, .95cqw, .76rem); font-weight:700; width:fit-content; color: var(--ink);
+font-size:clamp(.75rem, 1.09cqw, .87rem); font-weight:700; width:fit-content; color: var(--ink);
+}
+/* ============================================================
+TILT STACK SCROLL ("ASÍ GANAS DINERO EN CHAZKY" - APPLE DESIGN)
+============================================================ */
+.tss-track{position:relative;width:100%}
+.tss-stage{
+position:sticky;top:0;display:flex;flex-direction:column;overflow:hidden;
+background:transparent;color:var(--ink);box-sizing:border-box;
+padding:calc(var(--nav-h) + clamp(16px,2.5vh,28px)) 0 clamp(20px,3.5vh,36px);
+}
+.tss-head{
+position:relative;z-index:5;width:calc(100% - clamp(36px,8vw,128px));max-width:1180px;margin:0 auto 18px;
+display:flex;align-items:flex-end;justify-content:space-between;gap:20px;
+}
+.tss-head-copy p{max-width:52ch;font-size:.92rem;line-height:1.65;color:var(--muted);margin:12px 0 0}
+.tss-count{
+flex:none;font-size:.78rem;font-weight:700;letter-spacing:.12em;color:var(--muted);
+display:flex;align-items:center;gap:12px;font-variant-numeric:tabular-nums;
+}
+.tss-count b{font-weight:800;color:var(--ink);font-size:1.35rem;letter-spacing:-.02em}
+.tss-rail{width:90px;height:2px;border-radius:2px;background:var(--glass-border);overflow:hidden}
+.tss-rail i{display:block;height:100%;width:100%;background:var(--accent);transform-origin:0 50%;transform:scaleX(0)}
+.tss-deck{
+position:relative;flex:1;width:calc(100% - clamp(36px,8vw,128px));max-width:1180px;
+margin:clamp(14px,3vh,32px) auto 0;min-height:0;
+}
+.tss-card{
+position:absolute;inset:0;border-radius:28px;overflow:hidden;transform-origin:50% 0;
+will-change:transform;backface-visibility:hidden;background:#0c0c0f;color:var(--ink);
+border:1px solid var(--glass-border);
+box-shadow:inset 0 1px rgba(255,255,255,.14),0 0 0 1px rgba(0,0,0,.18),0 40px 80px -30px rgba(0,0,0,.7),0 18px 40px -20px rgba(0,0,0,.5);
+}
+.tss-card>img{
+position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;display:block;
+transform:scale(1.06);filter:brightness(.72) saturate(.9);
+}
+.tss-card::before{
+content:'';position:absolute;inset:0;z-index:1;
+background:linear-gradient(90deg,rgba(8,8,12,.92) 0%,rgba(8,8,12,.68) 45%,rgba(8,8,12,.18) 80%),linear-gradient(0deg,rgba(8,8,12,.75),rgba(8,8,12,0) 50%);
+}
+.tss-shade{position:absolute;inset:0;z-index:4;background:#050507;opacity:0;pointer-events:none}
+.tss-body{
+position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;justify-content:space-between;
+padding:clamp(22px,3.4vw,44px);
+}
+.tss-top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
+.tss-num{
+font-weight:800;font-size:clamp(3.2rem,8vw,6.2rem);line-height:.85;letter-spacing:-.045em;
+color:rgba(255,255,255,.16);font-variant-numeric:tabular-nums;
+}
+.tss-kick{
+font-size:.7rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;
+padding:8px 14px;border-radius:999px;background:rgba(255,255,255,.08);
+border:1px solid var(--glass-border-hi);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+white-space:nowrap;color:var(--ink);
+}
+.tss-bottom{display:flex;align-items:flex-end;justify-content:space-between;gap:28px}
+.tss-copy{max-width:48ch}
+.tss-title{
+font-weight:700;font-size:clamp(1.75rem,3.6vw,3rem);line-height:1.05;letter-spacing:-.035em;margin:0 0 12px;
+}
+.tss-desc{font-size:clamp(.9rem,1.25vw,1.02rem);line-height:1.6;color:rgba(245,245,247,.78);margin:0 0 18px}
+.tss-tags{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+.tss-tags li{
+display:flex;align-items:center;gap:7px;font-size:.76rem;font-weight:600;
+padding:8px 13px;border-radius:999px;background:rgba(0,0,0,.4);
+border:1px solid rgba(255,255,255,.12);color:var(--ink);
+}
+.tss-tags li::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--tss-accent,var(--accent))}
+.tss-buy{flex:none;text-align:right}
+.tss-price{font-weight:800;font-size:clamp(1.6rem,3vw,2.4rem);line-height:1;letter-spacing:-.03em;color:var(--tss-accent,var(--accent))}
+.tss-note{display:block;font-size:.68rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.6);margin:8px 0 16px}
+.tss-cta{
+display:inline-flex;align-items:center;gap:8px;font-size:.86rem;font-weight:600;
+color:#0a0a0a;background:var(--tss-accent,var(--accent));padding:13px 20px;border-radius:999px;
+text-decoration:none;border:0;cursor:pointer;
+box-shadow:0 1px 0 rgba(255,255,255,.5) inset,0 10px 24px -10px var(--tss-accent,var(--accent));
+transition:transform .35s cubic-bezier(.34,1.56,.64,1),box-shadow .3s;
+}
+.tss-cta:hover{transform:translateY(-2px) scale(1.03)}
+.tss-cta:active{transform:scale(.97)}
+.tss-cta svg{transition:transform .35s cubic-bezier(.34,1.56,.64,1)}
+.tss-cta:hover svg{transform:translateX(3px)}
+@media(max-width:759px){
+.tss-stage{padding:calc(68px + 14px) 0 20px}
+.tss-head{flex-direction:column;align-items:flex-start;gap:12px;margin-bottom:10px}
+.tss-head-copy p{font-size:.84rem;margin-top:8px}
+.tss-deck{margin-top:10px}
+.tss-card{border-radius:22px}
+.tss-card::before{background:linear-gradient(0deg,rgba(6,7,12,.94) 0%,rgba(6,7,12,.68) 55%,rgba(6,7,12,.22) 100%)}
+.tss-bottom{flex-direction:column;align-items:flex-start;gap:16px}
+.tss-desc{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;margin-bottom:12px}
+.tss-buy{text-align:left;display:flex;align-items:center;gap:14px;width:100%;justify-content:space-between}
+.tss-note{margin:4px 0 0}
+.tss-cta{padding:11px 16px;font-size:.8rem}
 }
 /* ============================================================
 DOC 2: WEBGL CURVED CAROUSEL (BENEFICIOS)
@@ -245,6 +341,10 @@ box-shadow: 0 10px 30px -10px rgba(0,0,0,.7); transition: transform .35s, backgr
 }
 .clc-btn:hover { transform: translateY(-2px) scale(1.06); background: var(--glass-bg-hover); }
 .clc-btn svg { width: 18px; height: 18px; }
+/* Ocultar "Para Creadores · Desliza para explorar" en móvil */
+@media(max-width:759px){
+.clc-top { display: none !important; }
+}
 /* ============================================================
 FEATURES (Glass Cards)
 ============================================================ */
@@ -266,24 +366,33 @@ margin-bottom:24px; background:rgba(255,255,255,.04); border:1px solid var(--gla
 .feature h3{font-size:1.18rem; margin-bottom:10px; line-height:1.25; letter-spacing:-.025em;}
 .feature p{font-size:.88rem; line-height:1.65; color:var(--muted); margin:0; max-width:34ch;}
 /* ============================================================
-SIMULADOR
+SIMULADOR (MARCAS Y CREADORES)
 ============================================================ */
 .sim-layout{display:grid; grid-template-columns:1fr 1fr; gap:40px; align-items:start; margin-top:40px;}
 .sim-card, .sim-result{ background:var(--glass-bg); backdrop-filter:var(--glass-blur); border:1px solid var(--glass-border); border-radius:24px; padding:32px; box-shadow:var(--glass-shadow); }
 .sim-group{margin-bottom:28px;}
-.sim-label{display:flex;justify-content:space-between;font-size:.85rem;color:var(--muted);margin-bottom:12px;font-weight:600;}
-.sim-label strong{color:var(--blue);font-size:1.1rem;font-weight:800;}
+.sim-label{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-size:.85rem;color:var(--muted);margin-bottom:12px;font-weight:600;}
+.sim-label strong{color:var(--blue);font-size:1.1rem;font-weight:800;white-space:nowrap;font-variant-numeric:tabular-nums;}
 input[type=range]{-webkit-appearance:none;width:100%;background:transparent;height:32px;margin:0;}
 input[type=range]:focus{outline:none;}
 input[type=range]::-webkit-slider-runnable-track{width:100%;height:4px;cursor:pointer;background:rgba(255,255,255,.1);border-radius:2px;}
 input[type=range]::-webkit-slider-thumb{ height:20px;width:20px;border-radius:50%;background:var(--blue);cursor:pointer; -webkit-appearance:none;margin-top:-8px;box-shadow:0 0 12px rgba(79,122,238,.5);transition:transform .1s; }
 input[type=range]::-webkit-slider-thumb:hover{transform:scale(1.15);}
+/* Variante amarilla para el simulador de creadores */
+.sim-layout--creator .sim-label strong{color:var(--accent);}
+.sim-layout--creator .sim-result-header strong{color:var(--accent);}
+.sim-layout--creator input[type=range]::-webkit-slider-thumb{background:var(--accent);box-shadow:0 0 12px rgba(255,214,10,.5);}
+.sim-layout--creator .sim-bar{background:linear-gradient(to top,rgba(255,214,10,.2),var(--accent));}
+.sim-creator-kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px;padding-top:16px;border-top:1px solid var(--glass-border);}
+.sim-creator-kpis div{background:rgba(255,255,255,.03);border:1px solid var(--glass-border);border-radius:14px;padding:12px 10px;text-align:center;}
+.sim-creator-kpis small{display:block;font-size:.66rem;color:var(--muted);margin-bottom:4px;text-transform:uppercase;letter-spacing:.05em;}
+.sim-creator-kpis strong{font-size:.98rem;font-weight:800;color:var(--ink);font-variant-numeric:tabular-nums;}
 .sim-result-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:24px;}
 .sim-result-header h3{margin:0;font-size:1rem;color:var(--muted);font-weight:600;}
-.sim-result-header strong{color:var(--blue);font-size:1.2rem;}
+.sim-result-header strong{color:var(--blue);font-size:1.2rem;font-variant-numeric:tabular-nums;}
 .sim-chart{display:flex;align-items:flex-end;gap:4px;height:140px;margin-bottom:20px;}
 .sim-bar{flex:1;background:linear-gradient(to top,rgba(79,122,238,.2),var(--blue));border-radius:4px 4px 0 0;transition:height .3s ease;}
-.sim-total{font-size:2.4rem;font-weight:800;letter-spacing:-.04em;margin-bottom:4px;}
+.sim-total{font-size:2.4rem;font-weight:800;letter-spacing:-.04em;margin-bottom:4px;font-variant-numeric:tabular-nums;}
 .sim-total span{font-size:.9rem;font-weight:500;color:var(--muted);letter-spacing:0;}
 .sim-legend{display:flex;justify-content:space-between;font-size:.72rem;color:var(--muted);margin-bottom:20px;}
 /* ============================================================
@@ -423,18 +532,23 @@ FAQ, SINGLE CREATOR CTA, FOOTER
 .dual-cta-box input::placeholder{color:var(--muted)}
 .dual-cta-box input:focus{border-color:var(--accent);}
 /* ============================================================
-CARRUSEL COVERFLOW · FUTURAS CAMPAÑAS
+CARRUSEL COVERFLOW · FUTURAS CAMPAÑAS (RESPONSIVE OPTIMIZADO)
 ============================================================ */
-.cc-root{position:relative;isolation:isolate;margin:44px auto 0;width:100%;--cc-w:360px;outline:none}
+.cc-root{position:relative;isolation:isolate;margin:40px auto 0;width:100%;--cc-w:340px;outline:none}
 .cc-atmo{position:absolute;inset:-6% -10%;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 50% 45%,rgba(255,214,10,.08),rgba(79,122,238,.05) 40%,transparent 68%)}
-.cc-stage{position:relative;height:clamp(500px,64vh,580px);display:flex;align-items:center;justify-content:center;perspective:1100px;transform-style:preserve-3d;touch-action:pan-y;user-select:none;cursor:grab}
+.cc-stage{
+position:relative;height:clamp(460px,62vh,540px);display:flex;align-items:center;justify-content:center;
+perspective:1100px;transform-style:preserve-3d;touch-action:pan-y;user-select:none;cursor:grab;
+-webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);
+mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);
+}
 .cc-stage.is-dragging{cursor:grabbing}
 .cc-stage.is-dragging .cc-card{transition:none}
 .cc-floor{position:absolute;bottom:4px;left:50%;width:min(520px,80%);height:34px;transform:translateX(-50%);background:radial-gradient(ellipse,rgba(0,0,0,.75),transparent 70%);filter:blur(14px);pointer-events:none}
 .cc-card{
 --cc:var(--accent);--shade:0;
-position:absolute;width:var(--cc-w);aspect-ratio:4/5.1;margin:0;display:flex;flex-direction:column;overflow:hidden;text-align:left;
-border-radius:28px;border:1px solid var(--glass-border);
+position:absolute;width:var(--cc-w);height:clamp(420px,56vh,490px);margin:0;display:flex;flex-direction:column;overflow:hidden;text-align:left;
+border-radius:26px;border:1px solid var(--glass-border);
 background:linear-gradient(160deg,rgba(30,30,36,.97),rgba(12,12,15,.99));
 box-shadow:inset 0 1px rgba(255,255,255,.08),0 24px 48px rgba(0,0,0,.5);
 backface-visibility:hidden;cursor:pointer;will-change:transform;
@@ -446,20 +560,23 @@ transition:transform .7s cubic-bezier(.22,1,.36,1),opacity .5s ease,border-color
 .cc-media img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none;filter:grayscale(.4) brightness(.78) contrast(1.05);transform:scale(1.08);transition:transform 1.4s cubic-bezier(.22,1,.36,1),filter .6s}
 .cc-card[data-active] .cc-media img{transform:scale(1);filter:grayscale(.15) brightness(.9) contrast(1.05)}
 .cc-media::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,color-mix(in srgb,var(--cc) 22%,transparent) 0%,transparent 38%,#0d0d10 100%)}
-.cc-num{position:absolute;z-index:2;top:20px;left:24px;font-size:.68rem;font-weight:700;letter-spacing:.22em;color:rgba(255,255,255,.78);font-variant-numeric:tabular-nums}
-.cc-code{position:absolute;z-index:2;top:16px;right:20px;padding:5px 11px;border-radius:99px;font-size:.62rem;font-weight:800;letter-spacing:.16em;color:var(--cc);background:rgba(0,0,0,.35);border:1px solid color-mix(in srgb,var(--cc) 40%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
-.cc-body{flex:1;display:flex;flex-direction:column;padding:4px 26px 24px;min-height:0}
-.cc-kicker{font-size:.66rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--cc)}
-.cc-title{margin:10px 0;font-size:clamp(1.55rem,2.3vw,1.95rem);font-weight:700;letter-spacing:-.035em;line-height:1.05;color:var(--ink)}
-.cc-text{margin:0;max-width:31ch;font-size:.84rem;line-height:1.6;color:var(--muted)}
-.cc-foot{margin-top:auto;padding-top:16px;display:flex;align-items:flex-end;justify-content:space-between;gap:12px;border-top:1px solid var(--glass-border)}
-.cc-pay small{display:block;margin-bottom:2px;font-size:.62rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
-.cc-pay strong{font-size:1.5rem;font-weight:800;letter-spacing:-.04em;color:var(--ink)}
-.cc-pay strong span{font-size:.72rem;font-weight:500;letter-spacing:0;color:var(--muted);margin-left:4px}
-.cc-meta{margin-top:4px;font-size:.68rem;color:var(--muted)}
-.cc-go{flex:none;width:44px;height:44px;display:grid;place-items:center;border-radius:50%;color:#000;background:var(--cc);transition:transform .3s cubic-bezier(.16,1,.3,1)}
+.cc-num{position:absolute;z-index:2;top:18px;left:22px;font-size:.66rem;font-weight:700;letter-spacing:.22em;color:rgba(255,255,255,.78);font-variant-numeric:tabular-nums}
+.cc-code{position:absolute;z-index:2;top:14px;right:18px;padding:5px 11px;border-radius:99px;font-size:.6rem;font-weight:800;letter-spacing:.16em;color:var(--cc);background:rgba(0,0,0,.35);border:1px solid color-mix(in srgb,var(--cc) 40%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.cc-body{flex:1;display:flex;flex-direction:column;padding:6px 24px 22px;min-height:0}
+.cc-kicker{font-size:.65rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--cc)}
+.cc-title{margin:8px 0;font-size:clamp(1.38rem,2.1vw,1.8rem);font-weight:700;letter-spacing:-.035em;line-height:1.08;color:var(--ink)}
+.cc-text{margin:0;max-width:31ch;font-size:.84rem;line-height:1.55;color:var(--muted);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.cc-foot{margin-top:auto;padding-top:14px;display:flex;align-items:flex-end;justify-content:space-between;gap:12px;border-top:1px solid var(--glass-border)}
+.cc-pay small{display:block;margin-bottom:2px;font-size:.6rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.cc-pay strong{font-size:1.42rem;font-weight:800;letter-spacing:-.04em;color:var(--ink)}
+.cc-pay strong span{font-size:.7rem;font-weight:500;letter-spacing:0;color:var(--muted);margin-left:4px}
+.cc-meta{margin-top:4px;font-size:.66rem;color:var(--muted)}
+.cc-go{flex:none;width:42px;height:42px;display:grid;place-items:center;border-radius:50%;color:#000;background:var(--cc);transition:transform .3s cubic-bezier(.16,1,.3,1)}
 .cc-go:hover{transform:scale(1.08) rotate(-8deg)}
 .cc-go svg{width:16px;height:16px}
+.cc-dots{display:flex;justify-content:center;gap:8px;margin-top:16px}
+.cc-dot{width:8px;height:8px;border-radius:99px;background:rgba(255,255,255,.18);border:none;padding:0;cursor:pointer;transition:width .3s,background .3s}
+.cc-dot[aria-current="true"]{width:24px;background:var(--accent)}
 
 /* ============================================================
 FOOTER CINEMÁTICO (curtain reveal)
@@ -500,10 +617,10 @@ transition:background .4s,border-color .4s,box-shadow .4s,color .4s}
 @keyframes cf-heartbeat{0%,100%{transform:scale(1);filter:drop-shadow(0 0 5px rgba(232,93,93,.5))}15%,45%{transform:scale(1.2);filter:drop-shadow(0 0 10px rgba(232,93,93,.8))}30%{transform:scale(1)}}
 
 @media(max-width:759px){
-.cc-stage{height:520px}
-.cc-card{aspect-ratio:4/5.7;border-radius:22px}
-.cc-body{padding:2px 20px 20px}
-.cc-title{font-size:1.45rem}
+.cc-stage{height:440px;-webkit-mask-image:none;mask-image:none}
+.cc-card{height:410px;border-radius:22px}
+.cc-body{padding:4px 18px 18px}
+.cc-title{font-size:1.35rem}
 .cc-text{font-size:.78rem}
 .cf-center{padding-top:calc(var(--nav-h) + 90px)}
 .cf-heading{margin-bottom:30px}
@@ -513,7 +630,6 @@ transition:background .4s,border-color .4s,box-shadow .4s,color .4s}
 .cf-made{order:1}.cf-copy{order:2;text-align:center}.cf-top{order:3}
 }
 @media(max-height:640px){.cf-giant{display:none}}
-/* @media(prefers-reduced-motion:reduce) desactivado para que las animaciones funcionen siempre */
 /* En 'Pagos' el último paso ya trae 22px de margen: se compensa para igualar la escala */
 .dash-text .split-cta-bar{margin-top:calc(var(--cta-top) - 22px)}
 /* ============================================================
@@ -573,7 +689,6 @@ RESPONSIVE
 .dual-cta-box{padding:28px 20px;}
 .dual-cta-box form{flex-direction:column; position:relative;}
 }
-/* @media(prefers-reduced-motion:reduce) desactivado para mantener todas las animaciones activas */
 /* ============================================================
 AJUSTES v3 · ESPACIADO, CTAs SUTILES, RENDIMIENTO
 ============================================================ */
@@ -624,7 +739,7 @@ html.lite .cf-aurora{display:none}
 /* --- Carrusel "El problema real": controles --- */
 .tgh-controls{justify-content:flex-start}
 /* --- Tabla de ganancias --- */
-.earnings-table{margin-top:40px;border-radius:24px;overflow:hidden;background:var(--glass-bg);backdrop-filter:var(--glass-blur);-webkit-backdrop-filter:var(--glass-blur);border:1px solid var(--glass-border);box-shadow:var(--glass-shadow)}
+.earnings-table{margin-top:32px;border-radius:24px;overflow:hidden;background:var(--glass-bg);backdrop-filter:var(--glass-blur);-webkit-backdrop-filter:var(--glass-blur);border:1px solid var(--glass-border);box-shadow:var(--glass-shadow)}
 .earn-head,.earn-row{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,.9fr) minmax(0,1.1fr) 120px;column-gap:20px;align-items:center;padding-inline:clamp(20px,3vw,32px)}
 .earn-head{padding-block:16px;background:rgba(255,255,255,.02);font-size:.7rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
 .earn-row{padding-block:20px;border-top:1px solid var(--glass-border)}
@@ -721,7 +836,6 @@ INTRO PIXEL · puertas que se abren con el scroll
 .pi-door--r .pi-door__img{top:auto;bottom:0;left:0;width:100%;height:200%}
 .pi-seam{top:50%;left:0;width:100%;height:2px;transform:translateY(-1px);background:linear-gradient(to right,transparent 8%,rgba(255,214,10,.65) 50%,transparent 92%)}
 }
-/* .pi-scroll siempre visible para mostrar la animación inicial */
 /* El header aparece cuando la intro termina de abrirse */
 .chazky-header{transition:opacity .45s ease,transform .45s ease}
 body.pi-intro .chazky-header{opacity:0;transform:translateY(-14px);pointer-events:none}
@@ -767,7 +881,6 @@ BOTÓN LIQUID METAL (cromo líquido) · anillo cromado + cara negra
 /* ============================================================
    BOTONES ESTÁTICOS CON COLORES ALTERNADOS
    Negro con texto blanco / Blanco con texto negro
-   Sin animaciones de hover que cambien drásticamente
    ============================================================ */
 .lm-btn {
   transition: none !important;
@@ -780,8 +893,6 @@ BOTÓN LIQUID METAL (cromo líquido) · anillo cromado + cara negra
 .lm-btn:active {
   transform: none !important;
 }
-/* Botones impares (1, 3, 5...): NEGRO con texto BLANCO (default) */
-/* Botones pares (2, 4, 6...): BLANCO con texto NEGRO */
 .lm-btn:nth-of-type(even),
 .hero-ctas .lm-btn:nth-child(2),
 .split-cta-bar .lm-btn:nth-child(even),
@@ -812,11 +923,9 @@ BOTÓN LIQUID METAL (cromo líquido) · anillo cromado + cara negra
 .editorial-actions .lm-btn:nth-child(even):hover {
   color: #000 !important;
 }
-/* Desactivar efecto magnético en botones del footer (mantener estáticos) */
 .cf-magnetic {
   transform: none !important;
 }
-/* Desactivar la flecha animada */
 .lm-arrow {
   transition: none !important;
   transform: none !important;
@@ -829,7 +938,6 @@ BOTÓN LIQUID METAL (cromo líquido) · anillo cromado + cara negra
 <body>
 <div id="top">
 <script>
-/* ★ FIX DEPLOY: forzar scroll a top para que la intro SIEMPRE se vea al cargar */
 if('scrollRestoration' in history) history.scrollRestoration='manual';
 window.scrollTo(0,0);
 document.body.classList.add('pi-intro');
@@ -941,30 +1049,117 @@ document.body.classList.add('pi-intro');
 </div>
 </div>
 </section>
-<!-- ===================== SOLUCIÓN / FEATURES ===================== -->
-<section class="features chazky-wrap" id="como-funciona">
-<span class="section-label section-label--creator">La solución para creadores</span>
-<h2 style="max-width:22ch;margin-bottom:12px">Así ganas dinero <span class="accent">en Chazky.</span></h2>
-<p style="max-width:52ch;font-size:.92rem;line-height:1.72;color:var(--muted);margin:0 0 44px;">Negocios, eventos y marcas personales pagan para que la gente hable de ellos. Tú entras a Chazky, eliges una campaña, grabas tu video y cobras por cada vista orgánica.</p>
-<div class="feature-grid">
-<article class="feature">
-<span class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg></span>
-<h3>Tú eres quien recomienda.</h3>
-<p>La gente confía en creadores reales, no en anuncios fríos. Por eso las marcas prefieren pagarte a ti por contar su historia.</p>
-</article>
-<article class="feature">
-<span class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3zM7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"/></svg></span>
-<h3>Tu estilo, tus redes, tu ritmo.</h3>
-<p>Publicas en TikTok, Instagram Reels o YouTube Shorts. Sin guiones forzados: recomiendas a tu manera y en tu tono.</p>
-</article>
-<article class="feature">
-<span class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></span>
-<h3>Cada vista suma dinero real.</h3>
-<p>Sin importar si tienes 500 o 50.000 seguidores. Si tu video capta miradas, cobras por cada 1.000 vistas verificadas.</p>
-</article>
-</div>
-<div class="split-cta-bar">
-<a href="#unete" class="lm-btn"><span class="lm-shader" aria-hidden="true"></span><span class="lm-face" aria-hidden="true"></span><span class="lm-label">Registrarme gratis<svg class="lm-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span></a>
+<!-- ===================== SOLUCIÓN / TILT STACK SCROLL ("ASÍ GANAS DINERO EN CHAZKY") ===================== -->
+<section id="como-funciona" aria-label="Así ganas dinero en Chazky">
+<div class="tss-track" id="tssTrack" style="height:calc(100svh * 3)">
+  <div class="tss-stage" style="height:100svh" aria-roledescription="carousel" aria-label="Así ganas dinero en Chazky">
+    <header class="tss-head">
+      <div class="tss-head-copy">
+        <span class="section-label section-label--creator">La solución para creadores</span>
+        <h2 class="tss-h" id="tssHeading">Así ganas dinero <span class="accent">en Chazky.</span></h2>
+        <p>Negocios, eventos y marcas personales pagan para que la gente hable de ellos. Tú entras a Chazky, eliges una campaña, grabas tu video y cobras por cada vista orgánica.</p>
+      </div>
+      <div class="tss-count" aria-hidden="true">
+        <b id="tssCount">01</b> / 03
+        <span class="tss-rail"><i id="tssRail"></i></span>
+      </div>
+    </header>
+    <div class="tss-deck" id="tssDeck">
+      <article class="tss-card" style="z-index:1;--tss-accent:#FFD60A" aria-roledescription="slide" aria-label="01 de 03: Tú eres quien recomienda">
+        <img src="https://picsum.photos/seed/chz-sol-1/1200/800.webp" alt="Creador grabando contenido auténtico" draggable="false" loading="eager" />
+        <div class="tss-body">
+          <div class="tss-top">
+            <span class="tss-num">01</span>
+            <span class="tss-kick">Paso 01 · Autenticidad</span>
+          </div>
+          <div class="tss-bottom">
+            <div class="tss-copy">
+              <h3 class="tss-title">Tú eres quien recomienda.</h3>
+              <p class="tss-desc">La gente confía en creadores reales, no en anuncios fríos. Por eso las marcas prefieren pagarte a ti por contar su historia.</p>
+              <ul class="tss-tags">
+                <li>Contenido real</li>
+                <li>Cero pauta fría</li>
+                <li>Tu propia audiencia</li>
+              </ul>
+            </div>
+            <div class="tss-buy">
+              <div>
+                <div class="tss-price">$4.200 COP</div>
+                <span class="tss-note">Por cada 1.000 vistas</span>
+              </div>
+              <a class="tss-cta" href="#unete">
+                Registrarme gratis
+                <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </a>
+            </div>
+          </div>
+        </div>
+        <div class="tss-shade"></div>
+      </article>
+      <article class="tss-card" style="z-index:2;--tss-accent:#4F7AEE" aria-roledescription="slide" aria-label="02 de 03: Tu estilo, tus redes, tu ritmo">
+        <img src="https://picsum.photos/seed/chz-sol-2/1200/800.webp" alt="Publicando en TikTok, Reels y Shorts" draggable="false" loading="eager" />
+        <div class="tss-body">
+          <div class="tss-top">
+            <span class="tss-num">02</span>
+            <span class="tss-kick">Paso 02 · Libertad</span>
+          </div>
+          <div class="tss-bottom">
+            <div class="tss-copy">
+              <h3 class="tss-title">Tu estilo, tus redes, tu ritmo.</h3>
+              <p class="tss-desc">Publicas en TikTok, Instagram Reels o YouTube Shorts. Sin guiones forzados: recomiendas a tu manera y en tu tono.</p>
+              <ul class="tss-tags">
+                <li>TikTok</li>
+                <li>Reels</li>
+                <li>YouTube Shorts</li>
+              </ul>
+            </div>
+            <div class="tss-buy">
+              <div>
+                <div class="tss-price">Sin guiones</div>
+                <span class="tss-note">100% a tu manera</span>
+              </div>
+              <a class="tss-cta" href="#unete">
+                Elegir campaña
+                <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </a>
+            </div>
+          </div>
+        </div>
+        <div class="tss-shade"></div>
+      </article>
+      <article class="tss-card" style="z-index:3;--tss-accent:#8C63DA" aria-roledescription="slide" aria-label="03 de 03: Cada vista suma dinero real">
+        <img src="https://picsum.photos/seed/chz-sol-3/1200/800.webp" alt="Pagos semanales directos a Nequi o Daviplata" draggable="false" loading="lazy" />
+        <div class="tss-body">
+          <div class="tss-top">
+            <span class="tss-num">03</span>
+            <span class="tss-kick">Paso 03 · Monetización</span>
+          </div>
+          <div class="tss-bottom">
+            <div class="tss-copy">
+              <h3 class="tss-title">Cada vista suma dinero real.</h3>
+              <p class="tss-desc">Sin importar si tienes 500 o 50.000 seguidores. Si tu video capta miradas, cobras por cada 1.000 vistas verificadas.</p>
+              <ul class="tss-tags">
+                <li>0 seguidores mín.</li>
+                <li>Nequi / Daviplata</li>
+                <li>Pago semanal</li>
+              </ul>
+            </div>
+            <div class="tss-buy">
+              <div>
+                <div class="tss-price">Cada 7 días</div>
+                <span class="tss-note">Sin mínimo de retiro</span>
+              </div>
+              <a class="tss-cta" href="#unete">
+                Empezar a cobrar
+                <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </a>
+            </div>
+          </div>
+        </div>
+        <div class="tss-shade"></div>
+      </article>
+    </div>
+  </div>
 </div>
 </section>
 <!-- ===================== CREATORS ===================== -->
@@ -1005,12 +1200,47 @@ document.body.classList.add('pi-intro');
 </div>
 </div>
 </section>
-<!-- ===================== GANANCIAS ===================== -->
+<!-- ===================== GANANCIAS + CALCULADORA INTERACTIVA PARA CREADORES ===================== -->
 <section class="section-pad">
 <div class="chazky-wrap">
 <span class="section-label section-label--creator">Para creadores</span>
 <h2>¿Cuánto puedes <span class="accent">ganar?</span></h2>
-<p style="max-width:48ch;font-size:.92rem;line-height:1.72;color:var(--muted);margin:16px 0 0;">Estos son ejemplos reales basados en nuestro CPM de $4.200 COP por cada 1.000 vistas. No necesitas ser viral — necesitas ser constante.</p>
+<p style="max-width:48ch;font-size:.92rem;line-height:1.72;color:var(--muted);margin:16px 0 0;">Calcula tus ingresos según tu ritmo de publicación o revisa nuestros ejemplos reales basados en nuestro CPM de $4.200 COP por cada 1.000 vistas.</p>
+
+<!-- CALCULADORA INTERACTIVA PARA CREADORES (estilo simulador) -->
+<div class="sim-layout sim-layout--creator" aria-label="Calculadora de ganancias para creadores">
+  <div class="sim-card">
+    <div class="sim-group">
+      <div class="sim-label"><span>Días que subirás contenido al mes</span><strong id="cSimDaysVal">12 días</strong></div>
+      <input type="range" id="cSimDays" min="1" max="30" step="1" value="12" aria-label="Días que subirás contenido al mes">
+    </div>
+    <div class="sim-group">
+      <div class="sim-label"><span>Videos que subirás por día</span><strong id="cSimVideosVal">1 video/día</strong></div>
+      <input type="range" id="cSimVideos" min="1" max="5" step="1" value="1" aria-label="Videos que subirás por día">
+    </div>
+    <div class="sim-group" style="margin-bottom:12px;">
+      <div class="sim-label"><span>Posibles vistas por video (máx. 15.000)</span><strong id="cSimViewsVal">5.000 vistas</strong></div>
+      <input type="range" id="cSimViews" min="500" max="15000" step="500" value="5000" aria-label="Posibles vistas por video">
+    </div>
+    <div style="border-top:1px solid var(--glass-border);margin-top:20px;padding-top:20px">
+      <span style="font-size:.82rem;color:var(--muted);display:block;margin-bottom:6px">Ganancia mensual estimada</span>
+      <div class="sim-total accent" id="cSimTotalMoney">$252.000 <span>COP</span></div>
+    </div>
+    <a href="#unete" style="margin-top:24px" class="lm-btn lm-block"><span class="lm-shader" aria-hidden="true"></span><span class="lm-face" aria-hidden="true"></span><span class="lm-label">Empezar a ganar esto<svg class="lm-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span></a>
+  </div>
+  <div class="sim-result">
+    <div class="sim-result-header"><h3>Proyección de vistas</h3><strong id="cSimHeaderViews">60K vistas</strong></div>
+    <div class="sim-chart" id="cSimChart"></div>
+    <div class="sim-legend"><span>Día 1</span><span>Día 10</span><span>Día 20</span><span>Día 30</span></div>
+    <div class="sim-creator-kpis">
+      <div><small>Videos totales</small><strong id="cSimKpiVideos">12</strong></div>
+      <div><small>Vistas totales</small><strong id="cSimKpiViews">60.000</strong></div>
+      <div><small>Pago semanal prom.</small><strong id="cSimKpiWeekly">$63.000</strong></div>
+    </div>
+    <p style="font-size:.72rem;color:var(--muted);margin:14px 0 0;line-height:1.5">Calculado a $4.200 COP por cada 1.000 vistas orgánicas verificadas. Como Founding Creator (primeros 100) ganas el doble.</p>
+  </div>
+</div>
+
 <div class="earnings-table" role="table" aria-label="Ejemplos de ganancias mensuales">
 <div class="earn-head" role="row"><span role="columnheader">Escenario</span><span role="columnheader">Vistas / mes</span><span role="columnheader">Ganancia mensual</span><span role="columnheader">Dificultad</span></div>
 <div class="earn-row" role="row">
@@ -1074,7 +1304,7 @@ document.body.classList.add('pi-intro');
 <span style="font-size:.82rem;color:var(--muted);display:block;margin-bottom:6px">Visualizaciones estimadas</span>
 <div class="sim-total" id="simTotalViews">166.667 <span>vistas</span></div>
 </div>
-<a href="#unete"  style="margin-top:24px" class="lm-btn lm-block"><span class="lm-shader" aria-hidden="true"></span><span class="lm-face" aria-hidden="true"></span><span class="lm-label">Lanzar esta campaña<svg class="lm-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span></a>
+<a href="#unete" style="margin-top:24px" class="lm-btn lm-block"><span class="lm-shader" aria-hidden="true"></span><span class="lm-face" aria-hidden="true"></span><span class="lm-label">Lanzar esta campaña<svg class="lm-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span></a>
 </div>
 <div class="sim-result">
 <div class="sim-result-header"><h3>Proyección a 30 días</h3><strong id="simHeaderViews">167K</strong></div>
@@ -1088,16 +1318,17 @@ document.body.classList.add('pi-intro');
 </div>
 </div>
 </section>
-<!-- ===================== FUTURAS CAMPAÑAS (FLIGHT-CARD STYLE + CARDS LIMPIAS) ===================== -->
+<!-- ===================== FUTURAS CAMPAÑAS (CARRUSEL RESPONSIVE OPTIMIZADO) ===================== -->
 <section class="library" id="library">
 <div class="library-heading chazky-wrap">
 <span class="section-label section-label--creator">Para creadores</span>
 <h2>Futuras campañas <span class="accent">donde puedes crear.</span></h2>
 <p>Estos son los 3 tipos de campañas que encontrarás en Chazky. Elige las que más conecten con tu estilo y empieza a monetizar.</p>
+</div>
 <div class="cc-root" id="campaignCarousel" role="region" aria-roledescription="carrusel" aria-label="Tipos de campañas" tabindex="0">
   <div class="cc-atmo" aria-hidden="true"></div>
   <div class="cc-stage"><div class="cc-floor" aria-hidden="true"></div></div>
-  </div>
+  <div class="cc-dots" aria-label="Seleccionar categoría"></div>
 </div>
 <div class="gallery" id="gallery">
 <div class="gallery-tilt">
@@ -1343,7 +1574,6 @@ const stage = document.getElementById('piStage');
 const doorL = root.querySelector('.pi-door--l'), doorR = root.querySelector('.pi-door--r');
 const canvases = root.querySelectorAll('.pi-canvas');
 
-/* ---------- Escena pixel art ---------- */
 const hex = (h) => [parseInt(h.slice(1, 3), 16), parseInt(h.slice(3, 5), 16), parseInt(h.slice(5, 7), 16)];
 const BAYER = [[0, 8, 2, 10], [12, 4, 14, 6], [3, 11, 1, 9], [15, 7, 13, 5]];
 function rng(seed) { return () => { seed |= 0; seed = (seed + 0x6D2B79F5) | 0; let t = Math.imul(seed ^ (seed >>> 15), 1 | seed); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
@@ -1354,7 +1584,6 @@ function makeScene(W, H) {
   const R = (a, b) => a + Math.floor(rand() * (b - a + 1));
   const px = (x, y, col) => { x |= 0; y |= 0; if (x < 0 || y < 0 || x >= W || y >= H) return; const i = (y * W + x) * 4; d[i] = col[0]; d[i + 1] = col[1]; d[i + 2] = col[2]; d[i + 3] = 255; };
   const rect = (x, y, w, h, col) => { for (let yy = 0; yy < h; yy++) for (let xx = 0; xx < w; xx++) px(x + xx, y + yy, col); };
-  /* degradado en escalones con tramado Bayer (el sello del pixel art) */
   const ramp = (stops, t, x, y) => {
     t = Math.max(0, Math.min(1, t));
     let i = 0; while (i < stops.length - 2 && t > stops[i + 1][0]) i++;
@@ -1366,38 +1595,32 @@ function makeScene(W, H) {
   const WATER = [[0, '#1b1040'], [.5, '#0d0820'], [1, '#04030a']].map(([p, h]) => [p, hex(h)]);
 
   const horizon = Math.round(H * 0.6), base = horizon + Math.round(H * 0.04), cx = Math.round(W / 2);
-  /* cielo */
   for (let y = 0; y < horizon; y++) for (let x = 0; x < W; x++) px(x, y, ramp(SKY, y / horizon, x, y));
-  /* estrellas */
   const stars = Math.round(W * H * 0.006);
   for (let n = 0; n < stars; n++) {
     const x = R(0, W - 1), y = R(0, Math.round(horizon * 0.6)), r = rand();
     if (r < 0.06) { const col = hex('#ffffff'); px(x, y, col); px(x - 1, y, col); px(x + 1, y, col); px(x, y - 1, col); px(x, y + 1, col); }
     else px(x, y, hex(r < 0.26 ? '#ffd60a' : r < 0.42 ? '#7ea0ff' : '#cfd3ff'));
   }
-  /* sol con franjas */
   const sr = Math.round(Math.min(H * 0.22, W * 0.34)), cy = horizon - Math.round(sr * 0.1);
   for (let y = cy - sr; y <= cy + sr; y++) {
     const dy = y - cy, half = Math.floor(Math.sqrt(Math.max(0, sr * sr - dy * dy)));
     if (dy > 0 && ((dy % 6) < Math.floor((dy / sr) * 4))) continue;
     for (let x = cx - half; x <= cx + half; x++) px(x, y, ramp(SUN, (y - (cy - sr)) / (2 * sr), x, y));
   }
-  /* nubes planas */
   const cloud = (x, y, w, col) => { rect(x, y, w, 1, col); rect(x + 2, y + 1, w - 4, 1, col); rect(x - 2, y - 1, Math.max(2, w >> 1), 1, col); };
   cloud(R(2, Math.max(3, W >> 2)), R(Math.round(H * .14), Math.round(H * .26)), R(12, 24), hex('#2c1b5e'));
   cloud(R(Math.round(W * .6), W - 24), R(Math.round(H * .2), Math.round(H * .34)), R(14, 26), hex('#3b1a6b'));
   cloud(cx - R(14, 30), horizon - Math.round(sr * 1.05), R(18, 30), hex('#8a2f86'));
   cloud(cx + R(2, 16), horizon - Math.round(sr * 0.45), R(16, 28), hex('#a53a7a'));
-  /* skyline lejano */
   const far = hex('#2b1559');
   for (let x = 0; x < W;) { const w = R(4, 9), h = R(Math.round(H * .06), Math.round(H * .16)); rect(x, base - h, w, h, far); x += w + (rand() < .3 ? R(1, 2) : 0); }
-  /* skyline cercano con ventanas */
   const body = hex('#0a0714'), edge = hex('#1a0d33'), wins = [];
   const bw = Math.max(7, Math.round(H * 0.07));
   for (let x = -2; x < W;) {
     const w = R(bw, bw + 7), k = 0.5 + 0.5 * Math.abs((x + w / 2) - cx) / (W / 2);
     let h = Math.round(R(Math.round(H * .16), Math.round(H * .4)) * k);
-    if (Math.abs((x + w / 2) - cx) < sr * 0.95) h = Math.min(h, Math.round(sr * 0.55)); /* deja ver el sol en el centro */
+    if (Math.abs((x + w / 2) - cx) < sr * 0.95) h = Math.min(h, Math.round(sr * 0.55));
     const top = base - h;
     rect(x, top, w, h + 2, body); rect(x, top, 1, h, edge);
     for (let wx = x + 2; wx < x + w - 1; wx += 3) for (let wy = top + 3; wy < base - 2; wy += 4) {
@@ -1407,7 +1630,6 @@ function makeScene(W, H) {
     else if (rand() < .3 && w > 9) rect(x + 2, top - 2, w - 4, 2, body);
     x += w + (rand() < .25 ? 1 : 0);
   }
-  /* río con reflejos */
   for (let y = base; y < H; y++) for (let x = 0; x < W; x++) px(x, y, ramp(WATER, (y - base) / Math.max(1, H - base), x, y));
   for (let dy = 1; dy < sr * 1.4; dy += 2) {
     const hw = Math.round(sr * 0.6 * (1 - dy / (sr * 1.5))), y = base + dy, col = hex(dy < sr * .5 ? '#ffc21f' : dy < sr ? '#ff8a2a' : '#c2417a');
@@ -1428,7 +1650,6 @@ function build() {
   canvases.forEach((cv) => { cv.width = W; cv.height = H; cv.getContext('2d').drawImage(scene, 0, 0); });
 }
 
-/* ---------- Scroll → puertas ---------- */
 const clamp01 = (v) => v < 0 ? 0 : v > 1 ? 1 : v;
 let ticking = false, last = -1, visible = true;
 function update() {
@@ -1461,12 +1682,69 @@ update();
 </script>
 <script>
 document.addEventListener('DOMContentLoaded', () => {
-/* Detección de dispositivos modestos / ahorro de datos: se aligeran efectos sin quitar animaciones */
 const navg = navigator;
 const lite = !!(navg.connection?.saveData || (navg.deviceMemory && navg.deviceMemory <= 4) || (navg.hardwareConcurrency && navg.hardwareConcurrency <= 4));
 if (lite) document.documentElement.classList.add('lite');
+const formatCOP = (n) => '$' + Math.round(n).toLocaleString('es-CO');
+const formatK = (n) => n >= 1e6 ? (n / 1e6).toFixed(1).replace('.0', '') + 'M' : n >= 1e3 ? Math.round(n / 1e3) + 'K' : n;
+
 /* ============================================================
-1. SIMULADOR LÓGICA
+1A. CALCULADORA INTERACTIVA PARA CREADORES (¿CUÁNTO PUEDES GANAR?)
+============================================================ */
+const cSimDays = document.getElementById('cSimDays');
+const cSimVideos = document.getElementById('cSimVideos');
+const cSimViews = document.getElementById('cSimViews');
+const cSimDaysVal = document.getElementById('cSimDaysVal');
+const cSimVideosVal = document.getElementById('cSimVideosVal');
+const cSimViewsVal = document.getElementById('cSimViewsVal');
+const cSimTotalMoney = document.getElementById('cSimTotalMoney');
+const cSimHeaderViews = document.getElementById('cSimHeaderViews');
+const cSimKpiVideos = document.getElementById('cSimKpiVideos');
+const cSimKpiViews = document.getElementById('cSimKpiViews');
+const cSimKpiWeekly = document.getElementById('cSimKpiWeekly');
+const cSimChart = document.getElementById('cSimChart');
+
+if (cSimChart && cSimDays && cSimVideos && cSimViews) {
+  for (let i = 0; i < 30; i++) {
+    const bar = document.createElement('div');
+    bar.className = 'sim-bar';
+    bar.style.height = '0%';
+    cSimChart.appendChild(bar);
+  }
+  const cBars = cSimChart.querySelectorAll('.sim-bar');
+  const updateCreatorCalc = () => {
+    const days = parseInt(cSimDays.value, 10);
+    const vpd = parseInt(cSimVideos.value, 10);
+    const vpvid = Math.min(15000, parseInt(cSimViews.value, 10));
+    const totalVideos = days * vpd;
+    const totalViews = totalVideos * vpvid;
+    const totalMoney = Math.round((totalViews / 1000) * 4200);
+    const weeklyMoney = Math.round(totalMoney / 4);
+
+    cSimDaysVal.textContent = days + (days === 1 ? ' día' : ' días');
+    cSimVideosVal.textContent = vpd + (vpd === 1 ? ' video/día' : ' videos/día');
+    cSimViewsVal.textContent = vpvid.toLocaleString('es-CO') + ' vistas';
+    cSimTotalMoney.firstChild.textContent = formatCOP(totalMoney) + ' ';
+    cSimHeaderViews.textContent = formatK(totalViews) + ' vistas';
+    cSimKpiVideos.textContent = totalVideos.toLocaleString('es-CO');
+    cSimKpiViews.textContent = totalViews.toLocaleString('es-CO');
+    cSimKpiWeekly.textContent = formatCOP(weeklyMoney);
+
+    cBars.forEach((bar, i) => {
+      const p = (i + 1) / 30;
+      const activeFactor = i < days ? 1 : 0.25;
+      bar.style.height = `${Math.max(5, Math.pow(p, 1.35) * 100 * activeFactor)}%`;
+      bar.style.opacity = i < days ? '1' : '0.35';
+    });
+  };
+  cSimDays.addEventListener('input', updateCreatorCalc);
+  cSimVideos.addEventListener('input', updateCreatorCalc);
+  cSimViews.addEventListener('input', updateCreatorCalc);
+  updateCreatorCalc();
+}
+
+/* ============================================================
+1B. SIMULADOR LÓGICA (PARA MARCAS)
 ============================================================ */
 const simBudget = document.getElementById('simBudget');
 const simCpm = document.getElementById('simCpm');
@@ -1480,8 +1758,6 @@ for (let i = 0; i < 30; i++) {
 const bar = document.createElement('div'); bar.className = 'sim-bar'; bar.style.height = '0%'; simChart.appendChild(bar);
 }
 const bars = simChart.querySelectorAll('.sim-bar');
-const formatCOP = (n) => '$' + Math.round(n).toLocaleString('es-CO');
-const formatK = (n) => n >= 1e6 ? (n / 1e6).toFixed(1).replace('.0', '') + 'M' : n >= 1e3 ? Math.round(n / 1e3) + 'K' : n;
 const update = () => {
 const b = parseInt(simBudget.value), c = parseInt(simCpm.value);
 const total = Math.round((b / c) * 1000);
@@ -1513,7 +1789,6 @@ setTimeout(() => btn.innerHTML = orig, 2600);
 });
 /* ============================================================
 3. DOC 1: TILTED GRID SCROLLABLE (EL PROBLEMA REAL)
-Dirección corregida + auto-rotación lenta + pausa de 10s al mover
 ============================================================ */
 const SLICES = (window.innerWidth < 760 || lite) ? 10 : 16;
 const CAMERA = 1.6;
@@ -1581,8 +1856,8 @@ stat: "⚡ Solo quedan 73 cupos"
 const n = problemCards.length;
 let tghPos = 0, tghTarget = 0, tghDragging = false, tghDragX = 0, tghDragPos = 0, tghRaf = null;
 let tghAutoActive = true, tghResumeTimer = null, lastTickTime = 0, tghVisible = true;
-const TGH_DWELL = 3000;      // la card se queda quieta 3 s en el centro antes de pasar a la siguiente
-const TGH_PAUSE_MS = 10000;  // 10 segundos de pausa tras interacción del usuario
+const TGH_DWELL = 3000;
+const TGH_PAUSE_MS = 10000;
 let curLayout = { pitch: 35, unit: 10, limit: 70, radius: '50cqw' };
 let tileEls = [];
 const tghCountEl = document.getElementById('tghCount');
@@ -1599,7 +1874,6 @@ tileEls.forEach((el, i) => {
 let d = i - tghPos;
 d = ((d % n) + n) % n;
 if (d > n / 2) d -= n;
-// Negamos d para que d > 0 quede a la derecha y el avance siga la dirección natural
 const deg = -d * pitch;
 if (Math.abs(deg) > limit + 10) {
 el.style.visibility = 'hidden';
@@ -1633,11 +1907,11 @@ const dt = lastTickTime ? Math.min(0.05, (now - lastTickTime) / 1000) : 0.016;
 lastTickTime = now;
 if (!tghDragging) {
 const diff = tghTarget - tghPos;
-tghPos += diff * (1 - Math.pow(0.89, dt * 60)); /* suavizado independiente de los fps */
+tghPos += diff * (1 - Math.pow(0.89, dt * 60));
 if (Math.abs(diff) < 0.001) {
 tghPos = tghTarget;
 renderTransforms();
-scheduleAdvance(TGH_DWELL); /* llegó al centro: espera 3 s y avanza */
+scheduleAdvance(TGH_DWELL);
 return;
 }
 }
@@ -1803,7 +2077,7 @@ img.src = s.image; return entry;
 resize(); window.addEventListener('resize', resize);
 const top = document.createElement('div'); top.className = 'clc-top'; top.innerHTML = `<b>Para Creadores</b><span>Desliza para explorar</span>`; carouselContainer.appendChild(top);
 const copy = document.createElement('div'); copy.className = 'clc-copy'; carouselContainer.appendChild(copy);
-const ctl = document.createElement('div'); ctl.className = 'clc-ctl'; ctl.innerHTML = `<span class="clc-count">01 <i>/ 0${slides.length}</i></span><span class="clc-bar"><span style="transform:scaleX(${1/slides.length})"></span></span><div class="clc-btns"><button class="clc-btn clc-prev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M15 5l-7 7 7 7"/></svg></button><button class="clc-btn clc-next"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 5l7 7-7 7"/></svg></button></div>`; carouselContainer.appendChild(ctl);
+const ctl = document.createElement('div'); ctl.className = 'clc-ctl'; ctl.innerHTML = `<span class="clc-count">01 <i>/ 0${slides.length}</i></span><span class="clc-bar"><span style="transform:scaleX(${1/slides.length})"></span></span><div class="clc-btns"><button class="clc-btn clc-prev" aria-label="Anterior beneficio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M15 5l-7 7 7 7"/></svg></button><button class="clc-btn clc-next" aria-label="Siguiente beneficio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 5l7 7-7 7"/></svg></button></div>`; carouselContainer.appendChild(ctl);
 ctl.querySelector('.clc-prev').onclick = () => { target = Math.round(target) - 1; kick(); };
 ctl.querySelector('.clc-next').onclick = () => { target = Math.round(target) + 1; kick(); };
 let cg = null;
@@ -1875,10 +2149,9 @@ if (settled || !inView || document.hidden) { raf = null; lastFrame = 0; } else r
 setupWebGL();
 }
 /* ============================================================
-6. CARRUSEL COVERFLOW · FUTURAS CAMPAÑAS (+ botón volver arriba)
+6. CARRUSEL COVERFLOW · FUTURAS CAMPAÑAS (RESPONSIVE OPTIMIZADO)
 ============================================================ */
 document.getElementById('cfTop')?.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
-/* El footer es fixed (siempre "pintado" tras la cortina): sus animaciones solo corren cuando se ve */
 const cfWrapEl = document.getElementById('cfWrap'), cfFooterEl = document.querySelector('.cf-footer');
 if (cfWrapEl && cfFooterEl && 'IntersectionObserver' in window) {
   new IntersectionObserver(([en]) => cfFooterEl.classList.toggle('is-live', en.isIntersecting), { rootMargin: '150px' }).observe(cfWrapEl);
@@ -1888,6 +2161,7 @@ if (cfWrapEl && cfFooterEl && 'IntersectionObserver' in window) {
   const root = document.getElementById('campaignCarousel');
   if (!root) return;
   const stage = root.querySelector('.cc-stage');
+  const dotsEl = root.querySelector('.cc-dots');
   const items = [
     { n: '01', code: 'EVT', color: '#FFD60A', kicker: 'Categoría 01', title: 'Eventos y conciertos',
       text: 'Sé la voz que llena la boletería. Cuenta lo que se vive antes, durante y después.',
@@ -1900,14 +2174,31 @@ if (cfWrapEl && cfFooterEl && 'IntersectionObserver' in window) {
       pay: '$4.2K', meta: 'Todas las redes', img: 'https://picsum.photos/seed/indie-artist/720/360.webp' }
   ];
   const N = items.length;
-  const INTERVAL = 5000;   /* avanza sola cada 5 s */
-  const PAUSE = 15000;     /* si el usuario lo toca, se detiene 15 s */
+  const INTERVAL = 5000;
+  const PAUSE = 15000;
   const before = Math.min(2, Math.floor((N - 1) / 2)), after = Math.min(2, Math.ceil((N - 1) / 2));
   const reduced = false;
   const wrap = (v) => ((v % N) + N) % N;
   const cards = new Map();
   let index = 0, drag = 0, dragging = false, visible = true, resumeAt = 0;
   let step = 280, timer = null, suppressUntil = 0, gesture = null;
+
+  if (dotsEl) {
+    items.forEach((it, i) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'cc-dot';
+      b.setAttribute('aria-label', `Ver ${it.title}`);
+      b.addEventListener('click', () => select(i));
+      dotsEl.appendChild(b);
+    });
+  }
+
+  const updateDots = () => {
+    if (!dotsEl) return;
+    const active = wrap(index);
+    dotsEl.querySelectorAll('.cc-dot').forEach((d, i) => d.setAttribute('aria-current', String(i === active)));
+  };
 
   const make = (it, slot) => {
     const el = document.createElement('article');
@@ -1933,7 +2224,9 @@ if (cfWrapEl && cfFooterEl && 'IntersectionObserver' in window) {
 
   const place = (el, slot) => {
     const d = slot - index, o = d + drag, a = Math.abs(o), hide = d < -before || d > after, active = slot === index;
-    el.style.transform = `translate3d(${o * step}px,0,${-Math.min(a, 3) * 130}px) rotateY(${-Math.max(-42, Math.min(42, o * 30))}deg) scale(${1 - Math.min(a, 3) * 0.08})`;
+    const zOffset = stage.clientWidth < 640 ? 90 : 130;
+    const rotMax = stage.clientWidth < 640 ? 24 : 38;
+    el.style.transform = `translate3d(${o * step}px,0,${-Math.min(a, 3) * zOffset}px) rotateY(${-Math.max(-rotMax, Math.min(rotMax, o * 28))}deg) scale(${1 - Math.min(a, 3) * 0.08})`;
     el.style.opacity = hide ? 0 : 1;
     el.style.zIndex = 10 - Math.abs(d);
     el.style.pointerEvents = hide ? 'none' : '';
@@ -1954,20 +2247,21 @@ if (cfWrapEl && cfFooterEl && 'IntersectionObserver' in window) {
       place(el, s);
       if (fresh) stage.appendChild(el);
     });
+    updateDots();
   };
 
   const measure = () => {
     const sw = stage.clientWidth;
     let w, f;
-    if (sw >= 900) { w = Math.min(380, sw * 0.34); f = 1.02; }        /* escritorio: las cards no se pisan */
-    else if (sw >= 640) { w = Math.min(340, sw * 0.4); f = 0.95; }    /* tablet */
-    else { w = Math.min(340, sw * 0.72); f = 0.8; }                   /* móvil: se asoman las laterales */
+    if (sw >= 1024) { w = Math.min(350, sw * 0.28); f = 1.08; }
+    else if (sw >= 760) { w = Math.min(320, sw * 0.36); f = 0.96; }
+    else if (sw >= 540) { w = Math.min(310, sw * 0.56); f = 0.85; }
+    else { w = Math.min(300, sw * 0.78); f = 0.82; }
     root.style.setProperty('--cc-w', w + 'px');
     step = w * f;
     layout();
   };
 
-  /* Autoplay: cada 5 s; tras cualquier interacción espera 15 s antes de retomar */
   const running = () => !reduced && !dragging && visible && !document.hidden;
   const schedule = () => {
     clearTimeout(timer);
@@ -1994,8 +2288,6 @@ if (cfWrapEl && cfFooterEl && 'IntersectionObserver' in window) {
     if (slot !== index) { e.preventDefault(); select(slot); }
   });
 
-  /* Arrastre con bloqueo de eje: si la intención es vertical, la página scrollea normal;
-     solo se arrastra el carrusel cuando el gesto es claramente horizontal. */
   stage.addEventListener('pointerdown', (e) => {
     if (!e.isPrimary || (e.pointerType === 'mouse' && e.button !== 0)) return;
     gesture = { x: e.clientX, y: e.clientY, t: performance.now(), h: false };
@@ -2036,9 +2328,8 @@ if (cfWrapEl && cfFooterEl && 'IntersectionObserver' in window) {
 })();
 
 /* ============================================================
-5. GSAP ANIMATIONS
+5. GSAP ANIMATIONS (+ TILT STACK SCROLL PARA "ASÍ GANAS DINERO")
 ============================================================ */
-/* GSAP safety: si aún no cargó, reintenta hasta 20 veces (2 s total) */
 function initGSAP(attempt) {
 if (typeof gsap === 'undefined') {
   if (attempt < 20) { setTimeout(() => initGSAP(attempt + 1), 100); return; }
@@ -2047,8 +2338,65 @@ if (typeof gsap === 'undefined') {
   return;
 }
 gsap.registerPlugin(ScrollTrigger);
-ScrollTrigger.config({ ignoreMobileResize: true }); /* evita saltos cuando la barra del navegador móvil sube/baja */
+ScrollTrigger.config({ ignoreMobileResize: true });
 if (window.MotionPathPlugin) gsap.registerPlugin(MotionPathPlugin);
+
+/* --- TILT STACK SCROLL ("Así ganas dinero en Chazky") --- */
+const tssTrack = document.getElementById('tssTrack');
+if (tssTrack) {
+  const tssCards = Array.from(tssTrack.querySelectorAll('.tss-card'));
+  const tssShades = tssCards.map(c => c.querySelector('.tss-shade'));
+  const tssCountEl = document.getElementById('tssCount');
+  const tssRailEl = document.getElementById('tssRail');
+  const n = tssCards.length;
+  const clamp = (v, a, b) => (v < a ? a : v > b ? b : v);
+  const easeOut = (t) => 1 - Math.pow(1 - t, 3);
+  const pad2 = (num) => (num < 10 ? '0' : '') + num;
+  const pose = (p, i) => {
+    const enter = i === 0 ? 1 : clamp(p - (i - 1), 0, 1);
+    const depth = clamp(p - i, 0, 3);
+    const e = easeOut(enter);
+    return {
+      y: (1 - e) * 130 - depth * 3.2,
+      scale: (1 - depth * 0.07) * (0.9 + 0.1 * e),
+      rx: (1 - e) * 22 - depth * 9,
+      rz: (1 - e) * (i % 2 ? 5 : -5),
+      shade: Math.min(depth, 2) * 0.34,
+      opacity: depth > 2.6 ? clamp((3 - depth) / 0.4, 0, 1) : 1,
+    };
+  };
+  const toTransform = (q) =>
+    `translate3d(0,${q.y.toFixed(3)}%,0) perspective(1400px) rotateX(${q.rx.toFixed(3)}deg) rotateZ(${q.rz.toFixed(3)}deg) scale(${q.scale.toFixed(4)})`;
+
+  let tssP = 0, tssLast = -1;
+  const paintTSS = () => {
+    for (let i = 0; i < n; i++) {
+      const q = pose(tssP, i);
+      tssCards[i].style.transform = toTransform(q);
+      tssCards[i].style.opacity = String(q.opacity);
+      if (tssShades[i]) tssShades[i].style.opacity = String(q.shade);
+    }
+    const idx = Math.round(tssP);
+    if (idx !== tssLast && tssCountEl) {
+      tssLast = idx;
+      tssCountEl.textContent = pad2(idx + 1);
+    }
+    if (tssRailEl) tssRailEl.style.transform = `scaleX(${(n > 1 ? tssP / (n - 1) : 1).toFixed(4)})`;
+  };
+
+  ScrollTrigger.create({
+    trigger: tssTrack,
+    start: 'top top',
+    end: 'bottom bottom',
+    onUpdate: (self) => {
+      tssP = self.progress * Math.max(n - 1, 0);
+      paintTSS();
+    },
+    snap: n > 1 ? { snapTo: 1 / (n - 1), duration: { min: 0.25, max: 0.65 }, delay: 0.08, ease: 'power2.inOut' } : undefined,
+  });
+  paintTSS();
+}
+
 const counter = { v: 319386 };
 const counterEl = document.getElementById('counter-num');
 gsap.to(counter, {
@@ -2069,7 +2417,6 @@ tracks.forEach((t, i) => {
 tl.fromTo(t, { yPercent: i === 1 ? -24 : -3 }, { yPercent: i === 1 ? -4 : -25, duration: 1 }, 0);
 });
 }
-/* Helper confiable con IntersectionObserver para que ningún bloque quede invisible en móvil/deploy */
 const revealOnView = (triggerEl, targets, fromVars, toVars) => {
   const els = Array.from(targets);
   if (!triggerEl || !els.length) return;
@@ -2167,8 +2514,8 @@ const ro = new ResizeObserver(measure); gtracks.forEach(t => ro.observe(t.group)
 const io = new IntersectionObserver(([entry]) => { gsap.ticker.remove(tick); if (entry.isIntersecting) gsap.ticker.add(tick); });
 io.observe(gallery);
 }
-revealOnView(document.querySelector('.sim-card'), document.querySelectorAll('.sim-card'), { y: 40, opacity: 0 }, { y: 0, opacity: 1, duration: 0.8 });
-revealOnView(document.querySelector('.sim-result'), document.querySelectorAll('.sim-result'), { y: 40, opacity: 0 }, { y: 0, opacity: 1, duration: 0.8, delay: 0.15 });
+gsap.utils.toArray('.sim-card').forEach(el => revealOnView(el, [el], { y: 40, opacity: 0 }, { y: 0, opacity: 1, duration: 0.8 }));
+gsap.utils.toArray('.sim-result').forEach(el => revealOnView(el, [el], { y: 40, opacity: 0 }, { y: 0, opacity: 1, duration: 0.8, delay: 0.15 }));
 revealOnView(document.querySelector('.pay-card'), document.querySelectorAll('.pay-card'), { y: 40, opacity: 0, scale: 0.97 }, { y: 0, opacity: 1, scale: 1, duration: 0.9 });
 revealOnView(document.querySelector('.dash-layout'), document.querySelectorAll('.dash-step'), { x: -30, opacity: 0 }, { x: 0, opacity: 1, stagger: 0.15, duration: 0.7 });
 const editorTl = gsap.timeline({
@@ -2239,7 +2586,7 @@ const bar = document.createElement('i'); bar.style.height = h + 'px'; waveform.a
 }
 revealOnView(document.querySelector('.creator-cta-wrap'), document.querySelectorAll('.dual-cta-box'), { y: 30, opacity: 0 }, { y: 0, opacity: 1, stagger: 0.15, duration: 0.6 });
 /* ============================================================
-7. FOOTER CINEMÁTICO: parallax del texto gigante + reveal + botones magnéticos
+7. FOOTER CINEMÁTICO: parallax del texto gigante + reveal
 ============================================================ */
 const cfWrap = document.getElementById('cfWrap');
 if (cfWrap) {
@@ -2252,29 +2599,13 @@ if (cfWrap) {
     { y: 50, opacity: 0 },
     { y: 0, opacity: 1, stagger: 0.15, ease: 'power3.out',
       scrollTrigger: { trigger: cfWrap, start: 'top 40%', end: 'bottom bottom', scrub: 1 } });
-
-  /* Efecto magnético desactivado — botones estáticos por diseño */
-  /*
-  if (matchMedia('(hover: hover)').matches) {
-    document.querySelectorAll('.cf-magnetic').forEach((el) => {
-      el.addEventListener('mousemove', (e) => {
-        const r = el.getBoundingClientRect();
-        const x = e.clientX - r.left - r.width / 2, y = e.clientY - r.top - r.height / 2;
-        gsap.to(el, { x: x * 0.4, y: y * 0.4, rotationX: -y * 0.15, rotationY: x * 0.15, scale: 1.05, transformPerspective: 600, ease: 'power2.out', duration: 0.4 });
-      });
-      el.addEventListener('mouseleave', () => {
-        gsap.to(el, { x: 0, y: 0, rotationX: 0, rotationY: 0, scale: 1, ease: 'elastic.out(1, 0.3)', duration: 1.2 });
-      });
-    });
-  }
-  */
 }
 if (document.fonts?.ready) document.fonts.ready.then(() => ScrollTrigger.refresh());
 window.addEventListener('load', () => ScrollTrigger.refresh());
 setTimeout(() => ScrollTrigger.refresh(), 500);
 const faqEl = document.getElementById('faq');
 if (faqEl) new IntersectionObserver((en, o) => { if (en[0].isIntersecting) { requestAnimationFrame(() => ScrollTrigger.refresh()); o.disconnect(); } }, { rootMargin: '300px' }).observe(faqEl);
-} /* cierre de initGSAP */
+}
 initGSAP(0);
 });
 </script>
