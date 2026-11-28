@@ -221,30 +221,31 @@ border-radius:10px; background:rgba(255,255,255,.05); border:1px solid rgba(255,
 font-size:clamp(.75rem, 1.09cqw, .87rem); font-weight:700; width:fit-content; color: var(--ink);
 }
 /* ============================================================
-TILT STACK SCROLL ("ASÍ GANAS DINERO EN CHAZKY" - APPLE DESIGN)
+TILT STACK DECK ("ASÍ GANAS DINERO EN CHAZKY" - APPLE DESIGN)
+Transición instantánea al deslizar o pulsar controles (sin scroll-jacking)
 ============================================================ */
-.tss-track{position:relative;width:100%}
-.tss-stage{
-position:sticky;top:0;display:flex;flex-direction:column;overflow:hidden;
-background:transparent;color:var(--ink);box-sizing:border-box;
-padding:calc(var(--nav-h) + clamp(16px,2.5vh,28px)) 0 clamp(20px,3.5vh,36px);
-}
+.tss-section{padding-block:var(--sec-y);position:relative;overflow:clip}
 .tss-head{
-position:relative;z-index:5;width:calc(100% - clamp(36px,8vw,128px));max-width:1180px;margin:0 auto 18px;
-display:flex;align-items:flex-end;justify-content:space-between;gap:20px;
+width:100%;margin:0 auto 28px;
+display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap;
 }
 .tss-head-copy p{max-width:52ch;font-size:.92rem;line-height:1.65;color:var(--muted);margin:12px 0 0}
+.tss-controls{
+display:flex;align-items:center;gap:16px;flex:none;
+}
 .tss-count{
 flex:none;font-size:.78rem;font-weight:700;letter-spacing:.12em;color:var(--muted);
 display:flex;align-items:center;gap:12px;font-variant-numeric:tabular-nums;
 }
 .tss-count b{font-weight:800;color:var(--ink);font-size:1.35rem;letter-spacing:-.02em}
-.tss-rail{width:90px;height:2px;border-radius:2px;background:var(--glass-border);overflow:hidden}
-.tss-rail i{display:block;height:100%;width:100%;background:var(--accent);transform-origin:0 50%;transform:scaleX(0)}
+.tss-rail{width:84px;height:2px;border-radius:2px;background:var(--glass-border);overflow:hidden}
+.tss-rail i{display:block;height:100%;width:100%;background:var(--accent);transform-origin:0 50%;transform:scaleX(0.3333);transition:transform .45s cubic-bezier(.22,1,.36,1)}
+.tss-nav{display:inline-flex;align-items:center;gap:10px}
 .tss-deck{
-position:relative;flex:1;width:calc(100% - clamp(36px,8vw,128px));max-width:1180px;
-margin:clamp(14px,3vh,32px) auto 0;min-height:0;
+position:relative;width:100%;height:clamp(420px,56vh,520px);
+margin:0 auto;cursor:grab;touch-action:pan-y;user-select:none;
 }
+.tss-deck:active{cursor:grabbing}
 .tss-card{
 position:absolute;inset:0;border-radius:28px;overflow:hidden;transform-origin:50% 0;
 will-change:transform;backface-visibility:hidden;background:#0c0c0f;color:var(--ink);
@@ -253,7 +254,7 @@ box-shadow:inset 0 1px rgba(255,255,255,.14),0 0 0 1px rgba(0,0,0,.18),0 40px 80
 }
 .tss-card>img{
 position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;display:block;
-transform:scale(1.06);filter:brightness(.72) saturate(.9);
+transform:scale(1.06);filter:brightness(.72) saturate(.9);pointer-events:none;
 }
 .tss-card::before{
 content:'';position:absolute;inset:0;z-index:1;
@@ -303,10 +304,10 @@ transition:transform .35s cubic-bezier(.34,1.56,.64,1),box-shadow .3s;
 .tss-cta svg{transition:transform .35s cubic-bezier(.34,1.56,.64,1)}
 .tss-cta:hover svg{transform:translateX(3px)}
 @media(max-width:759px){
-.tss-stage{padding:calc(68px + 14px) 0 20px}
-.tss-head{flex-direction:column;align-items:flex-start;gap:12px;margin-bottom:10px}
-.tss-head-copy p{font-size:.84rem;margin-top:8px}
-.tss-deck{margin-top:10px}
+.tss-head{flex-direction:column;align-items:flex-start;gap:16px;margin-bottom:20px}
+.tss-head-copy p{font-size:.86rem;margin-top:8px}
+.tss-controls{width:100%;justify-content:space-between}
+.tss-deck{height:430px}
 .tss-card{border-radius:22px}
 .tss-card::before{background:linear-gradient(0deg,rgba(6,7,12,.94) 0%,rgba(6,7,12,.68) 55%,rgba(6,7,12,.22) 100%)}
 .tss-bottom{flex-direction:column;align-items:flex-start;gap:16px}
@@ -804,8 +805,8 @@ html.lite .cf-aurora{display:none}
 /* ============================================================
 INTRO PIXEL · puertas que se abren con el scroll
 ============================================================ */
-.pi-scroll{position:relative;height:250vh;height:250svh;margin-bottom:-30vh;margin-bottom:-30svh}
-.pi-stage{position:sticky;position:-webkit-sticky;top:0;height:100vh;height:100svh;overflow:hidden;isolation:isolate;background:#000}
+.pi-scroll{position:relative;height:220vh;height:220dvh;margin-bottom:-25vh;margin-bottom:-25dvh}
+.pi-stage{position:sticky;position:-webkit-sticky;top:0;width:100%;height:100vh;height:100dvh;overflow:hidden;isolation:isolate;background:#04050d}
 .pi-content{position:absolute;inset:0;z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center;background:radial-gradient(ellipse 52% 36% at 50% 46%,rgba(255,214,10,.08),transparent 72%),radial-gradient(ellipse 80% 46% at 50% 100%,rgba(79,122,238,.08),transparent 72%),radial-gradient(ellipse 80% 60% at 50% 40%,#0d0d10 0%,#000 100%)}
 .pi-eyebrow{display:inline-flex;align-items:center;gap:14px;margin:0 0 1.3rem;font-size:.7rem;font-weight:500;letter-spacing:.38em;text-transform:uppercase;color:var(--muted);opacity:var(--pi-e,0);transform:translateY(calc((1 - var(--pi-e,0)) * 24px))}
 .pi-eyebrow::before,.pi-eyebrow::after{content:"";width:clamp(18px,6vw,40px);height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.35))}
@@ -820,19 +821,19 @@ INTRO PIXEL · puertas que se abren con el scroll
 .pi-doors{position:absolute;inset:0;z-index:2;pointer-events:none}
 .pi-door{position:absolute;overflow:hidden;background:#07050f;will-change:transform;backface-visibility:hidden;transform:translate3d(0,0,0)}
 .pi-door__img{position:absolute}
-.pi-canvas{display:block;width:100%;height:100%;object-fit:cover;image-rendering:-moz-crisp-edges;image-rendering:crisp-edges;image-rendering:pixelated}
-.pi-door--l{top:0;left:0;width:50%;height:100%}
+.pi-canvas{display:block;width:100%;height:100%;image-rendering:-moz-crisp-edges;image-rendering:crisp-edges;image-rendering:pixelated}
+.pi-door--l{top:0;left:0;width:50.2%;height:100%}
 .pi-door--l .pi-door__img{top:0;left:0;width:200%;height:100%}
-.pi-door--r{top:0;left:50%;width:50%;height:100%}
+.pi-door--r{top:0;left:50%;width:50.2%;height:100%}
 .pi-door--r .pi-door__img{top:0;right:0;width:200%;height:100%}
 .pi-seam{position:absolute;top:0;left:50%;width:2px;height:100%;transform:translateX(-1px);z-index:3;pointer-events:none;background:linear-gradient(to bottom,transparent 8%,rgba(255,214,10,.65) 50%,transparent 92%);box-shadow:0 0 14px rgba(255,214,10,.18);opacity:calc(1 - var(--pi-p,0) * 2)}
 .pi-hint{position:absolute;left:50%;bottom:max(32px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:4;display:flex;flex-direction:column;align-items:center;gap:10px;pointer-events:none;font:600 .66rem/1 ui-monospace,"SF Mono",Menlo,Consolas,monospace;letter-spacing:.3em;text-transform:uppercase;color:rgba(255,255,255,.78);text-shadow:0 1px 8px rgba(0,0,0,.7);opacity:clamp(0,calc(1 - var(--pi-p,0) * 3.5),1)}
 .pi-hint svg{animation:pi-bounce 2.2s ease-in-out infinite}
 @keyframes pi-bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(5px)}}
 @media(max-width:768px){
-.pi-door--l{top:0;left:0;width:100%;height:50%}
+.pi-door--l{top:0;left:0;width:100%;height:50.3%}
 .pi-door--l .pi-door__img{top:0;left:0;width:100%;height:200%}
-.pi-door--r{top:50%;left:0;width:100%;height:50%}
+.pi-door--r{top:50%;left:0;width:100%;height:50.3%}
 .pi-door--r .pi-door__img{top:auto;bottom:0;left:0;width:100%;height:200%}
 .pi-seam{top:50%;left:0;width:100%;height:2px;transform:translateY(-1px);background:linear-gradient(to right,transparent 8%,rgba(255,214,10,.65) 50%,transparent 92%)}
 }
@@ -1049,118 +1050,120 @@ document.body.classList.add('pi-intro');
 </div>
 </div>
 </section>
-<!-- ===================== SOLUCIÓN / TILT STACK SCROLL ("ASÍ GANAS DINERO EN CHAZKY") ===================== -->
-<section id="como-funciona" aria-label="Así ganas dinero en Chazky">
-<div class="tss-track" id="tssTrack" style="height:calc(100svh * 3)">
-  <div class="tss-stage" style="height:100svh" aria-roledescription="carousel" aria-label="Así ganas dinero en Chazky">
-    <header class="tss-head">
-      <div class="tss-head-copy">
-        <span class="section-label section-label--creator">La solución para creadores</span>
-        <h2 class="tss-h" id="tssHeading">Así ganas dinero <span class="accent">en Chazky.</span></h2>
-        <p>Negocios, eventos y marcas personales pagan para que la gente hable de ellos. Tú entras a Chazky, eliges una campaña, grabas tu video y cobras por cada vista orgánica.</p>
-      </div>
+<!-- ===================== SOLUCIÓN / TILT STACK DECK ("ASÍ GANAS DINERO EN CHAZKY") ===================== -->
+<section class="tss-section chazky-wrap" id="como-funciona" aria-label="Así ganas dinero en Chazky">
+  <header class="tss-head">
+    <div class="tss-head-copy">
+      <span class="section-label section-label--creator">La solución para creadores</span>
+      <h2 id="tssHeading">Así ganas dinero <span class="accent">en Chazky.</span></h2>
+      <p>Negocios, eventos y marcas personales pagan para que la gente hable de ellos. Tú entras a Chazky, eliges una campaña, grabas tu video y cobras por cada vista orgánica.</p>
+    </div>
+    <div class="tss-controls">
       <div class="tss-count" aria-hidden="true">
         <b id="tssCount">01</b> / 03
         <span class="tss-rail"><i id="tssRail"></i></span>
       </div>
-    </header>
-    <div class="tss-deck" id="tssDeck">
-      <article class="tss-card" style="z-index:1;--tss-accent:#FFD60A" aria-roledescription="slide" aria-label="01 de 03: Tú eres quien recomienda">
-        <img src="https://picsum.photos/seed/chz-sol-1/1200/800.webp" alt="Creador grabando contenido auténtico" draggable="false" loading="eager" />
-        <div class="tss-body">
-          <div class="tss-top">
-            <span class="tss-num">01</span>
-            <span class="tss-kick">Paso 01 · Autenticidad</span>
-          </div>
-          <div class="tss-bottom">
-            <div class="tss-copy">
-              <h3 class="tss-title">Tú eres quien recomienda.</h3>
-              <p class="tss-desc">La gente confía en creadores reales, no en anuncios fríos. Por eso las marcas prefieren pagarte a ti por contar su historia.</p>
-              <ul class="tss-tags">
-                <li>Contenido real</li>
-                <li>Cero pauta fría</li>
-                <li>Tu propia audiencia</li>
-              </ul>
-            </div>
-            <div class="tss-buy">
-              <div>
-                <div class="tss-price">$4.200 COP</div>
-                <span class="tss-note">Por cada 1.000 vistas</span>
-              </div>
-              <a class="tss-cta" href="#unete">
-                Registrarme gratis
-                <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
-              </a>
-            </div>
-          </div>
-        </div>
-        <div class="tss-shade"></div>
-      </article>
-      <article class="tss-card" style="z-index:2;--tss-accent:#4F7AEE" aria-roledescription="slide" aria-label="02 de 03: Tu estilo, tus redes, tu ritmo">
-        <img src="https://picsum.photos/seed/chz-sol-2/1200/800.webp" alt="Publicando en TikTok, Reels y Shorts" draggable="false" loading="eager" />
-        <div class="tss-body">
-          <div class="tss-top">
-            <span class="tss-num">02</span>
-            <span class="tss-kick">Paso 02 · Libertad</span>
-          </div>
-          <div class="tss-bottom">
-            <div class="tss-copy">
-              <h3 class="tss-title">Tu estilo, tus redes, tu ritmo.</h3>
-              <p class="tss-desc">Publicas en TikTok, Instagram Reels o YouTube Shorts. Sin guiones forzados: recomiendas a tu manera y en tu tono.</p>
-              <ul class="tss-tags">
-                <li>TikTok</li>
-                <li>Reels</li>
-                <li>YouTube Shorts</li>
-              </ul>
-            </div>
-            <div class="tss-buy">
-              <div>
-                <div class="tss-price">Sin guiones</div>
-                <span class="tss-note">100% a tu manera</span>
-              </div>
-              <a class="tss-cta" href="#unete">
-                Elegir campaña
-                <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
-              </a>
-            </div>
-          </div>
-        </div>
-        <div class="tss-shade"></div>
-      </article>
-      <article class="tss-card" style="z-index:3;--tss-accent:#8C63DA" aria-roledescription="slide" aria-label="03 de 03: Cada vista suma dinero real">
-        <img src="https://picsum.photos/seed/chz-sol-3/1200/800.webp" alt="Pagos semanales directos a Nequi o Daviplata" draggable="false" loading="lazy" />
-        <div class="tss-body">
-          <div class="tss-top">
-            <span class="tss-num">03</span>
-            <span class="tss-kick">Paso 03 · Monetización</span>
-          </div>
-          <div class="tss-bottom">
-            <div class="tss-copy">
-              <h3 class="tss-title">Cada vista suma dinero real.</h3>
-              <p class="tss-desc">Sin importar si tienes 500 o 50.000 seguidores. Si tu video capta miradas, cobras por cada 1.000 vistas verificadas.</p>
-              <ul class="tss-tags">
-                <li>0 seguidores mín.</li>
-                <li>Nequi / Daviplata</li>
-                <li>Pago semanal</li>
-              </ul>
-            </div>
-            <div class="tss-buy">
-              <div>
-                <div class="tss-price">Cada 7 días</div>
-                <span class="tss-note">Sin mínimo de retiro</span>
-              </div>
-              <a class="tss-cta" href="#unete">
-                Empezar a cobrar
-                <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
-              </a>
-            </div>
-          </div>
-        </div>
-        <div class="tss-shade"></div>
-      </article>
+      <div class="tss-nav">
+        <button type="button" class="clc-btn tss-prev" aria-label="Paso anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <button type="button" class="clc-btn tss-next" aria-label="Siguiente paso"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 5l7 7-7 7"/></svg></button>
+      </div>
     </div>
+  </header>
+  <div class="tss-deck" id="tssDeck" role="region" aria-roledescription="carrusel" aria-label="Pasos para ganar en Chazky" tabindex="0">
+    <article class="tss-card" data-idx="0" style="z-index:1;--tss-accent:#FFD60A" aria-roledescription="slide" aria-label="01 de 03: Tú eres quien recomienda">
+      <img src="https://picsum.photos/seed/chz-sol-1/1200/800.webp" alt="Creador grabando contenido auténtico" draggable="false" loading="eager" />
+      <div class="tss-body">
+        <div class="tss-top">
+          <span class="tss-num">01</span>
+          <span class="tss-kick">Paso 01 · Autenticidad</span>
+        </div>
+        <div class="tss-bottom">
+          <div class="tss-copy">
+            <h3 class="tss-title">Tú eres quien recomienda.</h3>
+            <p class="tss-desc">La gente confía en creadores reales, no en anuncios fríos. Por eso las marcas prefieren pagarte a ti por contar su historia.</p>
+            <ul class="tss-tags">
+              <li>Contenido real</li>
+              <li>Cero pauta fría</li>
+              <li>Tu propia audiencia</li>
+            </ul>
+          </div>
+          <div class="tss-buy">
+            <div>
+              <div class="tss-price">$4.200 COP</div>
+              <span class="tss-note">Por cada 1.000 vistas</span>
+            </div>
+            <a class="tss-cta" href="#unete">
+              Registrarme gratis
+              <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+      <div class="tss-shade"></div>
+    </article>
+    <article class="tss-card" data-idx="1" style="z-index:2;--tss-accent:#4F7AEE" aria-roledescription="slide" aria-label="02 de 03: Tu estilo, tus redes, tu ritmo">
+      <img src="https://picsum.photos/seed/chz-sol-2/1200/800.webp" alt="Publicando en TikTok, Reels y Shorts" draggable="false" loading="eager" />
+      <div class="tss-body">
+        <div class="tss-top">
+          <span class="tss-num">02</span>
+          <span class="tss-kick">Paso 02 · Libertad</span>
+        </div>
+        <div class="tss-bottom">
+          <div class="tss-copy">
+            <h3 class="tss-title">Tu estilo, tus redes, tu ritmo.</h3>
+            <p class="tss-desc">Publicas en TikTok, Instagram Reels o YouTube Shorts. Sin guiones forzados: recomiendas a tu manera y en tu tono.</p>
+            <ul class="tss-tags">
+              <li>TikTok</li>
+              <li>Reels</li>
+              <li>YouTube Shorts</li>
+            </ul>
+          </div>
+          <div class="tss-buy">
+            <div>
+              <div class="tss-price">Sin guiones</div>
+              <span class="tss-note">100% a tu manera</span>
+            </div>
+            <a class="tss-cta" href="#unete">
+              Elegir campaña
+              <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+      <div class="tss-shade"></div>
+    </article>
+    <article class="tss-card" data-idx="2" style="z-index:3;--tss-accent:#8C63DA" aria-roledescription="slide" aria-label="03 de 03: Cada vista suma dinero real">
+      <img src="https://picsum.photos/seed/chz-sol-3/1200/800.webp" alt="Pagos semanales directos a Nequi o Daviplata" draggable="false" loading="lazy" />
+      <div class="tss-body">
+        <div class="tss-top">
+          <span class="tss-num">03</span>
+          <span class="tss-kick">Paso 03 · Monetización</span>
+        </div>
+        <div class="tss-bottom">
+          <div class="tss-copy">
+            <h3 class="tss-title">Cada vista suma dinero real.</h3>
+            <p class="tss-desc">Sin importar si tienes 500 o 50.000 seguidores. Si tu video capta miradas, cobras por cada 1.000 vistas verificadas.</p>
+            <ul class="tss-tags">
+              <li>0 seguidores mín.</li>
+              <li>Nequi / Daviplata</li>
+              <li>Pago semanal</li>
+            </ul>
+          </div>
+          <div class="tss-buy">
+            <div>
+              <div class="tss-price">Cada 7 días</div>
+              <span class="tss-note">Sin mínimo de retiro</span>
+            </div>
+            <a class="tss-cta" href="#unete">
+              Empezar a cobrar
+              <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+      <div class="tss-shade"></div>
+    </article>
   </div>
-</div>
 </section>
 <!-- ===================== CREATORS ===================== -->
 <section class="section-pad" id="creadores">
@@ -1644,7 +1647,7 @@ function makeScene(W, H) {
 let key = '';
 function build() {
   const sw = stage.clientWidth || innerWidth, sh = stage.clientHeight || innerHeight;
-  const aspect = Math.min(2.4, Math.max(0.4, sw / sh)), H = sw <= 768 ? 128 : 144, W = Math.max(48, Math.round(H * aspect));
+  const aspect = Math.min(2.4, Math.max(0.35, sw / sh)), H = sw <= 768 ? 136 : 144, W = Math.max(48, Math.round(H * aspect));
   if (key === W + 'x' + H) return; key = W + 'x' + H;
   const scene = makeScene(W, H);
   canvases.forEach((cv) => { cv.width = W; cv.height = H; cv.getContext('2d').drawImage(scene, 0, 0); });
@@ -1661,9 +1664,9 @@ function update() {
   if (last < 0 || Math.abs(p - last) > 0.0004) {
     last = p;
     root.style.setProperty('--pi-p', p.toFixed(4));
-    root.style.setProperty('--pi-e', clamp01((p - 0.15) / 0.35).toFixed(3));
-    root.style.setProperty('--pi-t', clamp01((p - 0.25) / 0.35).toFixed(3));
-    root.style.setProperty('--pi-x', clamp01((p - 0.35) / 0.35).toFixed(3));
+    root.style.setProperty('--pi-e', clamp01((p - 0.01) / 0.22).toFixed(3));
+    root.style.setProperty('--pi-t', clamp01((p - 0.03) / 0.24).toFixed(3));
+    root.style.setProperty('--pi-x', clamp01((p - 0.08) / 0.28).toFixed(3));
     if (innerWidth <= 768) { doorL.style.transform = `translate3d(0,${-p * 100}%,0)`; doorR.style.transform = `translate3d(0,${p * 100}%,0)`; }
     else { doorL.style.transform = `translate3d(${-p * 100}%,0,0)`; doorR.style.transform = `translate3d(${p * 100}%,0,0)`; }
   }
@@ -1671,8 +1674,10 @@ function update() {
 }
 const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
 let rz = null;
+const onResize = () => { clearTimeout(rz); rz = setTimeout(() => { build(); last = -1; onScroll(); }, 120); };
 window.addEventListener('scroll', onScroll, { passive: true });
-window.addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { build(); last = -1; onScroll(); }, 200); }, { passive: true });
+window.addEventListener('resize', onResize, { passive: true });
+if (window.visualViewport) window.visualViewport.addEventListener('resize', onResize, { passive: true });
 window.addEventListener('pageshow', () => { last = -1; onScroll(); });
 if ('IntersectionObserver' in window) new IntersectionObserver(([en]) => { visible = en.isIntersecting; if (visible) onScroll(); }).observe(root);
 
@@ -2341,13 +2346,15 @@ gsap.registerPlugin(ScrollTrigger);
 ScrollTrigger.config({ ignoreMobileResize: true });
 if (window.MotionPathPlugin) gsap.registerPlugin(MotionPathPlugin);
 
-/* --- TILT STACK SCROLL ("Así ganas dinero en Chazky") --- */
-const tssTrack = document.getElementById('tssTrack');
-if (tssTrack) {
-  const tssCards = Array.from(tssTrack.querySelectorAll('.tss-card'));
+/* --- TILT STACK DECK ("Así ganas dinero en Chazky" - Swipe & Click instantáneo) --- */
+const tssDeck = document.getElementById('tssDeck');
+if (tssDeck) {
+  const tssCards = Array.from(tssDeck.querySelectorAll('.tss-card'));
   const tssShades = tssCards.map(c => c.querySelector('.tss-shade'));
   const tssCountEl = document.getElementById('tssCount');
   const tssRailEl = document.getElementById('tssRail');
+  const tssPrevBtn = document.querySelector('.tss-prev');
+  const tssNextBtn = document.querySelector('.tss-next');
   const n = tssCards.length;
   const clamp = (v, a, b) => (v < a ? a : v > b ? b : v);
   const easeOut = (t) => 1 - Math.pow(1 - t, 3);
@@ -2368,33 +2375,75 @@ if (tssTrack) {
   const toTransform = (q) =>
     `translate3d(0,${q.y.toFixed(3)}%,0) perspective(1400px) rotateX(${q.rx.toFixed(3)}deg) rotateZ(${q.rz.toFixed(3)}deg) scale(${q.scale.toFixed(4)})`;
 
-  let tssP = 0, tssLast = -1;
+  const state = { p: 0 };
+  let activeIdx = 0;
+
   const paintTSS = () => {
     for (let i = 0; i < n; i++) {
-      const q = pose(tssP, i);
+      const q = pose(state.p, i);
       tssCards[i].style.transform = toTransform(q);
       tssCards[i].style.opacity = String(q.opacity);
+      tssCards[i].style.pointerEvents = Math.round(state.p) === i ? 'auto' : 'none';
       if (tssShades[i]) tssShades[i].style.opacity = String(q.shade);
     }
-    const idx = Math.round(tssP);
-    if (idx !== tssLast && tssCountEl) {
-      tssLast = idx;
-      tssCountEl.textContent = pad2(idx + 1);
-    }
-    if (tssRailEl) tssRailEl.style.transform = `scaleX(${(n > 1 ? tssP / (n - 1) : 1).toFixed(4)})`;
   };
 
-  ScrollTrigger.create({
-    trigger: tssTrack,
-    start: 'top top',
-    end: 'bottom bottom',
-    onUpdate: (self) => {
-      tssP = self.progress * Math.max(n - 1, 0);
-      paintTSS();
-    },
-    snap: n > 1 ? { snapTo: 1 / (n - 1), duration: { min: 0.25, max: 0.65 }, delay: 0.08, ease: 'power2.inOut' } : undefined,
+  const goToStep = (nextIdx) => {
+    const target = ((nextIdx % n) + n) % n;
+    activeIdx = target;
+    if (tssCountEl) tssCountEl.textContent = pad2(target + 1);
+    if (tssRailEl) tssRailEl.style.transform = `scaleX(${((target + 1) / n).toFixed(4)})`;
+    gsap.killTweensOf(state);
+    gsap.to(state, {
+      p: target,
+      duration: 0.62,
+      ease: 'power3.out',
+      onUpdate: paintTSS,
+    });
+  };
+
+  if (tssPrevBtn) tssPrevBtn.addEventListener('click', () => goToStep(activeIdx - 1));
+  if (tssNextBtn) tssNextBtn.addEventListener('click', () => goToStep(activeIdx + 1));
+
+  tssDeck.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight') { e.preventDefault(); goToStep(activeIdx + 1); }
+    if (e.key === 'ArrowLeft') { e.preventDefault(); goToStep(activeIdx - 1); }
   });
+
+  // Deslizar (swipe horizontal o vertical corto) -> transición instantánea a la siguiente card
+  let tssGesture = null;
+  tssDeck.addEventListener('pointerdown', (e) => {
+    if (!e.isPrimary || (e.pointerType === 'mouse' && e.button !== 0)) return;
+    if (e.target.closest('a')) return;
+    tssGesture = { x: e.clientX, y: e.clientY, triggered: false };
+  });
+  tssDeck.addEventListener('pointermove', (e) => {
+    if (!tssGesture || tssGesture.triggered) return;
+    const dx = e.clientX - tssGesture.x;
+    const dy = e.clientY - tssGesture.y;
+    if (Math.abs(dx) > 28 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+      tssGesture.triggered = true;
+      goToStep(dx < 0 ? activeIdx + 1 : activeIdx - 1);
+    }
+  });
+  tssDeck.addEventListener('pointerup', () => { tssGesture = null; });
+  tssDeck.addEventListener('pointercancel', () => { tssGesture = null; });
+
+  // Wheel horizontal sobre el deck
+  let tssWheelLock = 0;
+  tssDeck.addEventListener('wheel', (e) => {
+    if (Math.abs(e.deltaX) > Math.abs(e.deltaY) && Math.abs(e.deltaX) > 15) {
+      e.preventDefault();
+      const now = performance.now();
+      if (now - tssWheelLock > 350) {
+        tssWheelLock = now;
+        goToStep(activeIdx + (e.deltaX > 0 ? 1 : -1));
+      }
+    }
+  }, { passive: false });
+
   paintTSS();
+  if (tssRailEl) tssRailEl.style.transform = `scaleX(${(1 / n).toFixed(4)})`;
 }
 
 const counter = { v: 319386 };
