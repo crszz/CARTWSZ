@@ -171,13 +171,18 @@ CARRUSEL WARP (EL PROBLEMA REAL - AUTO-ROTACIÓN + SCROLLABLE 3D)
 ============================================================ */
 .tgh-root {position:relative;max-width:980px;margin-inline:auto;touch-action:pan-y pinch-zoom;cursor:grab}
 .tgh-root:active {cursor:grabbing}
-.warp-stage {position:relative;width:100%;height:clamp(290px,64vw,490px);overflow:hidden;border-radius:clamp(14px,2vw,24px);background:#08090d;isolation:isolate}
+.warp-stage {position:relative;width:100%;height:clamp(336px,99vw,490px);overflow:hidden;border-radius:clamp(14px,2vw,24px);background:#08090d;isolation:isolate}
 .warp-stage::after {content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;box-shadow:inset 0 1px 0 #ffffff36,inset 0 -1px 0 #ffffff18}
 .warp-stage canvas {display:block;width:100%;height:100%}
 .warp-card {max-width:64ch;margin:18px auto 0;padding:0 22px;min-height:8.5rem}
 .warp-card h3 {margin:0 0 6px;font-size:clamp(1.12rem,2vw,1.4rem)}
 .warp-card p {font-size:.95rem;line-height:1.5;color:#d1d2d9;margin:0 0 6px}
 .warp-card small {font-size:.8rem;color:#b7bac6}
+.warp-card {min-height:0;margin:12px auto 0}
+.tgh-root.has-renderer .warp-card h3,.tgh-root.has-renderer .warp-card p {
+  position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;
+}
+.tgh-root.has-renderer .warp-card small {display:block;text-align:center;font-size:.86rem;color:#d3d5dc}
 .warp-card[hidden] {display:none}
 .tgh-controls {
 display: flex; align-items: center; justify-content: space-between; gap: 16px;
@@ -195,7 +200,7 @@ font-variant-numeric: tabular-nums; min-width: 58px; text-align: center;
 TILT STACK SCROLL ("ASÍ GANAS DINERO EN CHAZKY" - APPLE DESIGN)
 Sticky scroll vertical con aparición instantánea al cruzar cada paso
 ============================================================ */
-.tss-track{position:relative;width:100%;height:calc(100svh + 150svh)}
+.tss-track{position:relative;width:100%;height:250vh;height:250svh}
 .tss-stage{
 position:sticky;position:-webkit-sticky;top:0;height:100vh;height:100svh;
 display:flex;flex-direction:column;overflow:hidden;
@@ -219,7 +224,7 @@ position:relative;flex:1;width:calc(100% - clamp(36px,8vw,128px));max-width:1180
 margin:clamp(12px,2.5vh,26px) auto 0;min-height:0;
 }
 .tss-card{
-position:absolute;inset:0;border-radius:28px;overflow:hidden;transform-origin:50% 0;
+position:absolute;top:0;right:0;bottom:0;left:0;inset:0;border-radius:28px;overflow:hidden;transform-origin:50% 0;
 will-change:transform,opacity;backface-visibility:hidden;background:#0c0c0f;color:var(--ink);
 border:1px solid var(--glass-border);
 box-shadow:inset 0 1px rgba(255,255,255,.14),0 0 0 1px rgba(0,0,0,.18),0 40px 80px -30px rgba(0,0,0,.7),0 18px 40px -20px rgba(0,0,0,.5);
@@ -236,7 +241,7 @@ background:linear-gradient(90deg,rgba(8,8,12,.92) 0%,rgba(8,8,12,.68) 45%,rgba(8
 }
 .tss-shade{position:absolute;inset:0;z-index:4;background:#050507;opacity:0;pointer-events:none}
 .tss-body{
-position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;justify-content:space-between;
+position:absolute;top:0;right:0;bottom:0;left:0;inset:0;z-index:2;display:flex;flex-direction:column;justify-content:space-between;
 padding:clamp(22px,3.4vw,44px);
 }
 .tss-top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
@@ -290,6 +295,33 @@ transition:transform .35s cubic-bezier(.34,1.56,.64,1),box-shadow .3s;
 .tss-buy{text-align:left;display:flex;align-items:center;gap:14px;width:100%;justify-content:space-between}
 .tss-note{margin:4px 0 0}
 .tss-cta{padding:11px 16px;font-size:.8rem}
+}
+/* En teléfonos y tabletas cada tarjeta forma parte del documento.
+   La siguiente cubre a la anterior al llegar debajo de la navegación. */
+@media(max-width:900px), (pointer:coarse) {
+  .tss-track,.tss-stage {height:auto}
+  .tss-stage {position:static;display:block;overflow:visible;padding:40px 0 22px}
+  .tss-head {width:min(92%,700px);margin:0 auto 20px}
+  .tss-deck {width:min(92%,700px);margin:0 auto;padding:0 0 22px}
+  .tss-card {
+    --stack-offset:0px;
+    position:-webkit-sticky;position:sticky;right:auto;bottom:auto;left:auto;inset:auto;top:calc(var(--nav-h) + 8px + var(--stack-offset));
+    display:grid;min-height:clamp(300px,67vh,660px);min-height:clamp(300px,67svh,660px);
+    margin:0 0 14px;isolation:isolate;will-change:auto;
+  }
+  .tss-card:nth-child(2){--stack-offset:6px}
+  .tss-card:nth-child(3){--stack-offset:12px}
+  .tss-card>img {position:absolute;inset:0}
+  .tss-body {position:relative;top:auto;right:auto;bottom:auto;left:auto;inset:auto;gap:clamp(32px,8vh,90px);padding:clamp(16px,4.3vw,28px)}
+  .tss-top,.tss-buy {flex-wrap:wrap}
+  .tss-copy,.tss-bottom,.tss-buy {min-width:0}
+  .tss-desc {display:block;overflow:visible}
+  .tss-note {line-height:1.3}
+  .tss-cta {white-space:normal;min-height:44px}
+  .tss-card:last-child {margin-bottom:0}
+  .tss-card:focus-within {scroll-margin-top:calc(var(--nav-h) + 28px)}
+  .tss-card {top:min(calc(var(--nav-h) + 8px + var(--stack-offset)),calc(100vh - var(--stack-height,0px) - 8px))}
+  @supports(height:100svh){.tss-card{top:min(calc(var(--nav-h) + 8px + var(--stack-offset)),calc(100svh - var(--stack-height,0px) - 8px))}}
 }
 /* ============================================================
 DOC 2: WEBGL CURVED CAROUSEL (BENEFICIOS)
@@ -779,12 +811,12 @@ html.lite .cf-aurora{display:none}
 /* ============================================================
 INTRO PIXEL · puertas que se abren con el scroll
 ============================================================ */
-.pi-scroll{position:relative;height:145vh;height:calc(100lvh + 45svh);margin-bottom:0}
+.pi-scroll{position:relative;height:calc(119vh + 20px);height:calc(100lvh + 19svh + 20px);margin-bottom:0}
 .pi-stage{position:sticky;position:-webkit-sticky;top:0;width:100%;height:100vh;height:100lvh;overflow:hidden;isolation:isolate;background:#04050d}
 .pi-content{position:absolute;inset:0;z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center;background:radial-gradient(ellipse 52% 36% at 50% 46%,rgba(255,214,10,.08),transparent 72%),radial-gradient(ellipse 80% 46% at 50% 100%,rgba(79,122,238,.08),transparent 72%),radial-gradient(ellipse 80% 60% at 50% 40%,#0d0d10 0%,#000 100%)}
 /* La apertura ocupa toda la pantalla; el siguiente bloque recupera espacio solo al salir. */
 @media(max-width:759px) {
-  #hero {--intro-overlap:clamp(40px,17svh,150px);margin-top:calc(-1 * var(--intro-overlap));translate:0 calc(var(--intro-overlap) * var(--hero-offset,1))}
+  #hero {margin-top:calc(-1 * var(--intro-overlap,0px));transform:translateY(var(--intro-shift,0px))}
 }
 .pi-eyebrow{display:inline-flex;align-items:center;gap:14px;margin:0 0 1.3rem;font-size:.7rem;font-weight:500;letter-spacing:.38em;text-transform:uppercase;color:var(--muted);opacity:var(--pi-e,0);transform:translateY(calc((1 - var(--pi-e,0)) * 24px))}
 .pi-eyebrow::before,.pi-eyebrow::after{content:"";width:clamp(18px,6vw,40px);height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.35))}
@@ -1017,38 +1049,38 @@ document.body.classList.add('pi-intro');
   <div class="warp-stage" aria-hidden="true"><canvas></canvas></div>
   <article class="warp-card" aria-label="1 de 7">
     <h3>Publicas, pero no ganas</h3>
-    <p>Subes TikToks, Reels y Shorts. Generas vistas, pero <strong>nunca ves un peso</strong>. Tu creatividad entretiene, pero solo la plataforma cobra.</p>
-    <small>💡 En Chazky: $4.200 COP por cada 1.000 vistas</small>
+    <p>Cobra $4.200 COP por cada 1.000 vistas verificadas.</p>
+    <small>De la vista al pago.</small>
   </article>
   <article class="warp-card" aria-label="2 de 7" hidden>
     <h3>Requisitos imposibles</h3>
-    <p>TikTok pide 10K seguidores, YouTube exige 1K subs y 4.000 horas, Instagram no paga vistas. <strong>En Chazky cobras desde el primer video.</strong></p>
-    <small>🚫 Cero requisitos absurdos</small>
+    <p>Empieza a cobrar desde tu primer video, sin un mínimo de seguidores.</p>
+    <small>Ideal si estás empezando.</small>
   </article>
   <article class="warp-card" aria-label="3 de 7" hidden>
     <h3>Sin millones de seguidores</h3>
-    <p>No necesitas 100K followers para monetizar. <strong>Solo necesitas publicar.</strong> Cada vista orgánica real suma dinero a tu cuenta.</p>
-    <small>🎯 Desde tu primer video ya cuentas</small>
+    <p>Desde tu primer video, cada vista real cuenta aunque tu comunidad sea pequeña.</p>
+    <small>Tu alcance cuenta.</small>
   </article>
   <article class="warp-card" aria-label="4 de 7" hidden>
     <h3>Sin jefes ni horarios</h3>
-    <p>Grabas desde tu celular, en tu estilo y a tu ritmo. <strong>Tú eliges qué campañas promover</strong> y cobras semanalmente por Nequi o Daviplata.</p>
-    <small>📱 TikTok · Reels · Shorts</small>
+    <p>Publica en TikTok, Reels o Shorts desde tu celular y a tu ritmo.</p>
+    <small>Tú eliges el horario.</small>
   </article>
   <article class="warp-card" aria-label="5 de 7" hidden>
     <h3>Tú eliges de qué hablar</h3>
-    <p>Entras a Chazky, ves las campañas activas (conciertos, negocios, marcas) y <strong>escoges las que van contigo</strong>. Sin guiones rígidos.</p>
-    <small>🎨 Tu voz, tu estilo</small>
+    <p>Cero guiones obligatorios. Tú eliges qué concierto, marca o negocio recomendar.</p>
+    <small>Tú eliges la campaña.</small>
   </article>
   <article class="warp-card" aria-label="6 de 7" hidden>
     <h3>Pagos reales cada semana</h3>
-    <p>Nada de puntos ni monedas virtuales. <strong>Dinero real cada semana</strong> respaldado por un PayTracker público donde ves cada pago.</p>
-    <small>✅ PayTracker 100% transparente</small>
+    <p>Recibe tus ganancias por Nequi o Daviplata y consulta cada pago.</p>
+    <small>Verificable en PayTracker.</small>
   </article>
   <article class="warp-card" aria-label="7 de 7" hidden>
     <h3>Founding Creators × 2</h3>
-    <p>Los primeros 100 creadores ganan <strong>CPM doble de por vida</strong>, prioridad en campañas y badge verificado. Entrar temprano multiplica tus ingresos.</p>
-    <small>⚡ Solo quedan 73 cupos</small>
+    <p>Los primeros 100 creadores ganan el doble por cada 1.000 vistas, de por vida.</p>
+    <small>Incluye prioridad en campañas.</small>
   </article>
 </div>
 <div class="chazky-wrap">
@@ -1669,20 +1701,27 @@ function build() {
 }
 
 const nextHero = document.getElementById('hero');
-let previousOffset = -1;
+const dots = root.querySelector('.pi-dots');
+const badge = nextHero.querySelector('.hero-badge');
+let overlap = 0;
+function measureIntroGap() {
+  const badgeInset = badge.getBoundingClientRect().top - nextHero.getBoundingClientRect().top;
+  const gap = Math.max(82, Math.min(124, root.clientWidth * .314));
+  overlap = innerWidth <= 759 ? Math.max(0, stage.offsetHeight - dots.offsetTop - dots.offsetHeight + badgeInset - gap) : 0;
+  nextHero.style.setProperty('--intro-overlap', overlap + 'px');
+}
 const clamp01 = (v) => v < 0 ? 0 : v > 1 ? 1 : v;
 let ticking = false, last = -1, visible = true;
 function update() {
   ticking = false;
-  if (!visible && last === 1 && previousOffset === 0) return;
+  if (!visible && last === 1) return;
   const rect = root.getBoundingClientRect();
   const dist = Math.max(1, root.offsetHeight - stage.offsetHeight);
-  const p = clamp01(-rect.top / dist);
-  const offset = 1 - clamp01((-rect.top - dist) / Math.max(1, stage.offsetHeight * .22));
-  if (offset !== previousOffset) {
-    nextHero.style.setProperty('--hero-offset', offset.toFixed(4));
-    previousOffset = offset;
-  }
+  const scrolled = Math.max(0, -rect.top);
+  const halfway = Math.max(1, dist - 20);
+  const finish = clamp01((scrolled - halfway) / 20);
+  const p = .5 * clamp01(scrolled / halfway) + .5 * finish;
+  nextHero.style.setProperty('--intro-shift', (overlap * (1 - finish)).toFixed(2) + 'px');
   if (last < 0 || Math.abs(p - last) > 0.0004) {
     last = p;
     root.style.setProperty('--pi-p', p.toFixed(4));
@@ -1697,11 +1736,13 @@ function update() {
 const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
 let rz = null;
 window.addEventListener('scroll', onScroll, { passive: true });
-window.addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { build(); last = -1; onScroll(); }, 200); }, { passive: true });
+window.addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { build(); measureIntroGap(); last = -1; onScroll(); }, 200); }, { passive: true });
 window.addEventListener('pageshow', () => { last = -1; onScroll(); });
 if ('IntersectionObserver' in window) new IntersectionObserver(([en]) => { visible = en.isIntersecting; if (visible) onScroll(); }).observe(root);
 
 build();
+measureIntroGap();
+if (document.fonts) document.fonts.ready.then(() => { measureIntroGap(); onScroll(); });
 update();
 })();
 </script>
@@ -2066,15 +2107,30 @@ function paintCard(cv, card, family) {
         255
     ];
     const accent = parseColor(card.accent || "#ffffff");
-    const small = sizeForCap(ctx, 300, family, 7.9, "H");
+    const small = sizeForCap(ctx, 600, family, 11.5, "H");
     ctx.font = fontStr(300, small, family);
     ctx.fillStyle = rgba(white, 0.9);
     const lines = (card.title || "").split("\n");
-    lines.slice(0, 2).forEach((ln, i)=>ctx.fillText(ln, 17, 37 + i * 14));
-    if (card.footer) {
-        ctx.fillStyle = rgba(white, 0.88);
-        ctx.fillText(card.footer, 17, 295);
+    lines.slice(0, 2).forEach((ln, i)=>ctx.fillText(ln, 16, 33 + i * 14, 224));
+    // Reserva el tercio inferior para la explicación; el dato y su gráfico quedan arriba.
+    const tint = ctx.createLinearGradient(0, 209, 0, CH);
+    tint.addColorStop(0, 'rgba(5,8,20,0)');
+    tint.addColorStop(.25, 'rgba(5,8,20,.76)');
+    tint.addColorStop(1, 'rgba(5,8,20,.9)');
+    ctx.fillStyle = tint;
+    ctx.fillRect(0, 209, CW, CH - 209);
+    ctx.font = fontStr(500, 16, family);
+    ctx.fillStyle = '#fff';
+    let line = '', baseline = 253;
+    for (const word of card.summary.split(/\s+/)) {
+      const candidate = line ? line + ' ' + word : word;
+      if (line && ctx.measureText(candidate).width > 224) {
+        ctx.fillText(line, 16, baseline);
+        baseline += 18;
+        line = word;
+      } else line = candidate;
     }
+    ctx.fillText(line, 16, baseline);
     const big = sizeForCap(ctx, 300, family, 50);
     const unitPx = big * 0.31;
     ctx.font = fontStr(300, big, family);
@@ -2619,13 +2675,13 @@ const wrap = tiltContainer.querySelector('.warp-stage');
 let canvas = wrap.querySelector('canvas');
 const themes = [{"detail":"slider","accent":"#7fe8ff","glow":"#12b0e8","numeral":["#3ad2ff","#8cf6ff"],"mesh":["#022852","#031e3f","#031934","#021831","#021b36","#022246","#022345","#020e1e","#01040f","#000416","#020b31","#021c57","#01172f","#01010c","#03001d","#0a0f4c","#112383","#0b36af","#021142","#050b47","#0c2e8f","#165bd4","#1675fd","#167bff","#03288e","#0438af","#0d66e7","#107eec","#30afff","#71dcff","#0356e8","#0259ec","#0945b0","#001a49","#3f7c9d","#d4ffff","#0365ff","#0256ea","#052a87","#00001f","#1f4c7b","#9ee7ff"]},{"detail":"cross","accent":"#d9a8ff","glow":"#62bce8","numeral":["#e2a6ff","#fff6ff"],"mesh":["#4c2d5f","#3b2245","#3e285b","#33204f","#381844","#572571","#644096","#4f3688","#8358f6","#8d54f3","#5e20ac","#6e24b7","#482e6d","#261b48","#825bf6","#d48cff","#d07bff","#b359ff","#2d1837","#140a1b","#2c1d66","#3a2383","#693bca","#8b42ef","#411c5b","#300753","#3b006e","#500f79","#7e31c1","#9541f3","#44245a","#3f0c69","#6f15b9","#d17cff","#e2a3ff","#a668ff","#4b2f60","#4d2172","#6819aa","#9b48dc","#965dc9","#7745c4"]},{"detail":"ring","accent":"#f6efc0","glow":"#dacbe9","numeral":["#f4eeb6","#c4c688"],"mesh":["#ff623e","#f57337","#e49435","#fba03f","#ef6b36","#f14c36","#f29a3e","#a0a92e","#a2ba36","#fffe65","#ffd852","#f2863b","#a5b12e","#46821d","#6a6127","#b88b44","#b6bd41","#c4b838","#7e9f27","#3b5a19","#412c10","#0d1700","#255b0c","#98ad28","#a5b232","#3e7c1e","#002800","#00300f","#5b9745","#c1b833","#f3983b","#b3b431","#6fa31f","#9bc976","#edd896","#fd8c3d","#ff5f3b","#ff7d47","#ffa880","#ffc1d8","#ff8d99","#ff5438"]},{"detail":"wave","accent":"#ff6a3d","glow":"#6cc0ea","numeral":["#fffdf8","#e8603f"],"mesh":["#48001c","#400119","#41011d","#4b021e","#47021a","#480019","#7e0036","#8c0033","#4b0120","#10000c","#1f010b","#390116","#e84396","#ff568c","#dc433c","#0e0705","#090004","#2f0213","#ff9fd9","#ff6f90","#a53625","#190d05","#050002","#2f0110","#ff67b5","#b11348","#000000","#11000c","#3e021b","#8a0c31","#e31771","#5d0027","#3a0021","#620030","#640627","#dc184a","#c10b5f","#920245","#ab054f","#910041","#650226","#c01240"]}];
 const figures = [
-  ["4.2", "K", "COP por 1.000 vistas"], ["0", "", "Requisitos de seguidores"],
-  ["1", "", "Desde el primer video"], ["7", "d", "Pago semanal"],
-  ["100", "%", "A tu manera"], ["7", "d", "Entre pagos"], ["2", "×", "CPM de Founding Creators"]
+  ["4.2","K"], ["0",""], ["1",""], ["3",""], ["0",""], ["7","d"], ["2","×"]
 ];
-const list = tiles.map((tile,i) => ({
-  ...themes[i % themes.length], title: tile.querySelector('h3').textContent,
-  value: figures[i][0], unit: figures[i][1], footer: figures[i][2]
+const list = tiles.map((tile, i) => ({
+  ...themes[i % themes.length],
+  title: tile.querySelector('h3').textContent,
+  summary: tile.querySelector('p').textContent,
+  value: figures[i][0], unit: figures[i][1]
 }));
 const N = n;
 const mod = (v, count) => ((v % count) + count) % count;
@@ -2655,7 +2711,7 @@ const resize = ()=>{
     H = Math.max(2, Math.round(r.height * dpr));
     if (canvas.width !== W) canvas.width = W;
     if (canvas.height !== H) canvas.height = H;
-    unit = Math.min(W / (r.width < 600 ? 460 : 720), H / 410);
+    unit = Math.min(W / (r.width < 600 ? 330 : 720), H / 360);
     const want = Math.min(1024, Math.max(256, Math.round(CW * unit * 1.25)));
     if (want !== texW) paintAll(want);
 };
@@ -2855,13 +2911,14 @@ function prepareRenderer() {
   resize();
   renderTransforms();
 }
-wrap.addEventListener('webglcontextlost', e => { e.preventDefault(); gls = null; }, true);
-wrap.addEventListener('webglcontextrestored', prepareRenderer, true);
+wrap.addEventListener('webglcontextlost', e => { e.preventDefault(); gls = null; tiltContainer.classList.remove('has-renderer'); }, true);
+wrap.addEventListener('webglcontextrestored', () => { prepareRenderer(); tiltContainer.classList.toggle('has-renderer', Boolean(gls || ctx2d)); }, true);
 let painted = false;
 new IntersectionObserver(([entry], observer) => {
   if (!entry.isIntersecting) return;
   prepareRenderer();
   painted = true;
+  tiltContainer.classList.toggle('has-renderer', Boolean(gls || ctx2d));
   observer.disconnect();
 }, {rootMargin:'220px'}).observe(wrap);
 new ResizeObserver(() => {
@@ -2877,6 +2934,16 @@ scheduleTick();
   const cards = Array.from(track.querySelectorAll('.tss-card'));
   const count = document.getElementById('tssCount');
   const rail = document.getElementById('tssRail');
+  const nativeStack = matchMedia('(max-width:900px), (pointer:coarse)');
+  // Si el texto crece o el teléfono gira, la tarjeta se fija después de mostrar su pie.
+  if ('ResizeObserver' in window) {
+    const heights = new ResizeObserver(entries => {
+      if (nativeStack.matches) entries.forEach(({target}) => {
+        target.style.setProperty('--stack-height', target.offsetHeight + 'px');
+      });
+    });
+    cards.forEach(card => heights.observe(card));
+  }
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
   const shades = cards.map(card => card.querySelector('.tss-shade'));
   let active = -1;
@@ -2884,6 +2951,20 @@ scheduleTick();
   let visible = true;
   function update() {
     frame = 0;
+    if (nativeStack.matches) {
+      // CSS produce todo el movimiento; JS solo refleja la tarjeta en el contador.
+      const marker = window.innerHeight * .52;
+      let current = 0;
+      for (let i = 1; i < cards.length; i++) {
+        if (cards[i].getBoundingClientRect().top <= marker) current = i;
+      }
+      if (active !== current) {
+        count.textContent = String(current + 1).padStart(2, '0');
+        rail.style.transform = `scaleX(${(current + 1) / cards.length})`;
+        active = current;
+      }
+      return;
+    }
     const bounds = track.getBoundingClientRect();
     const travel = Math.max(1, bounds.height - stage.offsetHeight);
     const progress = Math.min(1, Math.max(0, -bounds.top / travel)) * (cards.length - 1);
@@ -2917,6 +2998,17 @@ scheduleTick();
   window.addEventListener('scroll', schedule, {passive:true});
   window.addEventListener('resize', schedule);
   window.addEventListener('pageshow', schedule);
+  nativeStack.addEventListener('change', () => {
+    cards.forEach((card, i) => {
+      card.style.removeProperty('transform');
+      card.style.removeProperty('visibility');
+      card.removeAttribute('aria-hidden');
+      card.inert = false;
+      shades[i].style.removeProperty('opacity');
+    });
+    active = -1;
+    update();
+  });
   motion.addEventListener('change', schedule);
   update();
 })();
