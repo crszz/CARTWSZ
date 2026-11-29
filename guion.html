@@ -1861,6 +1861,7 @@ if (tiltContainer) {
 const tiles = Array.from(tiltContainer.querySelectorAll('.warp-card'));
 const n = tiles.length;
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
+const mobileCarousel = matchMedia('(max-width:759px), (pointer:coarse)');
 const CW = 256;
 const CH = 320;
 const CR = 10;
@@ -2612,7 +2613,7 @@ function drawFallback(ctx, w, h, unit, poses, canvases, bg, glows) {
             ...p,
             depth: p.pose[1]
         })).sort((a, b)=>b.depth - a.depth);
-    const strips = 32;
+    const strips = mobileCarousel.matches ? 18 : 32;
     const eps = 1.5 / Math.max(unit, 0.25);
     const half = CW / 2;
     const edgeY = (sv)=>{
@@ -2706,13 +2707,19 @@ let H = 0;
 let unit = 1;
 const resize = ()=>{
     const r = wrap.getBoundingClientRect();
-    const dpr = Math.min(window.devicePixelRatio || 1, lite ? 1 : 1.5);
+    // El lienzo y las texturas deben conservar la densidad Retina del teléfono.
+    // El presupuesto de píxeles evita multiplicar el coste en tabletas grandes.
+    const limit = mobileCarousel.matches
+        ? Math.min(3, Math.sqrt(1600000 / Math.max(1, r.width * r.height)))
+        : lite ? 1 : 1.5;
+    const dpr = Math.min(window.devicePixelRatio || 1, limit);
     W = Math.max(2, Math.round(r.width * dpr));
     H = Math.max(2, Math.round(r.height * dpr));
     if (canvas.width !== W) canvas.width = W;
     if (canvas.height !== H) canvas.height = H;
     unit = Math.min(W / (r.width < 600 ? 330 : 720), H / 360);
-    const want = Math.min(1024, Math.max(256, Math.round(CW * unit * 1.25)));
+    const textureDensity = mobileCarousel.matches ? 1.12 : 1.25;
+    const want = Math.min(1024, Math.max(256, Math.round(CW * unit * textureDensity)));
     if (want !== texW) paintAll(want);
 };
 const poseSet = (P)=>{
@@ -2827,7 +2834,8 @@ tghResumeTimer = setTimeout(() => { tghAutoActive = true; scheduleAdvance(TGH_DW
 const tickScroll = (now) => {
 tghRaf = null;
 if (!tghVisible || document.hidden) return;
-const dt = lastTickTime ? Math.min(0.05, (now - lastTickTime) / 1000) : 0.016;
+const maxFrameTime = mobileCarousel.matches ? 0.12 : 0.05;
+const dt = lastTickTime ? Math.min(maxFrameTime, (now - lastTickTime) / 1000) : 0.016;
 lastTickTime = now;
 if (!tghDragging) {
 const diff = tghTarget - tghPos;
@@ -2848,13 +2856,21 @@ lastTickTime = performance.now();
 tghRaf = requestAnimationFrame(tickScroll);
 }
 };
-const goTo = (nextIdx) => {
-pauseAutoplay();
+const goTo = (nextIdx, fromButton = false) => {
+if (fromButton && mobileCarousel.matches) {
+  // Las flechas usan la misma transición que el avance automático.
+  // Al llegar al destino, tickScroll vuelve a programar el avance.
+  clearTimeout(tghAdvTimer);
+  clearTimeout(tghResumeTimer);
+  tghAutoActive = true;
+} else {
+  pauseAutoplay();
+}
 tghTarget = nextIdx;
 scheduleTick();
 };
-if (prevBtn) prevBtn.addEventListener('click', () => goTo(Math.round(tghTarget) - 1));
-if (nextBtn) nextBtn.addEventListener('click', () => goTo(Math.round(tghTarget) + 1));
+if (prevBtn) prevBtn.addEventListener('click', () => goTo(Math.round(tghTarget) - 1, true));
+if (nextBtn) nextBtn.addEventListener('click', () => goTo(Math.round(tghTarget) + 1, true));
 let tghG = null;
 tiltContainer.addEventListener('pointerdown', (e) => {
 if (!e.isPrimary || (e.pointerType === 'mouse' && e.button !== 0)) return;
@@ -2897,7 +2913,10 @@ goTo(Math.round(tghPos) + (e.deltaX > 0 ? 1 : -1));
 }
 }
 }, { passive: false });
-new IntersectionObserver(([en]) => { tghVisible = en.isIntersecting; if (tghVisible) scheduleTick(); }).observe(tiltContainer);
+new IntersectionObserver(([entry]) => {
+  tghVisible = entry.isIntersecting;
+  if (tghVisible) scheduleTick();
+}).observe(tiltContainer);
 document.addEventListener('visibilitychange', () => { if (!document.hidden) scheduleTick(); });
 function prepareRenderer() {
   gls = createGL(canvas);
@@ -2921,9 +2940,11 @@ new IntersectionObserver(([entry], observer) => {
   tiltContainer.classList.toggle('has-renderer', Boolean(gls || ctx2d));
   observer.disconnect();
 }, {rootMargin:'220px'}).observe(wrap);
-new ResizeObserver(() => {
+function refreshRenderer() {
   if (painted) { resize(); renderTransforms(); }
-}).observe(wrap);
+}
+new ResizeObserver(refreshRenderer).observe(wrap);
+mobileCarousel.addEventListener('change', refreshRenderer);
 renderTransforms();
 scheduleTick();
 }
