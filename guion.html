@@ -3813,8 +3813,9 @@
 
       .campaign-walk {
         background-color:#292a2d;
-        background-image:linear-gradient(to bottom,#292a2d 0%,#28292c 9%,#242528 24%,#1c1d20 41%,#131416 58%,#0b0c0d 75%,#070708 88%,var(--outer) 100%);
-        background-position:bottom;
+        --walk-tones:#292a2d 0%,#28292c 9%,#242528 24%,#1c1d20 41%,#131416 58%,#0b0c0d 75%,#070708 88%,var(--outer) 100%;
+        background-image:linear-gradient(to top,var(--walk-tones)),linear-gradient(to bottom,var(--walk-tones));
+        background-position:top,bottom;
         background-size:100% clamp(300px,42vw,550px);
         background-repeat:no-repeat;
         color:#f5f5f7;
@@ -5055,15 +5056,15 @@
 
       // Beneficios · Texturas WebGL y tarjetas HTML de respaldo
       // 13 · Monetiza cada vista
-      imagen13: "https://picsum.photos/seed/benefit-money/600/750.webp",  // HTML: <img src="${item.image}" alt="" width="600" height="750" loading="lazy" decoding="async">
+      get imagen13() { return this.imagen1; },  // HTML: <img src="${item.image}" alt="" width="600" height="750" loading="lazy" decoding="async">
       // 14 · Tú eliges qué promover
-      imagen14: "https://picsum.photos/seed/benefit-freedom/600/750.webp",  // HTML: <img src="${item.image}" alt="" width="600" height="750" loading="lazy" decoding="async">
+      get imagen14() { return this.imagen3; },  // HTML: <img src="${item.image}" alt="" width="600" height="750" loading="lazy" decoding="async">
       // 15 · Casi cero requisitos
-      imagen15: "https://picsum.photos/seed/benefit-trust/600/750.webp",  // HTML: <img src="${item.image}" alt="" width="600" height="750" loading="lazy" decoding="async">
+      get imagen15() { return this.imagen5; },  // HTML: <img src="${item.image}" alt="" width="600" height="750" loading="lazy" decoding="async">
       // 16 · Pagos cada semana
-      imagen16: "https://picsum.photos/seed/benefit-control/600/750.webp",  // HTML: <img src="${item.image}" alt="" width="600" height="750" loading="lazy" decoding="async">
+      get imagen16() { return this.imagen7; },  // HTML: <img src="${item.image}" alt="" width="600" height="750" loading="lazy" decoding="async">
       // 17 · Founding Creators x2
-      imagen17: "https://picsum.photos/seed/benefit-founding/600/750.webp",  // HTML: <img src="${item.image}" alt="" width="600" height="750" loading="lazy" decoding="async">
+      get imagen17() { return this.imagen9; },  // HTML: <img src="${item.image}" alt="" width="600" height="750" loading="lazy" decoding="async">
 
       // Futuras campañas · Tarjetas generadas con JavaScript
       // 18 · Eventos y conciertos
