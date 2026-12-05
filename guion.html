@@ -3949,9 +3949,9 @@
             <div class="mosaic-column">
               <div class="mosaic-track">
                 <div class="mosaic-set">
-                  <img decoding="async" width="400" height="460" class="mosaic-tile" data-media="imagen1" alt="" loading="eager">
-                  <img decoding="async" width="400" height="460" class="mosaic-tile" data-media="imagen2" alt="">
-                  <img decoding="async" width="400" height="460" class="mosaic-tile" data-media="imagen3" alt="">
+                  <img decoding="async" width="400" height="460" class="mosaic-tile" data-media="imagen1" alt="" loading="lazy">
+                  <img loading="lazy" decoding="async" width="400" height="460" class="mosaic-tile" data-media="imagen2" alt="">
+                  <img loading="lazy" decoding="async" width="400" height="460" class="mosaic-tile" data-media="imagen3" alt="">
                 </div>
                 <div class="mosaic-set">
                   <img decoding="async" width="400" height="460" loading="lazy" class="mosaic-tile" data-media="imagen1" alt="">
@@ -3963,9 +3963,9 @@
             <div class="mosaic-column">
               <div class="mosaic-track">
                 <div class="mosaic-set">
-                  <img decoding="async" width="400" height="460" class="mosaic-tile" data-media="imagen4" alt="">
-                  <img decoding="async" width="400" height="460" class="mosaic-tile" data-media="imagen5" alt="">
-                  <img decoding="async" width="400" height="460" class="mosaic-tile" data-media="imagen6" alt="">
+                  <img loading="lazy" decoding="async" width="400" height="460" class="mosaic-tile" data-media="imagen4" alt="">
+                  <img loading="lazy" decoding="async" width="400" height="460" class="mosaic-tile" data-media="imagen5" alt="">
+                  <img loading="lazy" decoding="async" width="400" height="460" class="mosaic-tile" data-media="imagen6" alt="">
                 </div>
                 <div class="mosaic-set">
                   <img decoding="async" width="400" height="460" loading="lazy" class="mosaic-tile" data-media="imagen4" alt="">
@@ -3977,9 +3977,9 @@
             <div class="mosaic-column">
               <div class="mosaic-track">
                 <div class="mosaic-set">
-                  <img decoding="async" width="400" height="460" class="mosaic-tile" data-media="imagen7" alt="">
-                  <img decoding="async" width="400" height="460" class="mosaic-tile" data-media="imagen8" alt="">
-                  <img decoding="async" width="400" height="460" class="mosaic-tile" data-media="imagen9" alt="">
+                  <img loading="lazy" decoding="async" width="400" height="460" class="mosaic-tile" data-media="imagen7" alt="">
+                  <img loading="lazy" decoding="async" width="400" height="460" class="mosaic-tile" data-media="imagen8" alt="">
+                  <img loading="lazy" decoding="async" width="400" height="460" class="mosaic-tile" data-media="imagen9" alt="">
                 </div>
                 <div class="mosaic-set">
                   <img decoding="async" width="400" height="460" loading="lazy" class="mosaic-tile" data-media="imagen7" alt="">
@@ -4090,7 +4090,7 @@
             </header>
             <div class="tss-deck" id="tssDeck">
               <article class="tss-card" data-idx="0" style="z-index:1;--tss-accent:#FFD60A" aria-label="01 de 03: Tú eres quien recomienda">
-                <img decoding="async" width="1200" height="800" data-media="imagen10" alt="Tarjetas de TikTok" draggable="false" loading="eager">
+                <img decoding="async" width="1200" height="800" data-media="imagen10" alt="Tarjetas de TikTok" draggable="false" loading="lazy">
                 <div class="tss-body">
                   <div class="tss-top">
                     <span class="tss-num">01</span>
@@ -4118,7 +4118,7 @@
                 <div class="tss-shade"></div>
               </article>
               <article class="tss-card" data-idx="1" style="z-index:2;--tss-accent:#4F7AEE" aria-label="02 de 03: Tu estilo, tus redes, tu ritmo">
-                <img decoding="async" width="1200" height="800" data-media="imagen11" alt="Publicando en TikTok, Reels y Shorts" draggable="false" loading="eager">
+                <img decoding="async" width="1200" height="800" data-media="imagen11" alt="Publicando en TikTok, Reels y Shorts" draggable="false" loading="lazy">
                 <div class="tss-body">
                   <div class="tss-top">
                     <span class="tss-num">02</span>
@@ -5878,6 +5878,48 @@
       update();
     })();
 
+    // Actualiza las tres columnas con el desplazamiento real del documento.
+    (() => {
+      const mosaic = document.querySelector(".mosaic");
+      const grid = mosaic.querySelector(".mosaic-grid");
+      const tracks = mosaic.querySelectorAll(".mosaic-track");
+      const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+      let visible = true;
+      let frame = 0;
+
+      function draw() {
+        frame = 0;
+        if (!visible || reduced.matches) return;
+        const rect = mosaic.getBoundingClientRect();
+        const progress = Math.max(0, Math.min(1, (innerHeight - rect.top) / (innerHeight + rect.height)));
+        grid.style.transform = `perspective(1000px) rotateX(${18 - 15 * progress}deg) rotateY(${-24 + 21 * progress}deg) rotateZ(${-12 + 7 * progress}deg) translateZ(${-150 + 150 * progress}px)`;
+        tracks.forEach((track, index) => {
+          const offset = index === 1 ? -43 + 38 * progress : -3 - 38 * progress;
+          track.style.transform = `translate3d(0,${offset}%,0)`;
+        });
+      }
+
+      function schedule() {
+        if (visible && !reduced.matches && !frame) frame = requestAnimationFrame(draw);
+      }
+      if ("IntersectionObserver" in window) {
+        new IntersectionObserver(([entry]) => {
+          visible = entry.isIntersecting;
+          schedule();
+        }, { rootMargin: "100px" }).observe(mosaic);
+      }
+      reduced.addListener(() => {
+        if (reduced.matches) {
+          grid.style.removeProperty("transform");
+          tracks.forEach(track => track.style.removeProperty("transform"));
+        } else schedule();
+      });
+      window.addEventListener("scroll", schedule, { passive: true });
+      window.addEventListener("resize", schedule);
+      window.addEventListener("pageshow", schedule);
+      schedule();
+    })();
+
     document.addEventListener("DOMContentLoaded", () => {
       const MEDIA = window.CHAZKY_MEDIA || {};
       const nav = navigator;
@@ -6657,24 +6699,28 @@
         }
 
         function rebuildTextures(targetW) {
-          cardCanvases = warpCardsData.map((data) => {
+          const w = targetW;
+          const h = Math.round((targetW * CARD_H) / CARD_W);
+          texWidth = w;
+          if (glState) {
+            const { gl, tex } = glState;
+            gl.bindTexture(gl.TEXTURE_2D_ARRAY, tex);
+            gl.texImage3D(gl.TEXTURE_2D_ARRAY, 0, gl.RGBA8, w, h, warpCardsData.length, 0, gl.RGBA, gl.UNSIGNED_BYTE, null);
+          }
+          cardCanvases = [];
+          warpCardsData.forEach((data, idx) => {
             const c = document.createElement("canvas");
             c.width = targetW;
             c.height = Math.round((targetW * CARD_H) / CARD_W);
             paintWarpCard(c, data);
-            return c;
+            if (glState) {
+              const { gl } = glState;
+              gl.texSubImage3D(gl.TEXTURE_2D_ARRAY, 0, 0, 0, idx, w, h, 1, gl.RGBA, gl.UNSIGNED_BYTE, c);
+              c.width = c.height = 0;
+            } else cardCanvases.push(c);
           });
-          texWidth = targetW;
-
           if (glState) {
             const { gl, tex } = glState;
-            const w = cardCanvases[0].width;
-            const h = cardCanvases[0].height;
-            gl.bindTexture(gl.TEXTURE_2D_ARRAY, tex);
-            gl.texImage3D(gl.TEXTURE_2D_ARRAY, 0, gl.RGBA8, w, h, cardCanvases.length, 0, gl.RGBA, gl.UNSIGNED_BYTE, null);
-            cardCanvases.forEach((c, idx) => {
-              gl.texSubImage3D(gl.TEXTURE_2D_ARRAY, 0, 0, 0, idx, w, h, 1, gl.RGBA, gl.UNSIGNED_BYTE, c);
-            });
             gl.generateMipmap(gl.TEXTURE_2D_ARRAY);
             gl.texParameteri(gl.TEXTURE_2D_ARRAY, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
             gl.texParameteri(gl.TEXTURE_2D_ARRAY, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
@@ -6683,7 +6729,7 @@
             if (!isTouchOrSmall.matches && tex.aniso) {
               gl.texParameterf(gl.TEXTURE_2D_ARRAY, tex.aniso.TEXTURE_MAX_ANISOTROPY_EXT, 4);
             }
-            glState.layers = cardCanvases.length;
+            glState.layers = warpCardsData.length;
             glState.texW = w;
           }
         }
@@ -7853,9 +7899,6 @@
           } else {
             const counter = document.getElementById("counter-num");
             if (counter) counter.textContent = "322,572";
-            document.querySelectorAll(".mosaic-grid").forEach((el) => {
-              el.style.transform = "rotate(-8deg)";
-            });
           }
           return;
         }
@@ -7874,35 +7917,6 @@
             ease: "power2.out",
             onUpdate: () => { counterEl.textContent = Math.round(counterState.v).toLocaleString("en-US"); },
             delay: 0.3
-          });
-        }
-
-        // Parallax 3D del mosaico en Hero
-        const mosaicGrid = document.querySelector(".mosaic-grid");
-        if (mosaicGrid && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
-          const tracks = gsap.utils.toArray(".mosaic-track");
-          const heroTl = gsap.timeline({
-            scrollTrigger: {
-              trigger: mosaicGrid.parentElement,
-              start: "top bottom",
-              end: "bottom top",
-              invalidateOnRefresh: true,
-              scrub: true
-            }
-          });
-          heroTl.fromTo(
-            mosaicGrid,
-            { transformPerspective: 1000, rotationX: 18, rotationY: -24, rotationZ: -12, z: -150 },
-            { transformPerspective: 1000, rotationX: 3, rotationY: -3, rotationZ: -5, z: 0, duration: 1 },
-            0
-          );
-          tracks.forEach((track, i) => {
-            heroTl.fromTo(
-              track,
-              { yPercent: i === 1 ? -24 : -3 },
-              { yPercent: i === 1 ? -4 : -25, duration: 1 },
-              0
-            );
           });
         }
 
