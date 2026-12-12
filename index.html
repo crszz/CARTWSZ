@@ -100,13 +100,11 @@ main>.editorial-band{overflow-x:clip}
 #origen [data-mobile-deck] .origin-shadow{
  transform:translate(var(--slide-x,0px),30%) scale(1.25);opacity:var(--glow,0)
 }
-/* La transición entre cards se mantiene siempre (con "Reducir movimiento" también),
-   porque es el cambio de card en sí; solo la flotación continua respeta esa opción. */
+/* La transición entre cards se mantiene siempre (incluso con "Reducir movimiento"); solo la flotación continua respeta esa opción. */
 #origen [data-mobile-deck][data-moving] :is(.origin-sheet,.origin-shadow){
   transition:transform .55s cubic-bezier(.22,.8,.25,1),opacity .38s ease-out
 }
 @media(prefers-reduced-motion:reduce){
- /* Excepción a la regla global *{transition-duration:.01ms!important}: el cambio de card debe verse */
  #origen [data-mobile-deck][data-moving] :is(.origin-sheet,.origin-shadow){
   transition-property:transform,opacity!important;
   transition-duration:.55s,.38s!important;
@@ -784,7 +782,7 @@ we()};pageLanguage.localize(re);let dt=!1;new IntersectionObserver(([D],X)=>{D.i
 (function () {
 "use strict";
 const section = document.getElementById("origen");
-const jumpScroll = (top) => { try { window.scrollTo({top, behavior:"instant"}); } catch (_) { window.scrollTo(0, top); } };
+if (!section) return;
 const outer = section.querySelector(".origin-set");
 const view = outer.querySelector(".origin-window");
 const track = outer.querySelector(".origin-track");
@@ -898,7 +896,6 @@ let transition = null;
 let frame = 0;
 let visible = false;
 let lockUntil = 0;
-let mobileLockUntil = 0, mobilePinned = false, mobileLastY = 0;
 function scheduleFrame() {
 if (mobileDeck.matches) return;
 if (!frame && !document.hidden && geometry && visible && !reduceMotion)
@@ -953,35 +950,7 @@ visible = !document.hidden && bounds.top < innerHeight + 160 && bounds.bottom > 
 const next = Math.min(last, Math.max(0, Math.round(position / step)));
 if (mobileDeck.matches) {
 outer.toggleAttribute("data-moving", visible);
-const inRun = bounds.top <= 1 && bounds.top >= -last * step - 1;
-const nowT = performance.now();
-const startY = scrollY + bounds.top;
-const goingDown = scrollY >= mobileLastY;
-mobileLastY = scrollY;
-if (!inRun) {                                  // fuera del tramo: comportamiento normal
-mobilePinned = false;
 if (next !== index) jumpTo(next);
-return;
-}
-if (!mobilePinned) {                           // acaba de entrar: arranca en el extremo por donde entró
-mobilePinned = true;
-const entry = goingDown ? 0 : last;
-jumpTo(entry);
-mobileLockUntil = nowT + 450;
-jumpScroll(startY + step * entry);
-return;
-}
-if (nowT < mobileLockUntil) {                  // enfriamiento: absorbe la inercia del gesto anterior
-const want = startY + step * index;
-if (Math.abs(scrollY - want) > 2) jumpScroll(want);
-return;
-}
-if (next !== index) {                          // un gesto = una sola card, sin importar la inercia
-const to = index + Math.sign(next - index);
-jumpTo(to);
-mobileLockUntil = nowT + 600;
-jumpScroll(startY + step * to);
-}
 return;
 }
 if (!visible || reduceMotion) {
@@ -999,8 +968,7 @@ if (next < 0 || next > last) return false;
 const start = scrollY + run.getBoundingClientRect().top;
 // Safari puede notificar la nueva posición de scroll en el siguiente fotograma.
 if (next !== index) goTo(next);
-if (mobileDeck.matches) mobileLockUntil = performance.now() + 600;
-jumpScroll(start + step * next);
+window.scrollTo({top:start + step * next, behavior:"instant"});
 return true;
 }
 function pinned() {
@@ -1011,7 +979,7 @@ function enterDeck(delta) {
 const top = run.getBoundingClientRect().top;
 const distance = delta > 0 ? top : -top - last * step;
 if (distance <= 1 || distance > Math.abs(delta)) return false;
-jumpScroll(scrollY + Math.sign(delta) * distance);
+window.scrollTo({top:scrollY + Math.sign(delta) * distance, behavior:"instant"});
 sync();
 return true;
 }
@@ -1030,7 +998,6 @@ clearTimeout(wheelTail);
 wheelTail = setTimeout(releaseWheel, 150);
 }
 function exitDeck(fromWheel) {
-mobileLockUntil = 0;
 if (fromWheel) {
 exitStarted = performance.now();
 window.addEventListener("wheel", absorbTail, {capture:true, passive:false});
