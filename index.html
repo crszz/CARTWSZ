@@ -998,6 +998,17 @@ return;
 e.preventDefault();
 if (Math.abs(delta) >= 28) swipe.done = stepBy(Math.sign(delta));
 }, {passive:false});
+// Algunos navegadores entregan un gesto lateral sin un touchmove cancelable.
+section.addEventListener("touchend", e => {
+const start = swipe;
+swipe = null;
+if (!start || start.done || e.touches.length || !view.contains(e.target)) return;
+const end = e.changedTouches[0];
+if (!end) return;
+const dx = start.x - end.clientX, dy = start.y - end.clientY;
+if (Math.abs(dx) >= 28 && Math.abs(dx) > Math.abs(dy)) stepBy(Math.sign(dx));
+}, {passive:true});
+section.addEventListener("touchcancel", () => { swipe = null; }, {passive:true});
 window.addEventListener("keydown", e => {
 if (e.defaultPrevented || e.ctrlKey || e.metaKey || e.altKey ||
 e.target.closest?.("a,button,input,select,textarea,dialog,[contenteditable=true]")) return;
