@@ -100,28 +100,34 @@ main>.editorial-band{overflow-x:clip}
 #origen [data-mobile-deck] .origin-shadow{
  transform:translate(var(--slide-x,0px),30%) scale(1.25);opacity:var(--glow,0)
 }
-/* La transición entre cards se mantiene siempre (incluso con "Reducir movimiento"); solo la flotación continua respeta esa opción. */
-#origen [data-mobile-deck][data-moving] :is(.origin-sheet,.origin-shadow){
-  transition:transform .55s cubic-bezier(.22,.8,.25,1),opacity .38s ease-out
+#origen [data-mobile-deck][data-moving] .origin-sheet,
+#origen [data-mobile-deck][data-moving] .origin-shadow{
+ transition:transform .55s cubic-bezier(.22,.8,.25,1),opacity .38s ease-out
+}
+#origen [data-mobile-deck][data-moving] .origin-panel.is-center{
+ animation:origin-mobile-float 4.8s ease-in-out infinite
+}
+@keyframes origin-mobile-float{
+ 0%,100%{transform:translateY(0) rotate(0)}
+ 25%{transform:translateY(-10px) rotate(-.55deg)}
+ 75%{transform:translateY(10px) rotate(.55deg)}
 }
 @media(prefers-reduced-motion:reduce){
- #origen [data-mobile-deck][data-moving] :is(.origin-sheet,.origin-shadow){
-  transition-property:transform,opacity!important;
-  transition-duration:.55s,.38s!important;
-  transition-timing-function:cubic-bezier(.22,.8,.25,1),ease-out!important
+ /* Disolver sin desplazar ni girar el contenido. */
+ #origen [data-mobile-deck] .origin-sheet{
+  transform:none;opacity:0;transition-property:opacity;transition-duration:.18s!important
+ }
+ #origen [data-mobile-deck] .origin-sheet[data-current]{opacity:1}
+}
+@supports not (height:1svh){
+ #origen .origin-run[data-active] .origin-set[data-mobile-deck]{
+  --panel-h:clamp(285px,38vh,354px);padding-top:80px
+ }
+ @media(max-height:625px){#origen .origin-run[data-active] .origin-set[data-mobile-deck]{--panel-h:245px}}
+ @media(max-height:530px) and (min-width:640px){
+  #origen .origin-run[data-active] .origin-set[data-mobile-deck]{--panel-h:clamp(168px,44vh,210px);padding-top:74px}
  }
 }
-@media(prefers-reduced-motion:no-preference){
- #origen [data-mobile-deck][data-moving] .origin-panel.is-center{
-  animation:origin-mobile-float 4.8s ease-in-out infinite
- }
- @keyframes origin-mobile-float{
-  0%,100%{transform:translateY(0) rotate(0)}
-  25%{transform:translateY(-10px) rotate(-.55deg)}
-  75%{transform:translateY(10px) rotate(.55deg)}
- }
-}
-.origin-set[data-ready] .origin-window{-webkit-perspective:1200px}.origin-set[data-ready] .origin-track,.origin-set[data-ready] .origin-sheet,.origin-set[data-ready] .origin-panel{-webkit-transform-style:preserve-3d;-webkit-backface-visibility:visible}.origin-set .origin-shadow{will-change:transform,opacity}
 </style>
 <!-- Librerías GSAP (el catálogo CHAZKY_MEDIA y lógica viven al final del body) -->
 </head>
@@ -782,7 +788,6 @@ we()};pageLanguage.localize(re);let dt=!1;new IntersectionObserver(([D],X)=>{D.i
 (function () {
 "use strict";
 const section = document.getElementById("origen");
-if (!section) return;
 const outer = section.querySelector(".origin-set");
 const view = outer.querySelector(".origin-window");
 const track = outer.querySelector(".origin-track");
@@ -815,9 +820,11 @@ let index = 0;
 let geometry;
 // En teléfonos no se desplaza la tira 3D completa ni se espera a requestAnimationFrame.
 function placeMobileCards() {
-const stride = geometry.vw * (geometry.vw < 640 ? .87 : geometry.vw <= 1025 ? .63 : .43);
+const width = geometry ? geometry.vw : window.innerWidth;
+const stride = width * (width < 640 ? .87 : width <= 1025 ? .63 : .43);
 wrappers.forEach((sheet,i) => {
 const delta = i - index;
+sheet.toggleAttribute("data-current",delta === 0);
 const side = Math.sign(delta);
 const x = Math.max(-2, Math.min(2,delta)) * stride;
 sheet.style.setProperty("--slide-x", x+"px");
@@ -929,8 +936,8 @@ transition = null;
 index = i;
 state.pos = i;
 setActive(i);
-if (!geometry) return;
 if (mobileDeck.matches) { placeMobileCards(); return; }
+if (!geometry) return;
 render();
 ambient(0);
 }
@@ -949,7 +956,7 @@ const position = -bounds.top;
 visible = !document.hidden && bounds.top < innerHeight + 160 && bounds.bottom > -160;
 const next = Math.min(last, Math.max(0, Math.round(position / step)));
 if (mobileDeck.matches) {
-outer.toggleAttribute("data-moving", visible);
+outer.toggleAttribute("data-moving", visible && !reduceMotion);
 if (next !== index) jumpTo(next);
 return;
 }
@@ -1139,7 +1146,7 @@ resizeDeck();
 jumpTo(index);
 }
 setupRenderer();
-(mobileDeck.addEventListener ? mobileDeck.addEventListener("change", setupRenderer) : mobileDeck.addListener(setupRenderer));
+mobileDeck.addListener(setupRenderer);
 window.addEventListener("scroll", sync, {passive:true});
 window.addEventListener("pageshow", resizeDeck);
 window.addEventListener("resize", resizeDeck, {passive:true});
@@ -1149,11 +1156,8 @@ window.visualViewport.addEventListener("resize", resizeDeck, {passive:true});
 }
 document.addEventListener("visibilitychange", sync);
 document.addEventListener("chazky-language", () => { formatViews(); resizeDeck(); });
-const onMotion = () => { reduceMotion = motion.matches; jumpTo(index); sync(); };
-motion.addEventListener ? motion.addEventListener("change", onMotion) : motion.addListener(onMotion);
-if (window.ResizeObserver) { const ro = new ResizeObserver(resizeDeck); ro.observe(outer); ro.observe(view); }
-window.addEventListener("load", () => { resizeDeck(); requestAnimationFrame(resizeDeck); });
-window.addEventListener("orientationchange", () => setTimeout(resizeDeck, 250));
+motion.addListener(() => { reduceMotion = motion.matches; jumpTo(index); sync(); });
+if (window.ResizeObserver) new ResizeObserver(resizeDeck).observe(outer);
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(resizeDeck);
 })();
 </script>
