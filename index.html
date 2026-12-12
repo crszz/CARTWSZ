@@ -82,11 +82,10 @@ main>#unete{background-image:linear-gradient(to bottom,var(--pasos)),linear-grad
 .tss-track.near .tss-card{will-change:transform,opacity}
 .pi-scroll:not(.near) .pi-hint svg{animation-play-state:paused}
 main>.editorial-band{overflow-x:clip}
+#ganancias,#marcas,#library,#creadores{scroll-margin-top:max(0px,calc(var(--nav-h) + 12px - var(--sec-y)))}
+#income-title{scroll-margin-top:calc(var(--nav-h) + 16px)}
 .income-examples,.viral-story{position:relative;isolation:isolate}
 .origin-set[data-ready] .origin-window{touch-action:pan-y pinch-zoom}
-/* Entre los extremos, la sección gestiona el gesto sin arrastre nativo adicional. */
-#origen .origin-run[data-stepping],
-#origen .origin-run[data-stepping] .origin-window{touch-action:pinch-zoom}
 /* Móvil: cada tarjeta se mueve en su propia capa dentro de una única pantalla. */
 #origen [data-mobile-deck] .origin-fade{-webkit-mask-image:none;mask-image:none}
 #origen [data-mobile-deck] .origin-window{overflow:hidden;-webkit-perspective:none;perspective:none}
@@ -165,7 +164,7 @@ main>.editorial-band{overflow-x:clip}
 <a href="#marcas">Pagos</a>
 <a href="#simulador">Para marcas</a>
 <a href="#faq">FAQ</a></nav>
-<a href="#unete" class="lm-btn lm-nav"><span class="lm-shader" aria-hidden="true"></span><span class="lm-face" aria-hidden="true"></span><span class="lm-label">Ser Creador<svg class="lm-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"></path></svg></span></a></header>
+<a href="participa.html" class="lm-btn lm-nav"><span class="lm-shader" aria-hidden="true"></span><span class="lm-face" aria-hidden="true"></span><span class="lm-label">Ser Creador<svg class="lm-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"></path></svg></span></a></header>
 <main>
 <!-- 03. Hero -->
 <section class="hero" id="hero"><div class="mosaic" aria-hidden="true"><div class="mosaic-grid"><div class="mosaic-column"><div class="mosaic-track"><div class="mosaic-set"><img decoding="async" width="400" height="460" class="mosaic-tile" data-media="imagen1" alt="" loading="lazy"><img loading="lazy" decoding="async" width="400" height="460" class="mosaic-tile" data-media="imagen2" alt=""><img loading="lazy" decoding="async" width="400" height="460" class="mosaic-tile" data-media="imagen3" alt=""></div></div></div><div class="mosaic-column"><div class="mosaic-track"><div class="mosaic-set"><img loading="lazy" decoding="async" width="400" height="460" class="mosaic-tile" data-media="imagen4" alt=""><img loading="lazy" decoding="async" width="400" height="460" class="mosaic-tile" data-media="imagen5" alt=""><img loading="lazy" decoding="async" width="400" height="460" class="mosaic-tile" data-media="imagen6" alt=""></div></div></div><div class="mosaic-column"><div class="mosaic-track"><div class="mosaic-set"><img loading="lazy" decoding="async" width="400" height="460" class="mosaic-tile" data-media="imagen7" alt=""><img loading="lazy" decoding="async" width="400" height="460" class="mosaic-tile" data-media="imagen8" alt=""><img loading="lazy" decoding="async" width="400" height="460" class="mosaic-tile" data-media="imagen9" alt=""></div></div></div></div></div>
@@ -213,8 +212,8 @@ reduced.addListener(schedule);
 update();
 })();
 </script><div class="chazky-wrap hero-content"><h1><span class="hero-headline-line">¿Cuánto valen</span> <span class="hero-headline-line accent">tus vistas?</span></h1><p class="hero-sub">Si un video tuyo llega a 10.000 vistas verificadas, puedes ganar $42.000 COP. Descubre cómo elegir una campaña, publicar en tus redes y cobrar desde tu primer video.</p><div class="hero-ctas">
-<a href="#unete" class="lm-btn"><span class="lm-shader" aria-hidden="true"></span><span class="lm-face" aria-hidden="true"></span><span class="lm-label">Quiero ser Creador<svg class="lm-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"></path></svg></span></a>
-<a href="#creadores" class="lm-btn"><span class="lm-shader" aria-hidden="true"></span><span class="lm-face" aria-hidden="true"></span><span class="lm-label">¿Cuánto puedo ganar?</span></a></div><div class="hero-stat"><div>
+<a href="participa.html" class="lm-btn"><span class="lm-shader" aria-hidden="true"></span><span class="lm-face" aria-hidden="true"></span><span class="lm-label">Quiero ser Creador<svg class="lm-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"></path></svg></span></a>
+<a href="#ganancias" class="lm-btn"><span class="lm-shader" aria-hidden="true"></span><span class="lm-face" aria-hidden="true"></span><span class="lm-label">¿Cuánto puedo ganar?</span></a></div><div class="hero-stat"><div>
 <small>Ganas por 1K vistas</small>
 <strong class="accent">$4.200 COP</strong></div><div>
 <small>Vistas ya pagadas</small>
@@ -233,8 +232,8 @@ update();
 <!-- 04. El problema real -->
 <section id="origen" aria-labelledby="origen-heading"><div class="origin-layout"><div class="origin-run"><div class="origin-set"><header class="origin-intro">
 <span class="section-label section-label--problem">El problema real</span><h2 id="origen-heading">Tú creas las vistas.<br><span class="red">Las redes se quedan el dinero.</span></h2><p class="origin-summary">Elige una campaña y publica en tus redes. Aquí verás cuánto paga Chazky por tus vistas, qué necesitas para empezar y cuándo recibes tu dinero.</p></header><div class="origin-fade"><div class="origin-window" tabindex="0" role="region" aria-labelledby="origen-heading"><div class="origin-shadows" aria-hidden="true"></div><ol class="origin-track" role="list"><li class="origin-sheet"><article class="origin-panel"><div class="origin-visual" aria-hidden="true"><div><span class="origin-figure">1.000</span><small>vistas</small></div><span class="origin-coins"><i style="--n:4"></i><i style="--n:3"></i><i style="--n:2"></i><i style="--n:1"></i><i style="--n:0"></i></span></div><div class="origin-copy"><h3>De $0 a $4.200 COP</h3><p>Cobra $4.200 COP por cada 1.000 vistas reales en tus videos.</p></div></article></li><li class="origin-sheet"><article class="origin-panel"><div class="origin-visual" aria-hidden="true"><i class="origin-phone"></i><div><span class="origin-figure">0</span><small>seguidores mínimos</small></div></div><div class="origin-copy"><h3>Cero requisitos imposibles</h3><p>No necesitas miles de seguidores, RUT ni equipo profesional.</p></div></article></li><li class="origin-sheet"><article class="origin-panel"><div class="origin-visual" aria-hidden="true"><i class="origin-play"></i><span class="origin-figure">01</span></div><div class="origin-copy"><h3>Desde tu primer video</h3><p>Cada vista orgánica cuenta desde el día uno, sin importar tu tamaño.</p></div></article></li><li class="origin-sheet"><article class="origin-panel"><div class="origin-visual" aria-hidden="true"><div class="origin-platforms"><span>TikTok</span><span>Reels</span><span>Shorts</span></div></div><div class="origin-copy"><h3>En tus 3 redes favoritas</h3><p>Publica en TikTok, Reels o YouTube Shorts desde tu celular y a tu ritmo.</p></div></article></li><li class="origin-sheet"><article class="origin-panel"><div class="origin-visual" aria-hidden="true"><span class="origin-figure">100 %</span><span class="origin-rhythm"><i style="--h:12px"></i><i style="--h:24px"></i><i style="--h:38px"></i><i style="--h:53px"></i><i style="--h:36px"></i><i style="--h:20px"></i><i style="--h:30px"></i><i style="--h:41px"></i><i style="--h:25px"></i><i style="--h:14px"></i></span></div><div class="origin-copy"><h3>Cero guiones forzados</h3><p>Tú eliges qué marca, concierto o negocio recomendar con tu propio estilo.</p></div></article></li><li class="origin-sheet"><article class="origin-panel"><div class="origin-visual" aria-hidden="true"><span class="origin-figure">7</span><span class="origin-week"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div><div class="origin-copy"><h3>Pagos cada semana</h3><p>Recibe tus ganancias directo a Nequi o Daviplata con seguimiento en vivo.</p></div></article></li><li class="origin-sheet"><article class="origin-panel"><div class="origin-visual" aria-hidden="true"><div><span class="origin-figure">×2</span><small>tarifa por vista</small></div></div><div class="origin-copy"><h3>Founding Creators × 2</h3><p>Los primeros 100 creadores duplican su tarifa por vista de por vida.</p></div></article></li></ol></div></div><div class="origin-status" hidden aria-hidden="true"><b>01</b><span>/ 07</span></div></div></div><div class="origin-more">
-<a href="#unete">Quiero monetizar mis vistas</a>
-<a href="#creadores">Ver cuánto puedo ganar →</a></div></div>
+<a href="participa.html">Quiero monetizar mis vistas</a>
+<a href="#ganancias">Ver cuánto puedo ganar →</a></div></div>
 </section>
 <!-- 05. Cómo funciona (Sticky Stack) -->
 <section id="como-funciona" aria-label="Así ganas dinero en Chazky"><div class="tss-track" id="tssTrack"><div class="tss-stage" role="group" aria-label="Así ganas dinero en Chazky">
@@ -246,15 +245,15 @@ update();
 <span class="tss-num">01</span>
 <span class="tss-kick">Paso 01 · Autenticidad</span></div><div class="tss-bottom"><div class="tss-copy"><h3 class="tss-title">Tú eres quien recomienda.</h3><p class="tss-desc">La gente confía en creadores reales, no en anuncios fríos. Por eso las marcas prefieren pagarte a ti por contar su historia.</p><ul class="tss-tags"><li>Contenido real</li><li>Cero pauta fría</li><li>Tu propia audiencia</li></ul></div><div class="tss-buy"><div><div class="tss-price">$4.200 COP</div>
 <span class="tss-note">Por cada 1.000 vistas</span></div>
-<a class="tss-cta" href="#unete"> Registrarme gratis <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"></path></svg> </a></div></div></div><div class="tss-shade"></div></article><article class="tss-card" data-idx="1" style="z-index:2;--tss-accent:#4F7AEE" aria-label="02 de 03: Tu estilo, tus redes, tu ritmo"><img decoding="async" width="1200" height="800" data-media="imagen11" alt="Publicando en TikTok, Reels y Shorts" draggable="false" loading="lazy"><div class="tss-body"><div class="tss-top">
+<a class="tss-cta" href="participa.html"> Registrarme gratis <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"></path></svg> </a></div></div></div><div class="tss-shade"></div></article><article class="tss-card" data-idx="1" style="z-index:2;--tss-accent:#4F7AEE" aria-label="02 de 03: Tu estilo, tus redes, tu ritmo"><img decoding="async" width="1200" height="800" data-media="imagen11" alt="Publicando en TikTok, Reels y Shorts" draggable="false" loading="lazy"><div class="tss-body"><div class="tss-top">
 <span class="tss-num">02</span>
 <span class="tss-kick">Paso 02 · Libertad</span></div><div class="tss-bottom"><div class="tss-copy"><h3 class="tss-title">Tu estilo, tus redes, tu ritmo.</h3><p class="tss-desc">Publicas en TikTok, Instagram Reels o YouTube Shorts. Sin guiones forzados: recomiendas a tu manera y en tu tono.</p><ul class="tss-tags"><li>TikTok</li><li>Reels</li><li>YouTube Shorts</li></ul></div><div class="tss-buy"><div><div class="tss-price">Sin guiones</div>
 <span class="tss-note">100% a tu manera</span></div>
-<a class="tss-cta" href="#unete"> Elegir campaña <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"></path></svg> </a></div></div></div><div class="tss-shade"></div></article><article class="tss-card" data-idx="2" style="z-index:3;--tss-accent:#8C63DA" aria-label="03 de 03: Cada vista suma dinero real"><img decoding="async" width="1200" height="800" data-media="imagen12" alt="Una mano alcanza un billete bajo el agua" draggable="false" loading="lazy"><div class="tss-body"><div class="tss-top">
+<a class="tss-cta" href="participa.html"> Elegir campaña <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"></path></svg> </a></div></div></div><div class="tss-shade"></div></article><article class="tss-card" data-idx="2" style="z-index:3;--tss-accent:#8C63DA" aria-label="03 de 03: Cada vista suma dinero real"><img decoding="async" width="1200" height="800" data-media="imagen12" alt="Una mano alcanza un billete bajo el agua" draggable="false" loading="lazy"><div class="tss-body"><div class="tss-top">
 <span class="tss-num">03</span>
 <span class="tss-kick">Paso 03 · Monetización</span></div><div class="tss-bottom"><div class="tss-copy"><h3 class="tss-title">Cada vista suma dinero real.</h3><p class="tss-desc">Sin importar si tienes 500 o 50.000 seguidores. Si tu video capta miradas, cobras por cada 1.000 vistas verificadas.</p><ul class="tss-tags"><li>0 seguidores mín.</li><li>Nequi / Daviplata</li><li>Pago semanal</li></ul></div><div class="tss-buy"><div><div class="tss-price">Cada 7 días</div>
 <span class="tss-note">Sin mínimo de retiro</span></div>
-<a class="tss-cta" href="#unete"> Empezar a cobrar <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"></path></svg> </a></div></div></div><div class="tss-shade"></div></article></div></div></div>
+<a class="tss-cta" href="participa.html"> Empezar a cobrar <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"></path></svg> </a></div></div></div><div class="tss-shade"></div></article></div></div></div>
 </section>
 <!-- 06. Para creadores + Simulador -->
 <section class="section-pad" id="creadores"><div class="chazky-wrap">
@@ -265,10 +264,10 @@ update();
 <span class="feature-pill">Sin mínimos de publicación</span></article><article class="feature">
 <span class="feature-icon"> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"></path></svg> </span><h3>Crece con nosotros</h3><p>Los primeros 100 creadores son "Founding Creators": CPM 2x de por vida, prioridad en campañas y badge verificado.</p>
 <span class="feature-pill">Solo quedan 73 cupos</span></article></div><div class="split-cta-bar">
-<a href="#unete" class="lm-btn"><span class="lm-shader" aria-hidden="true"></span><span class="lm-face" aria-hidden="true"></span><span class="lm-label">Registrarme como creador</span></a>
+<a href="participa.html" class="lm-btn"><span class="lm-shader" aria-hidden="true"></span><span class="lm-face" aria-hidden="true"></span><span class="lm-label">Registrarme como creador</span></a>
 <a href="#marcas" class="split-link split-link--creator">Ver cómo y cuándo te pagamos →</a></div></div>
 </section>
-<section class="section-pad"><div class="chazky-wrap">
+<section class="section-pad" id="ganancias"><div class="chazky-wrap">
 <span class="section-label section-label--creator">Simulador de ingresos</span><h2>¿Cuánto puedes <span class="accent">ganar?</span></h2><p class="section-lead">Calcula tus ingresos según tu ritmo de publicación o revisa nuestros ejemplos reales basados en nuestro CPM de $4.200 COP por cada 1.000 vistas.</p><div class="sim-layout sim-layout--creator" aria-label="Calculadora de ganancias para creadores"><div class="sim-card"><div class="sim-group"><div class="sim-label">
 <span>Días que subirás contenido al mes</span>
 <strong id="cSimDaysVal">12 días</strong></div>
@@ -282,7 +281,7 @@ update();
 <span class="sim-summary-caption">Ganancia mensual estimada</span><div class="sim-total accent" id="cSimTotalMoney">
                   $252.000
 <span>COP</span></div></div>
-<a href="#unete" class="lm-btn lm-block sim-cta"><span class="lm-shader" aria-hidden="true"></span><span class="lm-face" aria-hidden="true"></span><span class="lm-label">Empezar a ganar esto<svg class="lm-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"></path></svg></span></a></div><div class="sim-result"><div class="sim-result-header"><h3>Proyección de vistas</h3>
+<a href="participa.html" class="lm-btn lm-block sim-cta"><span class="lm-shader" aria-hidden="true"></span><span class="lm-face" aria-hidden="true"></span><span class="lm-label">Empezar a ganar esto<svg class="lm-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"></path></svg></span></a></div><div class="sim-result"><div class="sim-result-header"><h3>Proyección de vistas</h3>
 <strong id="cSimHeaderViews">60K vistas</strong></div><div class="sim-chart" id="cSimChart"></div><div class="sim-legend">
 <span>Día 1</span>
 <span>Día 10</span>
@@ -318,7 +317,7 @@ update();
 <!-- 07. Beneficios (Carrusel Curvo WebGL) -->
 <section class="section-pad" id="beneficios"><div class="chazky-wrap beneficios-head">
 <span class="section-label section-label--creator">Por qué Chazky</span><h2>Lo que ganas siendo <span class="accent">Creador Chazky.</span></h2></div><div id="curved-carousel-container" class="clc-root"></div><div class="chazky-wrap"><div class="split-cta-bar beneficios-cta">
-<a href="#unete" class="split-link split-link--creator">Quiero ganar $4.200 por cada 1K vistas →</a></div></div>
+<a href="participa.html" class="split-link split-link--creator">Quiero ganar $4.200 por cada 1K vistas →</a></div></div>
 </section>
 <!-- 08. Para marcas + Simulador -->
 <section class="section-pad" id="simulador"><div class="chazky-wrap">
@@ -332,7 +331,7 @@ update();
 <span class="sim-summary-caption">Visualizaciones estimadas</span><div class="sim-total" id="simTotalViews">
                   166.667
 <span>vistas</span></div></div>
-<a href="#unete" class="lm-btn lm-block sim-cta"><span class="lm-shader" aria-hidden="true"></span><span class="lm-face" aria-hidden="true"></span><span class="lm-label">Lanzar esta campaña<svg class="lm-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"></path></svg></span></a></div><div class="sim-result"><div class="sim-result-header"><h3>Proyección a 30 días</h3>
+<a href="participa.html" class="lm-btn lm-block sim-cta"><span class="lm-shader" aria-hidden="true"></span><span class="lm-face" aria-hidden="true"></span><span class="lm-label">Lanzar esta campaña<svg class="lm-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"></path></svg></span></a></div><div class="sim-result"><div class="sim-result-header"><h3>Proyección a 30 días</h3>
 <strong id="simHeaderViews">167K</strong></div><div class="sim-chart" id="simChart"></div><div class="sim-legend">
 <span>Día 1</span>
 <span>Día 10</span>
@@ -344,13 +343,13 @@ update();
 <section class="library" id="library"><div class="library-heading chazky-wrap">
 <span class="section-label section-label--creator">Tipos de campaña</span><h2>Futuras campañas <span class="accent">donde puedes crear.</span></h2><p>Estos son los 3 tipos de campañas que encontrarás en Chazky. Elige las que más conecten con tu estilo y empieza a monetizar.</p></div><div class="cc-root" id="campaignCarousel" role="region" aria-roledescription="carrusel" aria-label="Tipos de campañas" tabindex="0"><div class="cc-atmo" aria-hidden="true"></div><div class="cc-stage"><div class="cc-floor" aria-hidden="true"></div></div><div class="cc-dots" aria-label="Seleccionar categoría"></div></div><div class="gallery" id="gallery"><div class="gallery-tilt"><div class="gallery-lane" aria-label="Galería de campañas"><div class="gallery-group"><div class="content-tile"><div class="tile-media"><img decoding="async" width="560" height="360" data-media="imagen21" alt="" loading="lazy"></div></div><div class="content-tile"><div class="tile-media"><img decoding="async" width="560" height="360" data-media="imagen22" alt="" loading="lazy"></div></div><div class="content-tile"><div class="tile-media"><img decoding="async" width="560" height="360" data-media="imagen23" alt="" loading="lazy"></div></div><div class="content-tile"><div class="tile-media"><img decoding="async" width="560" height="360" data-media="imagen24" alt="" loading="lazy"></div></div><div class="content-tile"><div class="tile-media"><img decoding="async" width="560" height="360" data-media="imagen25" alt="" loading="lazy"></div></div></div></div><div class="gallery-lane" aria-label="Galería de creadores"><div class="gallery-group"><div class="content-tile"><div class="tile-media"><img decoding="async" width="560" height="360" data-media="imagen26" alt="" loading="lazy"></div></div><div class="content-tile"><div class="tile-media"><img decoding="async" width="560" height="360" data-media="imagen27" alt="" loading="lazy"></div></div><div class="content-tile"><div class="tile-media"><img decoding="async" width="560" height="360" data-media="imagen28" alt="" loading="lazy"></div></div><div class="content-tile"><div class="tile-media"><img decoding="async" width="560" height="360" data-media="imagen29" alt="" loading="lazy"></div></div><div class="content-tile"><div class="tile-media"><img decoding="async" width="560" height="360" data-media="imagen30" alt="" loading="lazy"></div></div></div></div></div></div><div class="gallery-footer chazky-wrap"><div class="gallery-note">
 <span>Próximamente: nuevas campañas de conciertos, negocios y marcas.</span>
-<a href="#unete" class="split-link-inline split-link-inline--creator">Quiero ser de los primeros →</a></div><button class="motion-toggle" type="button" id="motionToggle" aria-pressed="false" aria-label="Pausar movimiento"> <svg class="icon-pause" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="6" y="4" width="4" height="16"></rect><rect x="14" y="4" width="4" height="16"></rect></svg> <svg class="icon-play" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"></path></svg> <span>Pausar</span> </button></div>
+<a href="participa.html" class="split-link-inline split-link-inline--creator">Quiero ser de los primeros →</a></div><button class="motion-toggle" type="button" id="motionToggle" aria-pressed="false" aria-label="Pausar movimiento"> <svg class="icon-pause" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="6" y="4" width="4" height="16"></rect><rect x="14" y="4" width="4" height="16"></rect></svg> <svg class="icon-play" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"></path></svg> <span>Pausar</span> </button></div>
 </section>
 <!-- 10. Pagos, requisitos y collage editorial -->
 <section class="section-pad" id="marcas"><div class="chazky-wrap dash-layout"><div class="dash-text">
 <span class="section-label section-label--creator">Pagos y requisitos</span><h2>Cómo te pagamos,<br><span class="accent">directo y manual.</span></h2><p class="dash-intro">Sin plataformas complicadas. Todo el proceso es manual y cercano: nos envías el enlace de tu video, validamos las vistas y te transferimos directo.</p><div class="dash-step"><div class="dash-step-num">1</div><div class="dash-step-content"><h4>¿Cómo se hace el pago?</h4><p>Transferencia manual directa a tu <strong>Nequi o Daviplata</strong>. Cada pago queda registrado en nuestro PayTracker público para total transparencia.</p></div></div><div class="dash-step"><div class="dash-step-num">2</div><div class="dash-step-content"><h4>¿Cada cuánto se paga?</h4><p><strong>Cada semana</strong> revisamos y liquidamos tus vistas orgánicas verificadas. Sin mínimo de retiro: si generaste vistas, cobras.</p></div></div><div class="dash-step"><div class="dash-step-num">3</div><div class="dash-step-content"><h4>Casi ningún requisito vs. la competencia</h4><p>No necesitas 10K seguidores como TikTok, ni 1K subs + 4.000 hrs como YouTube, ni RUT. Solo tu celular, cuenta pública y ganas de crear.</p></div></div><div class="split-cta-bar">
-<a href="#unete" class="lm-btn"><span class="lm-shader" aria-hidden="true"></span><span class="lm-face" aria-hidden="true"></span><span class="lm-label">Empezar a cobrar en Chazky<svg class="lm-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"></path></svg></span></a>
-<a href="#creadores" class="split-link split-link--creator">Ver tabla de ganancias →</a></div></div><div class="pay-card"><div class="receipt-head"><div class="receipt-top">
+<a href="participa.html" class="lm-btn"><span class="lm-shader" aria-hidden="true"></span><span class="lm-face" aria-hidden="true"></span><span class="lm-label">Empezar a cobrar en Chazky<svg class="lm-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"></path></svg></span></a>
+<a href="#income-title" class="split-link split-link--creator">Ver tabla de ganancias →</a></div></div><div class="pay-card"><div class="receipt-head"><div class="receipt-top">
 <span class="receipt-kicker">Comprobante de ejemplo</span>
 <span class="receipt-status"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M8 12.5l3 3 5-6"></path></svg>Enviado</span></div><div class="receipt-amount">
 <small>Pago semanal</small>
@@ -375,24 +374,22 @@ update();
 <span>00:47</span></div>
 <span class="audio-progress" aria-hidden="true"></span></div><button class="editorial-card editorial-question" type="button" aria-label="Ver preview"><span class="mini-image"><img decoding="async" width="360" height="200" data-media="imagen32" alt="" loading="lazy"><i><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"></path></svg></i></span><strong>¿A dónde te llevará?</strong><small>Pregunta</small></button><button class="editorial-card editorial-result" type="button" aria-label="Ver resultado"><img decoding="async" width="360" height="200" data-media="imagen33" alt="" loading="lazy"><strong>0 → 84K vistas</strong></button></div>
 <figcaption>Desde tu celular. Sin estudios caros.</figcaption></figure><div class="editorial-content"><h2>Hazle espacio<br>a tu próxima <span class="accent">idea.</span></h2><p>Un video distinto puede cambiarlo todo. Graba desde tu cuarto, cuenta una historia real sobre una marca o un evento y convierte tu creatividad en ingresos semanales.</p><div class="editorial-actions">
-<a href="#unete" class="lm-btn"><span class="lm-shader" aria-hidden="true"></span><span class="lm-face" aria-hidden="true"></span><span class="lm-label">Empezar como Creador</span></a>
+<a href="participa.html" class="lm-btn"><span class="lm-shader" aria-hidden="true"></span><span class="lm-face" aria-hidden="true"></span><span class="lm-label">Empezar como Creador</span></a>
 <a href="#library" class="split-link split-link--creator">Ver futuras campañas →</a></div><div class="trust"><div class="trust-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><path d="M22 4L12 14.01l-3-3"></path></svg>
 <span>Vistas 100%<br>verificadas</span></div><div class="trust-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="8" r="7"></circle><path d="M8.21 13.89L7 23l5-3 5 3-1.21-9.12"></path></svg>
 <span>Pagos semanales<br>por Nequi</span></div><div class="trust-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
 <span>Soporte<br>directo</span></div></div></div></div></section>
 <!-- 11. Comunidad de creadores -->
 <section class="people" id="creadores-lista"><div class="chazky-wrap"><h2>Los creadores<br>detrás del <span class="accent">frame.</span></h2><p>Ojos distintos. Historias infinitas.</p></div><div class="portrait-field"><ul class="creators"><li class="creator-arrival"><button class="creator" type="button" aria-label="Ver a Sofía"><span class="creator-plate" style="--tilt:-8deg"><span class="creator-backplate" aria-hidden="true"></span><span class="creator-body" aria-hidden="true"></span><span class="creator-avatar"><img decoding="async" width="300" height="300" data-media="imagen34" alt="Sofía" loading="lazy"></span><span class="creator-caption"><strong>Sofía</strong><span class="creator-badge">Creadora <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M7 17L17 7M7 7h10v10"></path></svg></span></span></span><small class="creator-specialty">Música & mood</small></button></li><li class="creator-arrival"><button class="creator" type="button" aria-label="Ver a Nyx"><span class="creator-plate" style="--tilt:6deg"><span class="creator-backplate" aria-hidden="true"></span><span class="creator-body" aria-hidden="true"></span><span class="creator-avatar"><img decoding="async" width="300" height="300" data-media="imagen35" alt="Nyx" loading="lazy"></span><span class="creator-caption"><strong>Nyx</strong><span class="creator-badge">Creador <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M7 17L17 7M7 7h10v10"></path></svg></span></span></span><small class="creator-specialty">Conciertos & flow</small></button></li><li class="creator-arrival"><button class="creator" type="button" aria-label="Ver a Mateo"><span class="creator-plate" style="--tilt:-5deg"><span class="creator-backplate" aria-hidden="true"></span><span class="creator-body" aria-hidden="true"></span><span class="creator-avatar"><img decoding="async" width="300" height="300" data-media="imagen36" alt="Mateo" loading="lazy"></span><span class="creator-caption"><strong>Mateo</strong><span class="creator-badge">Creador <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M7 17L17 7M7 7h10v10"></path></svg></span></span></span><small class="creator-specialty">Reseñas & café</small></button></li><li class="creator-arrival"><button class="creator" type="button" aria-label="Ver a Camila"><span class="creator-plate" style="--tilt:8deg"><span class="creator-backplate" aria-hidden="true"></span><span class="creator-body" aria-hidden="true"></span><span class="creator-avatar"><img decoding="async" width="300" height="300" data-media="imagen37" alt="Camila" loading="lazy"></span><span class="creator-caption"><strong>Camila</strong><span class="creator-badge">Creadora <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M7 17L17 7M7 7h10v10"></path></svg></span></span></span><small class="creator-specialty">El día a día, reencuadrado</small></button></li></ul></div><div class="chazky-wrap"><div class="split-cta-bar people-cta">
-<a href="#unete" class="split-link split-link--creator">Únete al equipo de Creadores →</a></div></div>
+<a href="participa.html" class="split-link split-link--creator">Únete al equipo de Creadores →</a></div></div>
 </section>
 <!-- 12. Preguntas frecuentes -->
 <section class="section-pad" id="faq"><div class="chazky-wrap"><h2 class="faq-title">Preguntas que<br>todos se hacen.</h2><div class="faq-grid"><details class="faq-item"><summary>¿De verdad me van a pagar?</summary><p>Sí. Publicamos un <strong>PayTracker público</strong> donde puedes ver cada pago que hemos hecho, a quién, y cuándo. Los pagos se hacen vía Nequi o Daviplata cada semana. Sin mínimo de retiro.</p></details><details class="faq-item"><summary>¿Cómo verifican las vistas?</summary><p>Usamos la API pública de cada plataforma (TikTok, YouTube, Instagram). Solo contamos vistas orgánicas verificadas. Nada de bots, nada de vistas pagadas.</p></details><details class="faq-item"><summary>¿Necesito muchos seguidores para empezar?</summary><p>No. En Chazky no necesitas 10.000 seguidores ni horas mínimas de reproducción. Cualquier persona con cuenta pública puede crear videos y cobrar desde sus primeras vistas.</p></details><details class="faq-item"><summary>¿Sobre qué tipo de campañas puedo crear?</summary><p>Eventos y conciertos, negocios o emprendimientos nuevos, y marcas personales o artistas. Tú eliges las campañas que más te gusten y publicas con tu propio estilo.</p></details><details class="faq-item"><summary>¿Puedo publicar en varias redes a la vez?</summary><p>Sí. Puedes subir tu contenido a TikTok, Instagram Reels y YouTube Shorts. Todas las vistas orgánicas verificadas suman para tu pago semanal.</p></details><details class="faq-item"><summary>¿Qué son los Founding Creators?</summary><p>Son los primeros 100 creadores en unirse a Chazky. Reciben CPM doble (2x) de por vida, acceso prioritario a las mejores campañas y badge verificado.</p></details></div><div class="split-cta-bar faq-cta">
-<a href="#unete" class="lm-btn"><span class="lm-shader" aria-hidden="true"></span><span class="lm-face" aria-hidden="true"></span><span class="lm-label">Regístrate gratis como Creador</span></a></div></div>
+<a href="participa.html" class="lm-btn"><span class="lm-shader" aria-hidden="true"></span><span class="lm-face" aria-hidden="true"></span><span class="lm-label">Regístrate gratis como Creador</span></a></div></div>
 </section>
-<!-- 13. Registro / Waitlist -->
+<!-- 13. Participación -->
 <section class="section-pad join-section" id="unete"><div class="chazky-wrap join-inner"><h2>En un chasquido,<br><span class="accent">empieza hoy.</span></h2><p class="join-lead">Estamos abriendo cupos por olas. Los primeros 100 creadores aseguran CPM 2x de por vida como Founding Creators.</p><div class="creator-cta-wrap"><div class="dual-cta-box"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="1.5" stroke-linecap="round"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"></path></svg><h3>Únete como <span class="accent">Creador</span></h3><p>Crea contenido sobre conciertos, negocios y marcas reales y gana $4.200 COP por cada 1.000 vistas directo a tu Nequi.</p>
-<form class="waitlist-form" data-role="creator">
-<input type="email" required placeholder="tu@correo.com" aria-label="Tu correo como creador"><button type="submit" class="lm-btn"><span class="lm-shader" aria-hidden="true"></span><span class="lm-face" aria-hidden="true"></span><span class="lm-label">Unirme</span></button>
-</form></div></div><p class="join-note">Sin spam. Solo te escribimos cuando abramos tu ola.</p></div>
+<a href="participa.html" class="lm-btn"><span class="lm-shader" aria-hidden="true"></span><span class="lm-face" aria-hidden="true"></span><span class="lm-label">Unirme</span></a></div></div></div>
 </section><div class="cf-wrap" id="cfWrap">
 <!-- 14. Footer --><footer class="cf-footer"><div class="cf-aurora" aria-hidden="true"></div><div class="cf-grid" aria-hidden="true"></div><div class="cf-giant" id="cfGiant" aria-hidden="true">CHAZKY</div><div class="cf-marquee" aria-hidden="true"><div class="cf-marquee-track"><div class="cf-marquee-item">
 <span>Crea contenido</span>
@@ -415,8 +412,8 @@ update();
 <i>✦</i>
 <span>Founding Creators</span>
 <i>✦</i></div></div></div><div class="cf-center"><h2 class="cf-heading" id="cfHeading">¿Listo para<br>empezar?</h2><div class="cf-links" id="cfLinks"><div class="cf-row">
-<a href="#unete" class="lm-btn cf-magnetic"><span class="lm-shader" aria-hidden="true"></span><span class="lm-face" aria-hidden="true"></span><span class="lm-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"></path></svg>Ser Creador</span></a>
-<a href="#creadores" class="lm-btn cf-magnetic"><span class="lm-shader" aria-hidden="true"></span><span class="lm-face" aria-hidden="true"></span><span class="lm-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1v22M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>Ver cuánto ganar</span></a></div><div class="cf-row">
+<a href="participa.html" class="lm-btn cf-magnetic"><span class="lm-shader" aria-hidden="true"></span><span class="lm-face" aria-hidden="true"></span><span class="lm-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"></path></svg>Ser Creador</span></a>
+<a href="#ganancias" class="lm-btn cf-magnetic"><span class="lm-shader" aria-hidden="true"></span><span class="lm-face" aria-hidden="true"></span><span class="lm-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1v22M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>Ver cuánto ganar</span></a></div><div class="cf-row">
 <a href="#beneficios" class="lm-btn lm-sm lm-static cf-magnetic">Beneficios</a>
 <a href="#library" class="lm-btn lm-sm lm-static cf-magnetic">Futuras campañas</a>
 <a href="#marcas" class="lm-btn lm-sm lm-static cf-magnetic">Pagos</a>
@@ -722,7 +719,7 @@ if (video.paused) video.play().catch(() => {});
 const Le=z.querySelector(".pi-overlay"),xe=z.querySelector(".pi-door--l"),ze=z.querySelector(".pi-door--r"),A=document.getElementById("hero"),H=z.querySelector(".pi-dots"),ye=A.querySelector("h1"),me=document.querySelector(".pi-continue"),Ie=xe.parentElement;Ie.style.setProperty("--door-poster",'url("'+K.poster+'")');const Ve=[K,Z];let Ke=!1,We=0,Se=0,ht=scrollY,gt=performance.now(),rt=!1,Be=-1,Ye=!0;const Ne=G=>G<0?0:G>1?1:G;function at(){const G=Ye&&!document.hidden&&Be<.98;if(Ke!==G){Ke=G;if(G)playDoors();else for(const video of Ve)video.pause()}}function yt(){Ve.some(G=>G.paused)&&(Ke=!1,at())}z.addEventListener("touchend",yt,{passive:!0}),z.addEventListener("click",yt),document.addEventListener("visibilitychange",at),K.addEventListener("timeupdate",()=>{Z.readyState>=2&&Math.abs(Z.currentTime-K.currentTime)>.5&&(Z.currentTime=K.currentTime)});function ot(){const G=ye.getBoundingClientRect().top-A.getBoundingClientRect().top,be=Math.max(82,Math.min(124,.314*z.clientWidth)),_e=pe.offsetHeight-H.offsetTop-H.offsetHeight;We=innerWidth<=759?Math.max(0,_e+G-be):Math.max(0,_e-72),A.style.setProperty("--intro-overlap",We+"px")}function nt(){const G=H.getBoundingClientRect().bottom,be=ye.getBoundingClientRect().top,_e=(G+be)/2;if(Be<.999||_e<90||_e>innerHeight-30||be-G<56)clearTimeout(Se),Se=0,me.hidden=!0;else{me.style.top=_e+"px";const ct=performance.now();Math.abs(scrollY-ht)/Math.max(1,ct-gt)>.45&&(clearTimeout(Se),Se=0,me.hidden=!0),me.hidden&&!Se&&(Se=setTimeout(()=>{Se=0,me.hidden=!1},700))}ht=scrollY,gt=performance.now()}function fe(){if(rt=!1,!Ye&&Be===1){me.hidden=!0,clearTimeout(Se),Se=0;return}const G=z.getBoundingClientRect(),be=Math.max(1,z.offsetHeight-pe.offsetHeight),_e=Math.max(0,-G.top),ct=Math.max(1,be-20),Tt=Ne((_e-ct)/20),Pe=.5*Ne(_e/ct)+.5*Tt;A.style.setProperty("--intro-shift",(We*(1-Tt)).toFixed(2)+"px"),(Be<0||Math.abs(Pe-Be)>4e-4)&&(Be=Pe,Le.inert=Pe>=.2,Le.style.visibility=Pe>=.2?"hidden":"visible",z.style.setProperty("--pi-p",Pe.toFixed(4)),z.style.setProperty("--pi-e",Ne(Pe/.22).toFixed(3)),z.style.setProperty("--pi-t",Ne(Pe/.26).toFixed(3)),z.style.setProperty("--pi-x",Ne((Pe-.04)/.28).toFixed(3)),innerWidth<=768?(xe.style.transform=`translate3d(0,${100*-Pe}%,0)`,ze.style.transform=`translate3d(0,${100*Pe}%,0)`):(xe.style.transform=`translate3d(${100*-Pe}%,0,0)`,ze.style.transform=`translate3d(${100*Pe}%,0,0)`)),document.body.classList.toggle("pi-intro",Pe<1),at(),nt()}const re=()=>{rt||(rt=!0,requestAnimationFrame(fe))};let it=null;window.addEventListener("scroll",()=>{if(Ye||Be!==1)re()},{passive:!0}),window.addEventListener("resize",()=>{clearTimeout(it),it=setTimeout(()=>{ot(),Be=-1,re()},200)},{passive:!0}),window.addEventListener("pageshow",()=>{Be=-1,re()}),"IntersectionObserver"in window&&new IntersectionObserver(([G])=>{Ye=G.isIntersecting,z.classList.toggle("near",Ye),at(),(Ye||Be!==1)&&re()}).observe(z),document.addEventListener("chazky-language",()=>{ot(),re()}),ot(),document.fonts?.ready.then(()=>{ot(),re()}),fe()})(),(()=>{
 const mobile = matchMedia("(max-width:759px), (pointer:coarse)");
 if (!mobile.matches) { (()=>{const z=document.querySelector(".mosaic"),pe=z.querySelector(".mosaic-grid"),K=z.querySelectorAll(".mosaic-track"),Z=matchMedia("(prefers-reduced-motion: reduce)");let Le=!0,xe=0;function ze(){if(xe=0,!Le||Z.matches)return;const H=z.getBoundingClientRect(),ye=Math.max(0,Math.min(1,(innerHeight-H.top)/(innerHeight+H.height)));pe.style.transform=`perspective(1000px) rotateX(${18-15*ye}deg) rotateY(${-24+21*ye}deg) rotateZ(${-12+7*ye}deg) translateZ(${-150+150*ye}px)`,K.forEach((me,Ie)=>{const Ve=Ie===1?-43+38*ye:-3-38*ye;me.style.transform=`translate3d(0,${Ve}%,0)`})}function A(){Le&&!Z.matches&&!xe&&(xe=requestAnimationFrame(ze))}"IntersectionObserver"in window&&new IntersectionObserver(([H])=>{Le=H.isIntersecting,z.classList.toggle("near",Le),A()},{rootMargin:"100px"}).observe(z),Z.addListener(()=>{Z.matches?(pe.style.removeProperty("transform"),K.forEach(H=>H.style.removeProperty("transform"))):A()}),window.addEventListener("scroll",A,{passive:!0}),window.addEventListener("resize",A),window.addEventListener("pageshow",A),A()})(); return; }
-})(),document.addEventListener("DOMContentLoaded",()=>{const z=window.CHAZKY_MEDIA||{},K=limited;const Z=matchMedia("(max-width:759px), (pointer:coarse)"),Le=()=>document.documentElement.lang==="en",xe=()=>Le()?"en-US":"es-CO",ze=m=>"$"+Math.round(m).toLocaleString(xe()),A=m=>m>=1e6?(m/1e6).toFixed(1).replace(".0","")+"M":m>=1e3?Math.round(m/1e3)+"K":m,H=document.getElementById("cSimDays"),ye=document.getElementById("cSimVideos"),me=document.getElementById("cSimViews"),Ie=document.getElementById("cSimDaysVal"),Ve=document.getElementById("cSimVideosVal"),Ke=document.getElementById("cSimViewsVal"),We=document.getElementById("cSimTotalMoney"),Se=document.getElementById("cSimHeaderViews"),ht=document.getElementById("cSimKpiVideos"),gt=document.getElementById("cSimKpiViews"),rt=document.getElementById("cSimKpiWeekly"),Be=document.getElementById("cSimChart");if(Be&&H&&ye&&me){for(let C=0;C<30;C++){const a=document.createElement("div");a.className="sim-bar",a.style.transform="scaleY(0)",Be.appendChild(a)}const m=Be.querySelectorAll(".sim-bar"),v=()=>{const C=parseInt(H.value,10),a=parseInt(ye.value,10),y=Math.min(15e3,parseInt(me.value,10)),S=C*a,T=S*y,N=Math.round(T/1e3*4200),P=Math.round(N/4),l=Le(),ce=xe();Ie.textContent=C+(l?C===1?" day":" days":C===1?" día":" días"),Ve.textContent=a+(l?a===1?" video/day":" videos/day":a===1?" video/día":" videos/día"),Ke.textContent=y.toLocaleString(ce)+(l?" views":" vistas"),We.firstChild.textContent=ze(N)+" ",Se.textContent=A(T)+(l?" views":" vistas"),ht.textContent=S.toLocaleString(ce),gt.textContent=T.toLocaleString(ce),rt.textContent=ze(P),m.forEach((J,d)=>{const I=(d+1)/30,x=d<C?1:.25;J.style.transform=`scaleY(${Math.max(.05,Math.pow(I,1.35)*x).toFixed(3)})`,J.style.opacity=d<C?"1":"0.35"})};H.addEventListener("input",v),ye.addEventListener("input",v),me.addEventListener("input",v),document.addEventListener("chazky-language",v),v()}const Ye=document.getElementById("simBudget"),Ne=document.getElementById("simCpm"),at=document.getElementById("simBudgetVal"),vt=document.getElementById("simCpmVal"),yt=document.getElementById("simTotalViews"),ot=document.getElementById("simHeaderViews"),nt=document.getElementById("simChart");if(nt&&Ye&&Ne){for(let C=0;C<30;C++){const a=document.createElement("div");a.className="sim-bar",a.style.transform="scaleY(0)",nt.appendChild(a)}const m=nt.querySelectorAll(".sim-bar"),v=()=>{const C=parseInt(Ye.value,10),a=parseInt(Ne.value,10),y=Math.round(C/a*1e3);at.textContent=ze(C)+" COP",vt.textContent=ze(a)+" COP",yt.firstChild.textContent=y.toLocaleString(xe())+" ",ot.textContent=A(y),m.forEach((S,T)=>{const N=(T+1)/30;S.style.transform=`scaleY(${Math.max(.05,Math.pow(N,1.5)).toFixed(3)})`})};Ye.addEventListener("input",v),Ne.addEventListener("input",v),document.addEventListener("chazky-language",v),v()}document.querySelectorAll(".waitlist-form").forEach(m=>{m.addEventListener("submit",v=>{v.preventDefault();const C=m.querySelector("button"),a=C.querySelector(".lm-label");C.disabled=!0,a.textContent="✓ ¡Listo!",pageLanguage.localize(a),m.querySelector("input").value="",setTimeout(()=>{a.textContent="Unirme",pageLanguage.localize(a),C.disabled=!1},2600)})});
+})(),document.addEventListener("DOMContentLoaded",()=>{const z=window.CHAZKY_MEDIA||{},K=limited;const Z=matchMedia("(max-width:759px), (pointer:coarse)"),Le=()=>document.documentElement.lang==="en",xe=()=>Le()?"en-US":"es-CO",ze=m=>"$"+Math.round(m).toLocaleString(xe()),A=m=>m>=1e6?(m/1e6).toFixed(1).replace(".0","")+"M":m>=1e3?Math.round(m/1e3)+"K":m,H=document.getElementById("cSimDays"),ye=document.getElementById("cSimVideos"),me=document.getElementById("cSimViews"),Ie=document.getElementById("cSimDaysVal"),Ve=document.getElementById("cSimVideosVal"),Ke=document.getElementById("cSimViewsVal"),We=document.getElementById("cSimTotalMoney"),Se=document.getElementById("cSimHeaderViews"),ht=document.getElementById("cSimKpiVideos"),gt=document.getElementById("cSimKpiViews"),rt=document.getElementById("cSimKpiWeekly"),Be=document.getElementById("cSimChart");if(Be&&H&&ye&&me){for(let C=0;C<30;C++){const a=document.createElement("div");a.className="sim-bar",a.style.transform="scaleY(0)",Be.appendChild(a)}const m=Be.querySelectorAll(".sim-bar"),v=()=>{const C=parseInt(H.value,10),a=parseInt(ye.value,10),y=Math.min(15e3,parseInt(me.value,10)),S=C*a,T=S*y,N=Math.round(T/1e3*4200),P=Math.round(N/4),l=Le(),ce=xe();Ie.textContent=C+(l?C===1?" day":" days":C===1?" día":" días"),Ve.textContent=a+(l?a===1?" video/day":" videos/day":a===1?" video/día":" videos/día"),Ke.textContent=y.toLocaleString(ce)+(l?" views":" vistas"),We.firstChild.textContent=ze(N)+" ",Se.textContent=A(T)+(l?" views":" vistas"),ht.textContent=S.toLocaleString(ce),gt.textContent=T.toLocaleString(ce),rt.textContent=ze(P),m.forEach((J,d)=>{const I=(d+1)/30,x=d<C?1:.25;J.style.transform=`scaleY(${Math.max(.05,Math.pow(I,1.35)*x).toFixed(3)})`,J.style.opacity=d<C?"1":"0.35"})};H.addEventListener("input",v),ye.addEventListener("input",v),me.addEventListener("input",v),document.addEventListener("chazky-language",v),v()}const Ye=document.getElementById("simBudget"),Ne=document.getElementById("simCpm"),at=document.getElementById("simBudgetVal"),vt=document.getElementById("simCpmVal"),yt=document.getElementById("simTotalViews"),ot=document.getElementById("simHeaderViews"),nt=document.getElementById("simChart");if(nt&&Ye&&Ne){for(let C=0;C<30;C++){const a=document.createElement("div");a.className="sim-bar",a.style.transform="scaleY(0)",nt.appendChild(a)}const m=nt.querySelectorAll(".sim-bar"),v=()=>{const C=parseInt(Ye.value,10),a=parseInt(Ne.value,10),y=Math.round(C/a*1e3);at.textContent=ze(C)+" COP",vt.textContent=ze(a)+" COP",yt.firstChild.textContent=y.toLocaleString(xe())+" ",ot.textContent=A(y),m.forEach((S,T)=>{const N=(T+1)/30;S.style.transform=`scaleY(${Math.max(.05,Math.pow(N,1.5)).toFixed(3)})`})};Ye.addEventListener("input",v),Ne.addEventListener("input",v),document.addEventListener("chazky-language",v),v()}
 (()=>{const m=document.getElementById("tssTrack");if(!m)return;const v=m.querySelector(".tss-stage"),C=Array.from(m.querySelectorAll(".tss-card")),a=document.getElementById("tssCount"),y=document.getElementById("tssRail"),S=matchMedia("(max-width:900px), (pointer:coarse)"),T=matchMedia("(prefers-reduced-motion: reduce)"),N=C.map(x=>x.querySelector(".tss-shade"));if("ResizeObserver"in window){const x=new ResizeObserver(_=>{S.matches&&_.forEach(({target:p})=>{p.style.setProperty("--stack-height",p.offsetHeight+"px")})});C.forEach(_=>x.observe(_))}let P=-1,l=0,ce=!1,J=v.offsetHeight||1;function d(){if(l=0,S.matches){const O=.52*window.innerHeight;let B=0;for(let q=1;q<C.length;q++)C[q].getBoundingClientRect().top<=O&&(B=q);P!==B&&(a.textContent=String(B+1).padStart(2,"0"),y.style.transform=`scaleX(${(B+1)/C.length})`,P=B);return}const x=m.getBoundingClientRect(),_=Math.max(1,x.height-J),p=Math.min(1,Math.max(0,-x.top/_))*(C.length-1),u=Math.round(p);C.forEach((O,B)=>{const q=Math.max(0,Math.min(1,B-p)),h=Math.max(0,Math.min(2,p-B)),M=105*q-2.8*h,Y=1-.045*h-.018*q;O.style.visibility=(T.matches?B!==u:q>=1)?"hidden":"visible",O.style.transform=T.matches?"none":`perspective(1400px) translate3d(0,${M.toFixed(3)}%,0) rotateX(${(5*q-5*h).toFixed(3)}deg) scale(${Y.toFixed(4)})`,N[B].style.opacity=T.matches?0:.18*h,u!==P&&(O.inert=B!==u,O.setAttribute("aria-hidden",String(B!==u)))}),P!==u&&(a.textContent=String(u+1).padStart(2,"0")),P=u,y.style.transform=`scaleX(${(p+1)/C.length})`}const I=()=>{ce&&!l&&(l=requestAnimationFrame(d))};new IntersectionObserver(([x])=>{ce=x.isIntersecting,m.classList.toggle("near",ce),ce&&I()},{rootMargin:"200px 0px"}).observe(m),window.addEventListener("scroll",I,{passive:!0}),window.addEventListener("resize",()=>{J=v.offsetHeight||1,I()},{passive:!0}),window.addEventListener("pageshow",I),S.addEventListener("change",()=>{C.forEach((x,_)=>{x.style.removeProperty("transform"),x.style.removeProperty("visibility"),x.removeAttribute("aria-hidden"),x.inert=!1,N[_].style.removeProperty("opacity")}),P=-1,d()}),T.addEventListener("change",I),d()})();const re=document.getElementById("curved-carousel-container");if(re){const m=[{title:"Monetiza cada vista",caption:"Cada 1.000 vistas que generes, ganas $4.200 COP. Sin mínimo de seguidores. Publicas contenido real sobre negocios o eventos y cobras cada semana directo a tu Nequi.",image:z.imagen13},{title:"Tú eliges qué promover",caption:"Entras a Chazky, ves las campañas activas y escoges las que van contigo. Conciertos, marcas, emprendimientos. Publicas con tu estilo, en tus redes.",image:z.imagen14},{title:"Casi cero requisitos",caption:"No necesitas 10K seguidores, no necesitas RUT, no necesitas equipo profesional. Solo tu celular, cuenta pública y ganas de crear desde el primer video.",image:z.imagen15},{title:"Pagos cada semana",caption:"Sin esperar meses ni mínimos de retiro. Liquidamos tus vistas orgánicas verificadas cada semana vía Nequi o Daviplata con PayTracker público.",image:z.imagen16},{title:"Founding Creators × 2",caption:"Los primeros 100 creadores ganan CPM doble de por vida, prioridad en campañas y badge verificado. Entrar temprano multiplica tus ingresos.",image:z.imagen17}],v="attribute vec2 aPos;uniform vec2 uRes;uniform vec2 uSize;uniform float uX;uniform float uBend;uniform float uVel;uniform float uIntro;uniform float uLift;varying vec2 vUv;varying float vX;void main(){vec2 p=vec2(uX+(aPos.x-.5)*uSize.x,(aPos.y-.5)*uSize.y);p.y-=(1.-uIntro)*uSize.y*.9;vec2 n=p/(uRes*.5);float x=clamp(n.x,-1.4,1.4);n.y*=1.+uBend*x*x;n.y+=uVel*.05*sin(aPos.x*3.14159)*(aPos.y-.5);n.x*=1.-.06*uBend*x*x;n.y+=uLift;vUv=aPos;vX=x;gl_Position=vec4(n,0.,1.);}",C="precision highp float;uniform sampler2D uTex;uniform vec2 uSize;uniform float uAspect;uniform float uVel;uniform float uIntro;uniform float uShift;uniform float uReady;varying vec2 vUv;varying float vX;float box(vec2 q,vec2 b,float r){vec2 d=abs(q)-b+r;return length(max(d,0.))+min(max(d.x,d.y),0.)-r;}void main(){float a=uSize.x/uSize.y;vec2 crop=min(vec2(1.),vec2(a/uAspect,uAspect/a));float room=(1.-crop.x)*.5;vec2 uv=vec2(.5+(vUv.x-.5)*crop.x+clamp(uShift,-room,room),vUv.y*crop.y);float ca=(.0012+.0045*vX*vX)*(1.+abs(uVel)*1.2);vec3 c=vec3(texture2D(uTex,uv+vec2(ca,0.)).r,texture2D(uTex,uv).g,texture2D(uTex,uv-vec2(ca,0.)).b);c=mix(vec3(.11,.11,.12),c,uReady);c*=1.-.42*min(1.,vX*vX);float d=box((vUv-.5)*uSize,uSize*.5,14.);float rim=smoothstep(-5.,0.,d);c+=rim*.10;c+=.07*smoothstep(.55,1.,vUv.y)*(1.-abs(vX));float al=smoothstep(.75,-.75,d)*uIntro;gl_FragColor=vec4(c*al,al);}";let a,y,S,T=[],N=0;const P={};let l=1,ce=1,J=1,d=1,I=1,x=1,_=null,p=!1,u=0,O=0,B=0,q=0,h=!1,M=0,Y=0,De=0,r=0,n=0,i=0;const f=(D,X,W)=>{const ee=D.createShader(X);return D.shaderSource(ee,W),D.compileShader(ee),ee},he=(D,X)=>{const W=[];for(let ee=0;ee<X;ee++)for(let Ae=0;Ae<D;Ae++){const Re=Ae/D,ke=(Ae+1)/D,L=ee/X,qe=(ee+1)/X;W.push(Re,L,ke,L,Re,qe,Re,qe,ke,L,ke,qe)}return new Float32Array(W)},ie=()=>{if(p&&T.length&&!document.hidden&&_===null)_=requestAnimationFrame(lt)},we=()=>{const D=m[i],X=re.querySelector(".clc-copy");X&&(X.innerHTML=`<h2 class="clc-title">${D.title}</h2><span class="clc-cap">${D.caption}</span>`,pageLanguage.localize(X));const W=re.querySelector(".clc-count");W&&(W.innerHTML=`0${i+1} <i>/ 0${m.length}</i>`);const ee=re.querySelector(".clc-bar>span");ee&&(ee.style.transform=`scaleX(${(i+1)/m.length})`)},Ee=()=>{const D=re.getBoundingClientRect();d=D.width,I=D.height,x=Math.min(K?1:Z.matches?1.25:1.5,window.devicePixelRatio||1,Math.sqrt((K?1000000:3200000)/Math.max(1,d*I)));const X=re.querySelector("canvas");if(!X)return;const width=Math.floor(d*x),height=Math.floor(I*x);if(X.width!==width)X.width=width;if(X.height!==height)X.height=height;const W=Math.min(d<640?.56*d:.22*d,.34*I);l=Math.round(W),ce=Math.round(W*(d<640?1.15:1.25)),J=.14*l,a.viewport(0,0,X.width,X.height),ie()},ge=()=>{if(!a)return;a.clearColor(0,0,0,0),a.clear(a.COLOR_BUFFER_BIT),a.uniform2f(P.uRes,d,I),a.uniform2f(P.uSize,l,ce),a.uniform1f(P.uBend,.55),a.uniform1f(P.uVel,Math.max(-1,Math.min(1,.12*B))),a.uniform1f(P.uLift,d<640?.38:.15);const D=l+J;for(let X=0;X<m.length;X++){let W=X-O;W=(W%m.length+m.length)%m.length,W>m.length/2&&(W-=m.length);const ee=W*D;if(Math.abs(ee)>.5*d+1.5*D)continue;const Ae=Math.max(0,Math.min(1,(1-.12*Math.abs(W))/.6)),Re=1-Math.pow(1-Ae,3);a.bindTexture(a.TEXTURE_2D,T[X].t),a.uniform1f(P.uX,ee),a.uniform1f(P.uIntro,Re),a.uniform1f(P.uAspect,T[X].aspect),a.uniform1f(P.uReady,T[X].ready?1:0),a.uniform1f(P.uShift,Math.max(-.05,Math.min(.05,.035*-W))),a.drawArrays(a.TRIANGLES,0,N)}},lt=D=>{const X=u?Math.min(.05,(D-u)/1e3):.016666666666666666;u=D,h||(B+=((q-O)*11*11-2*B*11)*X,O+=B*X,Math.abs(q-O)<5e-4&&Math.abs(B)<.001&&(O=q,B=0));let W=Math.round(O)%m.length;W<0&&(W+=m.length),W!==i&&(i=W,we()),ge(),h||O===q&&B===0||!p||document.hidden?(_=null,u=0):_=requestAnimationFrame(lt)},bt=()=>{const D=document.createElement("canvas");if(D.className="clc-canvas",re.appendChild(D),a=D.getContext("webgl",{premultipliedAlpha:!0,antialias:!1,depth:false,stencil:false,alpha:!0,powerPreference:"low-power"}),!a){re.classList.add("clc-fallback"),re.innerHTML='<div class="clc-fb-track">'+m.map((L,k)=>`<article class="clc-fb-card"><img data-media="imagen${13+k}" alt="" width="600" height="750" loading="lazy" decoding="async"><div><h3>${L.title}</h3><p>${L.caption}</p></div></article>`).join("")+"</div>";watchMedia(re);return}function setup(){
 y=a.createProgram(),a.attachShader(y,f(a,a.VERTEX_SHADER,v)),a.attachShader(y,f(a,a.FRAGMENT_SHADER,C)),a.linkProgram(y),a.useProgram(y);const X=he(20,6);N=X.length/2,S=a.createBuffer(),a.bindBuffer(a.ARRAY_BUFFER,S),a.bufferData(a.ARRAY_BUFFER,X,a.STATIC_DRAW);const W=a.getAttribLocation(y,"aPos");a.enableVertexAttribArray(W),a.vertexAttribPointer(W,2,a.FLOAT,!1,0,0),["uRes","uSize","uX","uBend","uVel","uIntro","uTex","uAspect","uShift","uReady","uLift"].forEach(L=>{P[L]=a.getUniformLocation(y,L)}),a.enable(a.BLEND),a.blendFunc(a.ONE,a.ONE_MINUS_SRC_ALPHA),a.pixelStorei(a.UNPACK_FLIP_Y_WEBGL,!0);
 }
@@ -794,7 +791,7 @@ if(p&&!document.hidden)wake();else suspend()
 document.addEventListener("visibilitychange",()=>{if(document.hidden)suspend();else if(p)wake()});
 we()};pageLanguage.localize(re);let dt=!1;new IntersectionObserver(([D],X)=>{D.isIntersecting&&!dt&&(dt=!0,X.disconnect(),p=!0,bt(),pageLanguage.localize(re),ie())},{rootMargin:"500px 0px"}).observe(re)}document.getElementById("cfTop")?.addEventListener("click",()=>{window.scrollTo({top:0,behavior:"smooth"})});const it=document.getElementById("cfWrap"),G=document.querySelector(".cf-footer");it&&G&&"IntersectionObserver"in window&&new IntersectionObserver(([m])=>{G.classList.toggle("is-live",m.isIntersecting)},{rootMargin:"150px"}).observe(it),(()=>{const m=document.getElementById("campaignCarousel");if(!m)return;const v=m.querySelector(".cc-stage"),C=m.querySelector(".cc-dots"),a=[{title:"Eventos y conciertos",text:"Cuenta cómo se vive un evento, desde la fila hasta el último aplauso.",meta:"Reels · TikTok",img:z.imagen18},{title:"Negocios por lanzar",text:"Presenta ese café, estudio o negocio que está por abrir sus puertas.",meta:"TikTok · Shorts",img:z.imagen19},{title:"Marcas personales",text:"Acerca a tu audiencia a un artista, un podcast o una voz que vale la pena conocer.",meta:"Todas las redes",img:z.imagen20}],y=a.length,S=Math.min(2,Math.floor((y-1)/2)),T=Math.min(2,Math.ceil((y-1)/2)),N=r=>(r%y+y)%y,P=new Map;let l=0,ce=0,J=!1,d=!0,narrow=false,dragFrame=0,I=0,x=280,_=null,p=0,u=null;C&&a.forEach((r,n)=>{const i=document.createElement("button");i.type="button",i.className="cc-dot",i.setAttribute("aria-label",`Ver ${r.title}`),i.addEventListener("click",()=>Y(n)),pageLanguage.localize(i),C.appendChild(i)});const O=(r,n)=>{const i=document.createElement("article");return i.className="cc-card",i.dataset.slot=n,i.innerHTML=`
 <div class="cc-media"><img data-media="imagen${18+N(n)}" alt="" width="720" height="360" draggable="false" decoding="async" loading="lazy" /><div class="cc-media-copy"><span class="cc-meta">${r.meta}</span><h3 class="cc-title">${r.title}</h3></div></div><div class="cc-body"><p class="cc-text">${r.text}</p><div class="cc-foot"><div class="cc-pay"><small>Base por 1.000 vistas</small><strong>$4.200 COP</strong></div>
-<a class="cc-go" href="#unete" aria-label="Quiero crear sobre ${r.title}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M7 7h10v10"/></svg></a></div></div>`,m.hasAttribute("data-loaded")&&(i.querySelector("img").src=r.img),pageLanguage.localize(i),i},B=(r,n)=>{const i=n-l,f=i+ce,he=Math.abs(f),ie=i<-S||i>T,we=n===l,Ee=narrow?90:130,ge=narrow?24:38;r.style.transform=`translate3d(${f*x}px,0,${-Math.min(he,3)*Ee}px) rotateY(${-Math.max(-ge,Math.min(ge,28*f))}deg) scale(${1-.08*Math.min(he,3)})`,r.style.opacity=ie?0:1,r.style.zIndex=10-Math.abs(i),r.style.pointerEvents=ie?"none":"",r.style.setProperty("--shade",(.22*Math.min(he,2)).toFixed(3)),r.toggleAttribute("data-active",we),r.setAttribute("aria-hidden",ie||!we?"true":"false"),r.querySelector(".cc-go").tabIndex=we?0:-1},q=()=>{const r=Array.from({length:S+T+3},(i,f)=>l+f-S-1),n=new Set(r);if(P.forEach((i,f)=>{n.has(f)||(i.remove(),P.delete(f))}),r.forEach(i=>{let f=P.get(i);const he=!f;he&&(f=O(a[N(i)],i),P.set(i,f)),B(f,i),he&&v.appendChild(f)}),C){const i=N(l);C.querySelectorAll(".cc-dot").forEach((f,he)=>{f.setAttribute("aria-current",String(he===i))})}},h=()=>{const r=v.clientWidth;narrow=r<640;let n,i;r>=1024?(n=Math.min(350,.28*r),i=1.08):r>=760?(n=Math.min(320,.36*r),i=.96):r>=540?(n=Math.min(310,.56*r),i=.85):(n=Math.min(300,.78*r),i=.82),m.style.setProperty("--cc-w",n+"px"),x=n*i,q()},M=()=>{if(clearTimeout(_),J||!d||document.hidden)return;const r=Math.max(5e3,I-performance.now());_=setTimeout(()=>Y(l+1,!1),r)},Y=(r,n=!0)=>{l=r,ce=0,n&&(I=performance.now()+15e3),q(),M()};m.addEventListener("keydown",r=>{r.key==="ArrowRight"?(r.preventDefault(),Y(l+1)):r.key==="ArrowLeft"&&(r.preventDefault(),Y(l-1))}),v.addEventListener("click",r=>{if(performance.now()<p){r.preventDefault();return}const n=r.target.closest(".cc-card");if(!n)return;const i=+n.dataset.slot;i!==l&&(r.preventDefault(),Y(i))}),v.addEventListener("pointerdown",r=>{!r.isPrimary||r.pointerType==="mouse"&&r.button!==0||(u={x:r.clientX,y:r.clientY,t:performance.now(),h:!1})}),v.addEventListener("pointermove",r=>{if(!u)return;const n=r.clientX-u.x,i=r.clientY-u.y;if(!u.h){if(Math.abs(i)>8&&Math.abs(i)>.7*Math.abs(n)){u=null;return}if(!(Math.abs(n)>14&&Math.abs(n)>1.8*Math.abs(i)))return;u.h=!0,u.x=r.clientX,u.t=performance.now(),v.setPointerCapture(r.pointerId),J=!0,v.classList.add("is-dragging"),clearTimeout(_)}ce=Math.max(-1.2,Math.min(1.2,(r.clientX-u.x)/x)),dragFrame||(dragFrame=requestAnimationFrame(()=>{dragFrame=0;if(J)q()}))}),v.addEventListener("touchmove",r=>{J&&r.cancelable&&r.preventDefault()},{passive:!1});const De=(r,n)=>{const i=u;if(u=null,!i||!i.h){M();return}const f=r.clientX-i.x,he=Math.abs(f)/Math.max(1,performance.now()-i.t);let ie=l;!n&&(Math.abs(f)>Math.min(55,.25*x)||Math.abs(f)>14&&he>.35)&&(ie=l+(f<0?1:-1)),p=performance.now()+300,J=!1,v.classList.remove("is-dragging"),v.hasPointerCapture?.(r.pointerId)&&v.releasePointerCapture(r.pointerId),Y(ie)};v.addEventListener("pointerup",r=>De(r,!1)),v.addEventListener("pointercancel",r=>De(r,!0)),document.addEventListener("visibilitychange",M),new IntersectionObserver(([r])=>{d=r.isIntersecting,M()}).observe(m),new ResizeObserver(h).observe(v),h(),M()})(),(function m(v){if(typeof gsap>"u"){if(v<20)setTimeout(()=>m(v+1),100);else{const d=document.getElementById("counter-num");d&&(d.textContent="322,572")}return}gsap.registerPlugin(ScrollTrigger),ScrollTrigger.config({ignoreMobileResize:!0}),window.MotionPathPlugin&&gsap.registerPlugin(MotionPathPlugin);const C={v:319386},a=document.getElementById("counter-num");a&&gsap.to(C,{v:322572,duration:2.6,ease:"power2.out",onUpdate:()=>{a.textContent=Math.round(C.v).toLocaleString("en-US")},delay:.3});const y=(d,I,x,_)=>{const p=Array.from(I);if(!d||!p.length||!("IntersectionObserver"in window))return;gsap.set(p,x);const u=new IntersectionObserver(O=>{O[0].isIntersecting&&(u.disconnect(),gsap.to(p,Object.assign({duration:.65,ease:"power3.out",clearProps:"transform,opacity"},_)))},{threshold:.01,rootMargin:"0px 0px -10px 0px"});u.observe(d)};gsap.utils.toArray(".feature-grid").forEach(d=>{y(d,d.querySelectorAll(".feature"),{y:24,opacity:0},{y:0,opacity:1,stagger:.12,duration:.65}),y(d,d.querySelectorAll(".feature-icon"),{scale:.6},{scale:1,stagger:.12,duration:.55,ease:"back.out(1.5)"})});const S=document.getElementById("gallery"),T=document.getElementById("motionToggle");let N=!1;if(T&&(document.addEventListener("chazky-language",()=>{T.setAttribute("aria-label",pageLanguage.translate(N?"Reanudar movimiento":"Pausar movimiento"))}),T.addEventListener("click",()=>{N=!N,T.setAttribute("aria-pressed",String(N)),T.querySelector(".icon-pause").style.display=N?"none":"block",T.querySelector(".icon-play").style.display=N?"block":"none";const d=T.querySelector("span");d.textContent=N?"Reanudar":"Pausar",T.setAttribute("aria-label",pageLanguage.translate(N?"Reanudar movimiento":"Pausar movimiento")),pageLanguage.localize(d)})),S){const d=gsap.utils.toArray(".gallery-lane").map((p,u)=>({lane:p,group:p.firstElementChild,direction:u===0?1:-1,period:0,position:0,rendered:0,resumeAt:0})),I=()=>{d.forEach(p=>{const u=p.group.offsetWidth;u!==p.period&&(p.position=p.period?p.position/p.period*u:p.direction===1?0:u,p.period=u,p.lane.scrollLeft=p.position,p.rendered=p.lane.scrollLeft)})},x=(p,u)=>{if(document.hidden||N)return;const O=!!S.querySelector(":focus-visible")||S.matches(":active"),B=d.map(h=>h.lane.scrollLeft);d.forEach((h,M)=>{const Y=B[M];Y!==h.rendered&&(h.position=Y,h.rendered=Y,h.resumeAt=p+.8)});const q=[];d.forEach(h=>{p<h.resumeAt||O||!h.period||(h.position=gsap.utils.wrap(0,h.period,h.position+h.direction*Math.min(u,48)*.032),q.push(h))}),q.forEach(h=>{h.lane.scrollLeft=h.position}),q.forEach(h=>{h.rendered=h.lane.scrollLeft})};d.forEach(p=>{let u=null,O=0,B=0,q=0,h=null;const M=p.lane,Y=()=>{if(!p.period)return 0;const n=M.scrollLeft;return n>=p.period?M.scrollLeft=n-p.period:n<=0&&(M.scrollLeft=n+p.period),M.scrollLeft-n},De=()=>{O*=.94,Math.abs(O)<.04?h=null:(M.scrollLeft-=16*O,Y(),h=requestAnimationFrame(De))};M.addEventListener("dragstart",n=>n.preventDefault()),M.addEventListener("pointerdown",n=>{!n.isPrimary||n.pointerType==="mouse"&&n.button!==0||(cancelAnimationFrame(h),h=null,O=0,u={x:n.clientX,y:n.clientY,s:M.scrollLeft,h:!1},B=n.clientX,q=n.timeStamp)}),M.addEventListener("pointermove",n=>{if(!u)return;const i=n.clientX-u.x,f=n.clientY-u.y;if(!u.h){if(Math.abs(f)>8&&Math.abs(f)>.7*Math.abs(i)){u=null;return}if(!(Math.abs(i)>10&&Math.abs(i)>1.8*Math.abs(f)))return;u.h=!0,u.x=n.clientX,u.s=M.scrollLeft,B=n.clientX,q=n.timeStamp,M.setPointerCapture(n.pointerId)}M.scrollLeft=u.s-(n.clientX-u.x),u.s+=Y();const he=Math.max(1,n.timeStamp-q);O=.6*O+(n.clientX-B)/he*.4,B=n.clientX,q=n.timeStamp});const r=()=>{const n=u&&u.h;u=null,n&&(h=requestAnimationFrame(De))};M.addEventListener("pointerup",r),M.addEventListener("pointercancel",r),M.addEventListener("touchmove",n=>{u&&u.h&&n.cancelable&&n.preventDefault()},{passive:!1})}),I();const _=new ResizeObserver(I);d.forEach(p=>_.observe(p.group)),new IntersectionObserver(([p])=>{gsap.ticker.remove(x),p.isIntersecting&&gsap.ticker.add(x)}).observe(S)}gsap.utils.toArray(".sim-card").forEach(d=>y(d,[d],{y:40,opacity:0},{y:0,opacity:1,duration:.8})),gsap.utils.toArray(".sim-result").forEach(d=>y(d,[d],{y:40,opacity:0},{y:0,opacity:1,duration:.8,delay:.15})),y(document.querySelector(".pay-card"),document.querySelectorAll(".pay-card"),{y:40,opacity:0,scale:.97},{y:0,opacity:1,scale:1,duration:.9}),y(document.querySelector(".dash-layout"),document.querySelectorAll(".dash-step"),{x:-30,opacity:0},{x:0,opacity:1,stagger:.15,duration:.7}),gsap.timeline({defaults:{ease:"power2.out"},scrollTrigger:{trigger:".editorial",start:"top 88%",end:innerWidth>=760?"center 43%":"top 12%",scrub:.45,invalidateOnRefresh:!0}}).addLabel("grow",0).fromTo(".editorial-media",{scale:.65,yPercent:12},{scale:1,yPercent:0,duration:.75,ease:"none"},"grow").addLabel("assemble",.42).fromTo(".editorial-toolbar",{x:-65,autoAlpha:0},{x:0,autoAlpha:1,duration:.38},"assemble").fromTo(".audio-card",{y:56,autoAlpha:0},{y:0,autoAlpha:1,duration:.4},"assemble+=.1").fromTo(".editorial-question",{x:38,y:26,scale:.7,autoAlpha:0},{x:0,y:0,scale:1,autoAlpha:1,duration:.43,ease:"back.out(1.1)"},"assemble+=.14").fromTo(".editorial-actions",{x:35,autoAlpha:0},{x:0,autoAlpha:1,duration:.35},"assemble+=.15").fromTo(".trust-item",{x:20,autoAlpha:0},{x:0,autoAlpha:1,duration:.3,stagger:.07},"assemble+=.3").fromTo(".editorial-result",{scale:.85,autoAlpha:0},{scale:1,autoAlpha:1,duration:.25},"assemble+=.66");const P=document.querySelector(".portrait-field");if(P){const d=gsap.timeline({defaults:{ease:"power2.out"},scrollTrigger:{trigger:".people",start:"clamp(top 72%)",end:"clamp(bottom 92%)",scrub:.6,invalidateOnRefresh:!0}});document.querySelectorAll(".creator-arrival").forEach((I,x)=>{const _=x===1||x===2,p=x<2?-1:1,u=_?.22+.09*(x-1):1.02+(x===3?.08:0),O=I.querySelector(".creator-backplate"),B=I.querySelector(".creator-avatar"),q=I.querySelector(".creator-body"),h=I.querySelector(".creator-caption"),M=parseFloat(getComputedStyle(I.querySelector(".creator-plate")).getPropertyValue("--tilt"))||0,Y=P.clientWidth*(innerWidth>=760?.34:.23);_?d.fromTo(I,{y:110,scale:.7},{y:0,scale:1,duration:.94},0):d.fromTo(I,{x:p*Y,y:56,scale:.72},{x:0,y:0,scale:1,duration:1.05,motionPath:{path:[{x:p*Y,y:56},{x:p*Y*.43,y:-28},{x:0,y:0}],curviness:1.2}},.48),d.fromTo(O,{opacity:0,rotation:M+16*p},{opacity:1,rotation:M,duration:.85},_?0:.2).fromTo(B,{scale:.1,autoAlpha:0},{scale:1,autoAlpha:1,duration:.46,ease:"power3.out"},u).fromTo(q,{scale:.88,opacity:0},{scale:1,opacity:1,duration:.48},u+.24).fromTo(h,{y:8,autoAlpha:0},{y:0,autoAlpha:1,duration:.25},u+.47)})}const l=document.querySelector(".waveform");l&&[5,11,18,9,22,15,8,24,30,16,23,11,20,28,16,9,21,32,19,25,14,7,15,23,12,29,18,8,20,13,6,11].forEach(d=>{const I=document.createElement("i");I.style.height=d+"px",l.appendChild(I)}),y(document.querySelector(".creator-cta-wrap"),document.querySelectorAll(".dual-cta-box"),{y:30,opacity:0},{y:0,opacity:1,stagger:.15,duration:.6});const ce=document.getElementById("cfWrap");ce&&(gsap.fromTo("#cfGiant",{y:"10vh",scale:.8,opacity:0},{y:"0vh",scale:1,opacity:1,ease:"power1.out",scrollTrigger:{trigger:ce,start:"top 80%",end:"bottom bottom",scrub:1}}),gsap.fromTo(["#cfHeading","#cfLinks"],{y:30},{y:0,stagger:.15,ease:"power3.out",scrollTrigger:{trigger:ce,start:"top 88%",end:"top 45%",scrub:1}})),document.fonts?.ready?.then(()=>ScrollTrigger.refresh()),window.addEventListener("load",()=>ScrollTrigger.refresh());const J=document.getElementById("faq");J&&new IntersectionObserver((d,I)=>{d[0].isIntersecting&&(requestAnimationFrame(()=>ScrollTrigger.refresh()),I.disconnect())},{rootMargin:"300px"}).observe(J)})(0)});
+<a class="cc-go" href="participa.html" aria-label="Quiero crear sobre ${r.title}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M7 7h10v10"/></svg></a></div></div>`,m.hasAttribute("data-loaded")&&(i.querySelector("img").src=r.img),pageLanguage.localize(i),i},B=(r,n)=>{const i=n-l,f=i+ce,he=Math.abs(f),ie=i<-S||i>T,we=n===l,Ee=narrow?90:130,ge=narrow?24:38;r.style.transform=`translate3d(${f*x}px,0,${-Math.min(he,3)*Ee}px) rotateY(${-Math.max(-ge,Math.min(ge,28*f))}deg) scale(${1-.08*Math.min(he,3)})`,r.style.opacity=ie?0:1,r.style.zIndex=10-Math.abs(i),r.style.pointerEvents=ie?"none":"",r.style.setProperty("--shade",(.22*Math.min(he,2)).toFixed(3)),r.toggleAttribute("data-active",we),r.setAttribute("aria-hidden",ie||!we?"true":"false"),r.querySelector(".cc-go").tabIndex=we?0:-1},q=()=>{const r=Array.from({length:S+T+3},(i,f)=>l+f-S-1),n=new Set(r);if(P.forEach((i,f)=>{n.has(f)||(i.remove(),P.delete(f))}),r.forEach(i=>{let f=P.get(i);const he=!f;he&&(f=O(a[N(i)],i),P.set(i,f)),B(f,i),he&&v.appendChild(f)}),C){const i=N(l);C.querySelectorAll(".cc-dot").forEach((f,he)=>{f.setAttribute("aria-current",String(he===i))})}},h=()=>{const r=v.clientWidth;narrow=r<640;let n,i;r>=1024?(n=Math.min(350,.28*r),i=1.08):r>=760?(n=Math.min(320,.36*r),i=.96):r>=540?(n=Math.min(310,.56*r),i=.85):(n=Math.min(300,.78*r),i=.82),m.style.setProperty("--cc-w",n+"px"),x=n*i,q()},M=()=>{if(clearTimeout(_),J||!d||document.hidden)return;const r=Math.max(5e3,I-performance.now());_=setTimeout(()=>Y(l+1,!1),r)},Y=(r,n=!0)=>{l=r,ce=0,n&&(I=performance.now()+15e3),q(),M()};m.addEventListener("keydown",r=>{r.key==="ArrowRight"?(r.preventDefault(),Y(l+1)):r.key==="ArrowLeft"&&(r.preventDefault(),Y(l-1))}),v.addEventListener("click",r=>{if(performance.now()<p){r.preventDefault();return}const n=r.target.closest(".cc-card");if(!n)return;const i=+n.dataset.slot;i!==l&&(r.preventDefault(),Y(i))}),v.addEventListener("pointerdown",r=>{!r.isPrimary||r.pointerType==="mouse"&&r.button!==0||(u={x:r.clientX,y:r.clientY,t:performance.now(),h:!1})}),v.addEventListener("pointermove",r=>{if(!u)return;const n=r.clientX-u.x,i=r.clientY-u.y;if(!u.h){if(Math.abs(i)>8&&Math.abs(i)>.7*Math.abs(n)){u=null;return}if(!(Math.abs(n)>14&&Math.abs(n)>1.8*Math.abs(i)))return;u.h=!0,u.x=r.clientX,u.t=performance.now(),v.setPointerCapture(r.pointerId),J=!0,v.classList.add("is-dragging"),clearTimeout(_)}ce=Math.max(-1.2,Math.min(1.2,(r.clientX-u.x)/x)),dragFrame||(dragFrame=requestAnimationFrame(()=>{dragFrame=0;if(J)q()}))}),v.addEventListener("touchmove",r=>{J&&r.cancelable&&r.preventDefault()},{passive:!1});const De=(r,n)=>{const i=u;if(u=null,!i||!i.h){M();return}const f=r.clientX-i.x,he=Math.abs(f)/Math.max(1,performance.now()-i.t);let ie=l;!n&&(Math.abs(f)>Math.min(55,.25*x)||Math.abs(f)>14&&he>.35)&&(ie=l+(f<0?1:-1)),p=performance.now()+300,J=!1,v.classList.remove("is-dragging"),v.hasPointerCapture?.(r.pointerId)&&v.releasePointerCapture(r.pointerId),Y(ie)};v.addEventListener("pointerup",r=>De(r,!1)),v.addEventListener("pointercancel",r=>De(r,!0)),document.addEventListener("visibilitychange",M),new IntersectionObserver(([r])=>{d=r.isIntersecting,M()}).observe(m),new ResizeObserver(h).observe(v),h(),M()})(),(function m(v){if(typeof gsap>"u"){if(v<20)setTimeout(()=>m(v+1),100);else{const d=document.getElementById("counter-num");d&&(d.textContent="322,572")}return}gsap.registerPlugin(ScrollTrigger),ScrollTrigger.config({ignoreMobileResize:!0}),window.MotionPathPlugin&&gsap.registerPlugin(MotionPathPlugin);const C={v:319386},a=document.getElementById("counter-num");a&&gsap.to(C,{v:322572,duration:2.6,ease:"power2.out",onUpdate:()=>{a.textContent=Math.round(C.v).toLocaleString("en-US")},delay:.3});const y=(d,I,x,_)=>{const p=Array.from(I);if(!d||!p.length||!("IntersectionObserver"in window))return;gsap.set(p,x);const u=new IntersectionObserver(O=>{O[0].isIntersecting&&(u.disconnect(),gsap.to(p,Object.assign({duration:.65,ease:"power3.out",clearProps:"transform,opacity"},_)))},{threshold:.01,rootMargin:"0px 0px -10px 0px"});u.observe(d)};gsap.utils.toArray(".feature-grid").forEach(d=>{y(d,d.querySelectorAll(".feature"),{y:24,opacity:0},{y:0,opacity:1,stagger:.12,duration:.65}),y(d,d.querySelectorAll(".feature-icon"),{scale:.6},{scale:1,stagger:.12,duration:.55,ease:"back.out(1.5)"})});const S=document.getElementById("gallery"),T=document.getElementById("motionToggle");let N=!1;if(T&&(document.addEventListener("chazky-language",()=>{T.setAttribute("aria-label",pageLanguage.translate(N?"Reanudar movimiento":"Pausar movimiento"))}),T.addEventListener("click",()=>{N=!N,T.setAttribute("aria-pressed",String(N)),T.querySelector(".icon-pause").style.display=N?"none":"block",T.querySelector(".icon-play").style.display=N?"block":"none";const d=T.querySelector("span");d.textContent=N?"Reanudar":"Pausar",T.setAttribute("aria-label",pageLanguage.translate(N?"Reanudar movimiento":"Pausar movimiento")),pageLanguage.localize(d)})),S){const d=gsap.utils.toArray(".gallery-lane").map((p,u)=>({lane:p,group:p.firstElementChild,direction:u===0?1:-1,period:0,position:0,rendered:0,resumeAt:0})),I=()=>{d.forEach(p=>{const u=p.group.offsetWidth;u!==p.period&&(p.position=p.period?p.position/p.period*u:p.direction===1?0:u,p.period=u,p.lane.scrollLeft=p.position,p.rendered=p.lane.scrollLeft)})},x=(p,u)=>{if(document.hidden||N)return;const O=!!S.querySelector(":focus-visible")||S.matches(":active"),B=d.map(h=>h.lane.scrollLeft);d.forEach((h,M)=>{const Y=B[M];Y!==h.rendered&&(h.position=Y,h.rendered=Y,h.resumeAt=p+.8)});const q=[];d.forEach(h=>{p<h.resumeAt||O||!h.period||(h.position=gsap.utils.wrap(0,h.period,h.position+h.direction*Math.min(u,48)*.032),q.push(h))}),q.forEach(h=>{h.lane.scrollLeft=h.position}),q.forEach(h=>{h.rendered=h.lane.scrollLeft})};d.forEach(p=>{let u=null,O=0,B=0,q=0,h=null;const M=p.lane,Y=()=>{if(!p.period)return 0;const n=M.scrollLeft;return n>=p.period?M.scrollLeft=n-p.period:n<=0&&(M.scrollLeft=n+p.period),M.scrollLeft-n},De=()=>{O*=.94,Math.abs(O)<.04?h=null:(M.scrollLeft-=16*O,Y(),h=requestAnimationFrame(De))};M.addEventListener("dragstart",n=>n.preventDefault()),M.addEventListener("pointerdown",n=>{!n.isPrimary||n.pointerType==="mouse"&&n.button!==0||(cancelAnimationFrame(h),h=null,O=0,u={x:n.clientX,y:n.clientY,s:M.scrollLeft,h:!1},B=n.clientX,q=n.timeStamp)}),M.addEventListener("pointermove",n=>{if(!u)return;const i=n.clientX-u.x,f=n.clientY-u.y;if(!u.h){if(Math.abs(f)>8&&Math.abs(f)>.7*Math.abs(i)){u=null;return}if(!(Math.abs(i)>10&&Math.abs(i)>1.8*Math.abs(f)))return;u.h=!0,u.x=n.clientX,u.s=M.scrollLeft,B=n.clientX,q=n.timeStamp,M.setPointerCapture(n.pointerId)}M.scrollLeft=u.s-(n.clientX-u.x),u.s+=Y();const he=Math.max(1,n.timeStamp-q);O=.6*O+(n.clientX-B)/he*.4,B=n.clientX,q=n.timeStamp});const r=()=>{const n=u&&u.h;u=null,n&&(h=requestAnimationFrame(De))};M.addEventListener("pointerup",r),M.addEventListener("pointercancel",r),M.addEventListener("touchmove",n=>{u&&u.h&&n.cancelable&&n.preventDefault()},{passive:!1})}),I();const _=new ResizeObserver(I);d.forEach(p=>_.observe(p.group)),new IntersectionObserver(([p])=>{gsap.ticker.remove(x),p.isIntersecting&&gsap.ticker.add(x)}).observe(S)}gsap.utils.toArray(".sim-card").forEach(d=>y(d,[d],{y:40,opacity:0},{y:0,opacity:1,duration:.8})),gsap.utils.toArray(".sim-result").forEach(d=>y(d,[d],{y:40,opacity:0},{y:0,opacity:1,duration:.8,delay:.15})),y(document.querySelector(".pay-card"),document.querySelectorAll(".pay-card"),{y:40,opacity:0,scale:.97},{y:0,opacity:1,scale:1,duration:.9}),y(document.querySelector(".dash-layout"),document.querySelectorAll(".dash-step"),{x:-30,opacity:0},{x:0,opacity:1,stagger:.15,duration:.7}),gsap.timeline({defaults:{ease:"power2.out"},scrollTrigger:{trigger:".editorial",start:"top 88%",end:innerWidth>=760?"center 43%":"top 12%",scrub:.45,invalidateOnRefresh:!0}}).addLabel("grow",0).fromTo(".editorial-media",{scale:.65,yPercent:12},{scale:1,yPercent:0,duration:.75,ease:"none"},"grow").addLabel("assemble",.42).fromTo(".editorial-toolbar",{x:-65,autoAlpha:0},{x:0,autoAlpha:1,duration:.38},"assemble").fromTo(".audio-card",{y:56,autoAlpha:0},{y:0,autoAlpha:1,duration:.4},"assemble+=.1").fromTo(".editorial-question",{x:38,y:26,scale:.7,autoAlpha:0},{x:0,y:0,scale:1,autoAlpha:1,duration:.43,ease:"back.out(1.1)"},"assemble+=.14").fromTo(".editorial-actions",{x:35,autoAlpha:0},{x:0,autoAlpha:1,duration:.35},"assemble+=.15").fromTo(".trust-item",{x:20,autoAlpha:0},{x:0,autoAlpha:1,duration:.3,stagger:.07},"assemble+=.3").fromTo(".editorial-result",{scale:.85,autoAlpha:0},{scale:1,autoAlpha:1,duration:.25},"assemble+=.66");const P=document.querySelector(".portrait-field");if(P){const d=gsap.timeline({defaults:{ease:"power2.out"},scrollTrigger:{trigger:".people",start:"clamp(top 72%)",end:"clamp(bottom 92%)",scrub:.6,invalidateOnRefresh:!0}});document.querySelectorAll(".creator-arrival").forEach((I,x)=>{const _=x===1||x===2,p=x<2?-1:1,u=_?.22+.09*(x-1):1.02+(x===3?.08:0),O=I.querySelector(".creator-backplate"),B=I.querySelector(".creator-avatar"),q=I.querySelector(".creator-body"),h=I.querySelector(".creator-caption"),M=parseFloat(getComputedStyle(I.querySelector(".creator-plate")).getPropertyValue("--tilt"))||0,Y=P.clientWidth*(innerWidth>=760?.34:.23);_?d.fromTo(I,{y:110,scale:.7},{y:0,scale:1,duration:.94},0):d.fromTo(I,{x:p*Y,y:56,scale:.72},{x:0,y:0,scale:1,duration:1.05,motionPath:{path:[{x:p*Y,y:56},{x:p*Y*.43,y:-28},{x:0,y:0}],curviness:1.2}},.48),d.fromTo(O,{opacity:0,rotation:M+16*p},{opacity:1,rotation:M,duration:.85},_?0:.2).fromTo(B,{scale:.1,autoAlpha:0},{scale:1,autoAlpha:1,duration:.46,ease:"power3.out"},u).fromTo(q,{scale:.88,opacity:0},{scale:1,opacity:1,duration:.48},u+.24).fromTo(h,{y:8,autoAlpha:0},{y:0,autoAlpha:1,duration:.25},u+.47)})}const l=document.querySelector(".waveform");l&&[5,11,18,9,22,15,8,24,30,16,23,11,20,28,16,9,21,32,19,25,14,7,15,23,12,29,18,8,20,13,6,11].forEach(d=>{const I=document.createElement("i");I.style.height=d+"px",l.appendChild(I)}),y(document.querySelector(".creator-cta-wrap"),document.querySelectorAll(".dual-cta-box"),{y:30,opacity:0},{y:0,opacity:1,stagger:.15,duration:.6});const ce=document.getElementById("cfWrap");ce&&(gsap.fromTo("#cfGiant",{y:"10vh",scale:.8,opacity:0},{y:"0vh",scale:1,opacity:1,ease:"power1.out",scrollTrigger:{trigger:ce,start:"top 80%",end:"bottom bottom",scrub:1}}),gsap.fromTo(["#cfHeading","#cfLinks"],{y:30},{y:0,stagger:.15,ease:"power3.out",scrollTrigger:{trigger:ce,start:"top 88%",end:"top 45%",scrub:1}})),document.fonts?.ready?.then(()=>ScrollTrigger.refresh()),window.addEventListener("load",()=>ScrollTrigger.refresh());const J=document.getElementById("faq");J&&new IntersectionObserver((d,I)=>{d[0].isIntersecting&&(requestAnimationFrame(()=>ScrollTrigger.refresh()),I.disconnect())},{rootMargin:"300px"}).observe(J)})(0)});
 </script>
 <script>
 (function () {
@@ -911,7 +908,6 @@ const b=base[i]||(base[i]={}); b.x=x; b.y=y; b.sx=sx; b.sy=sy; b.tilt=tilt; b.op
 function setActive(i) {
 status.querySelector("b").textContent = String(i + 1).padStart(2, "0");
 cards.forEach((c, k) => c.classList.toggle("is-center", k === i));
-run.toggleAttribute("data-stepping", i > 0 && i < last);
 }
 let transition = null;
 let frame = 0;
@@ -954,262 +950,265 @@ render();
 ambient(0);
 }
 const run = outer.parentElement;
-let step = 0;
-const SWIPE_PX = 14;
-const WHEEL_PX = 5;
-const QUIET_MS = 200;
-let swipe = null;
-let lastWheel = -Infinity, wheelUsed = false, wheelDistance = 0;
-let busyUntil = 0, holdUntil = 0;
-let wasPinned = false, approach = 0, approachUntil = 0;
-let navigating = false;
-function holdCard() {
-holdUntil = Math.max(busyUntil, performance.now() + QUIET_MS);
+const SWIPE_PX = 14, WHEEL_PX = 5, QUIET_MS = 150;
+let pinTop = 0, distance = 0, swipe = null, entry = null;
+let wheelTime = -Infinity, wheelTotal = 0, wheelUsed = false;
+let wheelStart = 0, previousSpeed = 0, olderSpeed = 0;
+let nextAt = 0, pending = 0;
+
+// La página solo decide cuándo entrar y salir. El índice pertenece al gesto.
+function position() {
+  return pinTop - run.getBoundingClientRect().top;
 }
-function alignCard() {
-const top = scrollY + run.getBoundingClientRect().top + step * index;
-window.scrollTo({top, behavior:"instant"});
+
+function inDeck(y) {
+  // Una barra del navegador que aparece o se oculta no exige otro gesto.
+  return y >= -36 && y <= distance + 36;
 }
-function releaseCard() {
-holdUntil = busyUntil = approachUntil = 0;
-approach = 0;
-wasPinned = false;
-swipe = null;
-lastWheel = -Infinity;
+
+function canStep(dir) {
+  return dir > 0 ? index < last : index > 0;
 }
-function allowNavigation() {
-releaseCard();
-navigating = true;
+
+function clearPending() {
+  clearTimeout(pending);
+  pending = 0;
+  nextAt = 0;
 }
+
+function advance(dir) {
+  if (!canStep(dir)) return false;
+  const wait = nextAt - performance.now();
+  // Conservar como máximo un gesto nuevo mientras termina la transición.
+  if (wait > 0) {
+    if (!pending) pending = setTimeout(() => {
+      pending = 0;
+      nextAt = 0;
+      if (visible && !document.hidden) advance(dir);
+    }, wait);
+    return true;
+  }
+  clearPending();
+  nextAt = performance.now() + (reduceMotion && !mobileDeck.matches ? 0 : DURATION);
+  goTo(index + dir);
+  return true;
+}
+
+function align(y, edge) {
+  if (Math.abs(y - edge) > 1) window.scrollTo({top:scrollY + edge - y, behavior:"instant"});
+}
+
+function stepFrom(e, dir) {
+  const y = position();
+  const edge = Math.min(distance, Math.max(0, y));
+  entry = null;
+  if (!e.cancelable) {
+    // Si el navegador ya inició el desplazamiento, compensar ese movimiento una vez.
+    entry = {kind:"native", edge, time:performance.now()};
+  } else if (edge !== y) {
+    align(y, edge);
+  }
+  return advance(dir);
+}
+
+function resetInput() {
+  clearPending();
+  entry = swipe = null;
+  wheelTime = -Infinity;
+  wheelUsed = false;
+  wheelTotal = 0;
+}
+
 function resizeDeck() {
-const previousStep = step;
-step = Math.round(Math.max(245, outer.clientHeight * .58));
-run.style.setProperty("--distance", step * last + "px");
-measure();
-if (wasPinned && previousStep !== step && !navigating && !document.hidden) holdCard();
-sync();
-if (geometry && reduceMotion && !mobileDeck.matches) ambient(0);
+  // Si la pantalla es muy baja, dejar subir el título para que quepa la tarjeta.
+  const wasHere = visible && index > 0 && index < last && inDeck(position());
+  pinTop = Math.min(0, innerHeight - outer.offsetHeight - 8);
+  distance = Math.round(Math.min(120, Math.max(56, innerHeight * .12)));
+  outer.style.top = pinTop + "px";
+  run.style.setProperty("--distance", distance + "px");
+  measure();
+  if (wasHere) {
+    const y = position();
+    if (!inDeck(y)) align(y, distance / 2);
+  }
+  sync();
+  if (geometry && reduceMotion && !mobileDeck.matches) ambient(0);
 }
+
+function armEntry(y, kind) {
+  entry = inDeck(y) ? null : {edge:y < 0 ? 0 : distance, kind, time:performance.now()};
+}
+
+function land(edge, kind, y) {
+  // Una sola corrección si la inercia cruzó el borde desde fuera de la sección.
+  entry = null;
+  if (kind === "touch" && swipe) swipe.used = true;
+  if (kind === "wheel") wheelUsed = true;
+  align(y, edge);
+}
+
 function sync(event) {
-const bounds = run.getBoundingClientRect();
-const position = -bounds.top;
-const now = performance.now();
-const inside = position >= -1 && position <= last * step + 1;
-const drift = position - index * step;
-// Un scroll tardío del mismo gesto solo puede volver al destino ya elegido.
-if (!document.hidden && (swipe?.done || now < holdUntil) && Math.abs(drift) > 1) {
-holdCard();
-alignCard();
-return;
+  const bounds = run.getBoundingClientRect();
+  const y = pinTop - bounds.top;
+  if (entry && event?.type === "scroll") {
+    const {edge, kind, time} = entry;
+    if (kind === "native") {
+      entry = null;
+      if (performance.now() - time < 240 && Math.abs(y - edge) > 1) {
+        align(y, edge);
+        return;
+      }
+    } else if (!swipe && performance.now() - time > (kind === "touch" ? 850 : QUIET_MS)) entry = null;
+    else if (edge === 0 ? y >= 0 : y <= distance) {
+      land(edge, kind, y);
+      return;
+    }
+  }
+  const onScreen = !document.hidden && bounds.top < innerHeight + 160 && bounds.bottom > -160;
+  if (onScreen !== visible) {
+    visible = onScreen;
+    // Fuera de la sección, el navegador gestiona el scroll sin escuchar movimientos.
+    if (visible) {
+      window.addEventListener("wheel", onWheel, {passive:false, capture:true});
+      window.addEventListener("touchmove", onMove, {passive:false, capture:true});
+    } else {
+      window.removeEventListener("wheel", onWheel, true);
+      window.removeEventListener("touchmove", onMove, true);
+      resetInput();
+    }
+  }
+  // Al volver desde otra sección, mostrar el extremo por el que se entra.
+  if (!document.hidden && (bounds.top >= innerHeight || bounds.bottom <= 0)) {
+    const edgeIndex = bounds.top >= innerHeight ? 0 : last;
+    if (pending) clearPending();
+    if (index !== edgeIndex) jumpTo(edgeIndex);
+  }
+  if (mobileDeck.matches) {
+    outer.toggleAttribute("data-moving", visible);
+    return;
+  }
+  if (!visible || reduceMotion) {
+    if (frame) cancelAnimationFrame(frame);
+    frame = 0;
+    if (transition) jumpTo(index);
+    return;
+  }
+  scheduleFrame();
 }
-const activeInput = swipe || now - lastWheel < QUIET_MS;
-if ((event?.type === "scroll" || activeInput || now < approachUntil) && !document.hidden && !navigating) {
-// Una entrada rápida se detiene en el borde, incluso si el navegador tomó el gesto.
-if (approach && (swipe || now < approachUntil)) {
-approachUntil = now + QUIET_MS;
-if (approach > 0 ? position >= -1 : position <= last * step + 1) {
-landOnEdge(approach);
-return;
+
+function ignoreInput(e) {
+  return e.defaultPrevented || e.ctrlKey || e.target.closest?.("dialog,input,textarea,select,[contenteditable=true]") ||
+    (window.visualViewport && window.visualViewport.scale > 1.01);
 }
+
+function consume(e) {
+  if (e.cancelable) e.preventDefault();
 }
-// Si no se pudo cancelar el scroll, usar solo su dirección, nunca su magnitud.
-const canAdvance = drift > 0 ? index < last : index > 0;
-if (wasPinned && canAdvance && (inside || activeInput) && Math.abs(drift) >= SWIPE_PX) {
-if (swipe) swipe.done = true;
-if (now - lastWheel < QUIET_MS) wheelUsed = true;
-stepBy(Math.sign(drift));
-return;
+
+function onWheel(e) {
+  if (ignoreInput(e)) return;
+  const now = performance.now();
+  const horizontal = Math.abs(e.deltaX) > Math.abs(e.deltaY);
+  const scale = e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? innerHeight : 1;
+  const delta = (horizontal ? e.deltaX : e.deltaY) * scale;
+  if (!delta) return;
+  // El trackpad puede seguir enviando inercia entre dos deslizamientos.
+  // Exigir dos aumentos seguidos desde una velocidad baja descarta picos aislados.
+  const speed = Math.abs(delta);
+  const newPush = now - wheelStart >= DURATION * .7 && olderSpeed <= WHEEL_PX &&
+    previousSpeed >= olderSpeed + 2 && speed >= Math.max(8, previousSpeed + 2);
+  if (now - wheelTime >= QUIET_MS || (wheelUsed && newPush)) {
+    wheelStart = now;
+    wheelTotal = 0;
+    wheelUsed = false;
+  }
+  olderSpeed = previousSpeed;
+  previousSpeed = speed;
+  wheelTime = now;
+  if (wheelUsed) { consume(e); return; }
+  const y = position();
+  if (!inDeck(y) && !(horizontal && view.contains(e.target))) {
+    if (horizontal) return;
+    armEntry(y, "wheel");
+    const remaining = entry.edge - y;
+    if (e.cancelable && Math.sign(delta) === Math.sign(remaining) && Math.abs(delta) >= Math.abs(remaining)) {
+      consume(e);
+      land(entry.edge, "wheel", y);
+    }
+    return;
+  }
+  entry = null;
+  if (!canStep(Math.sign(delta))) return;
+  consume(e);
+  wheelTotal += delta;
+  if (Math.abs(wheelTotal) < WHEEL_PX) return;
+  wheelUsed = stepFrom(e, Math.sign(wheelTotal));
 }
+
+function onStart(e) {
+  swipe = entry = null;
+  if (!visible || e.touches.length !== 1 || ignoreInput(e)) return;
+  const finger = e.touches[0];
+  const y = position();
+  swipe = {x:finger.clientX, y:finger.clientY, used:false, inside:inDeck(y)};
+  armEntry(y, "touch");
 }
-wasPinned = inside;
-visible = !document.hidden && bounds.top < innerHeight + 160 && bounds.bottom > -160;
-const next = Math.min(last, Math.max(0, Math.round(position / step)));
-if (mobileDeck.matches) {
-outer.toggleAttribute("data-moving", visible);
-if (next !== index) jumpTo(next);
-return;
+
+function moveFinger(e, finger) {
+  if (!swipe || !finger) return;
+  if (swipe.used) { consume(e); return; }
+  const dx = swipe.x - finger.clientX, dy = swipe.y - finger.clientY;
+  const horizontal = Math.abs(dx) > Math.abs(dy);
+  const delta = horizontal ? dx : dy;
+  if (Math.abs(delta) < (e.type === "touchend" ? SWIPE_PX : 4)) return;
+  if (!swipe.inside && !(horizontal && view.contains(e.target))) {
+    if (!horizontal && entry && e.cancelable) {
+      const y = position();
+      const remaining = entry.edge - y;
+      if (Math.sign(dy) === Math.sign(remaining) && Math.abs(dy) >= Math.abs(remaining)) {
+        consume(e);
+        land(entry.edge, "touch", y);
+      }
+    }
+    return;
+  }
+  // Soltar el desplazamiento vertical de inmediato al salir por el 01 o el 07.
+  if (!canStep(Math.sign(delta))) return;
+  consume(e);
+  if (Math.abs(delta) >= SWIPE_PX) swipe.used = stepFrom(e, Math.sign(delta));
 }
-if (!visible || reduceMotion) {
-if (frame) cancelAnimationFrame(frame);
-frame = 0;
-if (next !== index || transition) jumpTo(next);
-return;
+
+function onMove(e) {
+  if (e.touches.length === 1) moveFinger(e, e.touches[0]);
+  else swipe = entry = null;
 }
-if (next !== index) goTo(next);
-scheduleFrame();
-}
-function stepBy(dir) {
-const now = performance.now();
-navigating = false;
-if (now < busyUntil || transition) {
-holdCard();
-alignCard();
-return true;
-}
-const next = index + dir;
-if (next < 0 || next > last) return false;
-approach = 0;
-busyUntil = now + DURATION;
-holdCard();
-goTo(next);
-alignCard();
-return true;
-}
-function pinned() {
-const top = run.getBoundingClientRect().top;
-return top <= 1 && top >= -last * step - 1;
-}
-function landOnEdge(dir) {
-approach = 0;
-if (swipe) swipe.done = true;
-if (performance.now() - lastWheel < QUIET_MS) wheelUsed = true;
-holdCard();
-jumpTo(dir > 0 ? 0 : last);
-alignCard();
-}
-function noteApproach() {
-const top = run.getBoundingClientRect().top;
-approach = top > 1 ? 1 : top < -last * step - 1 ? -1 : 0;
-approachUntil = performance.now() + QUIET_MS;
-}
-// El dedo o el trackpad pueden iniciar el gesto justo fuera de la sección.
-// Solo observar la llegada; nunca cancelar el gesto en otros elementos.
-function watchEntry(e) {
-if (!visible || e.ctrlKey || e.defaultPrevented || section.contains(e.target) ||
-    e.target.closest?.("dialog") || (e.touches && e.touches.length !== 1)) return;
-navigating = false;
-if (e.type === "wheel") {
-const now = performance.now();
-if (now - lastWheel >= QUIET_MS) { wheelUsed = false; wheelDistance = 0; }
-lastWheel = now;
-}
-if (!wasPinned) noteApproach();
-}
-window.addEventListener("touchstart", watchEntry, {passive:true});
-window.addEventListener("wheel", watchEntry, {passive:true});
-function enterDeck(delta) {
-const top = run.getBoundingClientRect().top;
-const distance = delta > 0 ? top : -top - last * step;
-if (distance <= 1) return false;
-approach = Math.sign(delta);
-approachUntil = performance.now() + QUIET_MS;
-if (distance > Math.abs(delta)) return false;
-landOnEdge(approach);
-return true;
-}
-let wheelTail, exitStarted;
-function releaseWheel() {
-window.removeEventListener("wheel", absorbTail, true);
-clearTimeout(wheelTail);
-}
-function absorbTail(event) {
-if (event.ctrlKey || event.deltaY <= 0 || performance.now() - exitStarted > 850) {
-releaseWheel();
-return;
-}
-if (event.cancelable) event.preventDefault();
-clearTimeout(wheelTail);
-wheelTail = setTimeout(releaseWheel, 150);
-}
-function exitDeck(fromWheel) {
-releaseCard();
-if (fromWheel) {
-exitStarted = performance.now();
-window.addEventListener("wheel", absorbTail, {capture:true, passive:false});
-wheelTail = setTimeout(releaseWheel, 150);
-}
-const links = section.querySelector(".origin-more");
-const top = links.getBoundingClientRect().top + scrollY - Math.max(96, innerHeight * .23);
-window.scrollTo({top, behavior:reduceMotion ? "instant" : "smooth"});
-}
-section.addEventListener("wheel", e => {
-if (e.ctrlKey || e.defaultPrevented) return;
-navigating = false;
-const delta = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
-if (!delta) return;
-const now = performance.now();
-const scale = e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? innerHeight : 1;
-// Un nuevo pico del trackpad no es otro gesto. Solo se rearma tras una pausa.
-if (now - lastWheel >= QUIET_MS) {
-wheelDistance = 0;
-wheelUsed = now < busyUntil || !!transition;
-}
-lastWheel = now;
-if (wheelUsed) {
-if (e.cancelable) e.preventDefault();
-holdCard();
-return;
-}
-if (!pinned()) {
-if (e.deltaY && enterDeck(e.deltaY * scale) && e.cancelable) e.preventDefault();
-return;
-}
-if (index === 0 && delta < 0) { releaseCard(); return; }
-if (e.cancelable) e.preventDefault();
-wheelDistance += delta * scale;
-if (Math.abs(wheelDistance) < WHEEL_PX) return;
-wheelUsed = true;
-const dir = Math.sign(wheelDistance);
-if (!stepBy(dir) && dir > 0 && e.deltaY > 0) exitDeck(true);
-}, {passive:false});
-section.addEventListener("touchstart", e => {
-if (e.touches.length !== 1) { allowNavigation(); return; }
-navigating = false;
-const finger = e.touches[0];
-swipe = {x:finger.clientX, y:finger.clientY, done:performance.now() < busyUntil || !!transition};
-noteApproach();
-}, {passive:true});
-function handleSwipe(e, finger) {
-if (!swipe || !finger) return;
-if (swipe.done) { if (e.cancelable) e.preventDefault(); return; }
-const dx = swipe.x - finger.clientX, dy = swipe.y - finger.clientY;
-const horizontal = Math.abs(dx) > Math.abs(dy);
-if (!pinned() && (!horizontal || !view.contains(e.target))) {
-if (dy && enterDeck(dy) && e.cancelable) e.preventDefault();
-return;
-}
-const delta = horizontal ? dx : dy;
-if (!delta) return;
-if (index === 0 && delta < 0) {
-if (!horizontal) holdUntil = 0;
-return;
-}
-if (e.cancelable) e.preventDefault();
-if (Math.abs(delta) < SWIPE_PX) return;
-swipe.done = true;
-if (!stepBy(Math.sign(delta)) && !horizontal) exitDeck(false);
-}
-section.addEventListener("touchmove", e => {
-if (e.touches.length === 1) handleSwipe(e, e.touches[0]);
-}, {passive:false});
-function finishSwipe() {
-if (swipe?.done) holdCard();
-swipe = null;
-}
-section.addEventListener("touchend", e => {
-if (swipe && !swipe.done && !e.touches.length) handleSwipe(e, e.changedTouches[0]);
-finishSwipe();
-}, {passive:false});
-section.addEventListener("touchcancel", finishSwipe, {passive:true});
+
+window.addEventListener("touchstart", onStart, {passive:true, capture:true});
+window.addEventListener("touchend", e => {
+  if (swipe && !e.touches.length) {
+    if (!swipe.used) moveFinger(e, e.changedTouches[0]);
+    if (entry && entry.kind === "touch") entry.time = performance.now();
+  }
+  swipe = null;
+}, {passive:false, capture:true});
+window.addEventListener("touchcancel", () => { swipe = null; }, {passive:true, capture:true});
 document.addEventListener("click", e => {
-if (e.target.closest?.("a[href],dialog")) allowNavigation();
+  if (e.target.closest?.("a[href],button,dialog")) resetInput();
 }, {capture:true});
 window.addEventListener("keydown", e => {
-if (["Tab","Home","End"].includes(e.key)) { allowNavigation(); return; }
-if (e.defaultPrevented || e.ctrlKey || e.metaKey || e.altKey ||
-e.target.closest?.("a,button,input,select,textarea,dialog,[contenteditable=true]")) return;
-if (!pinned() && (document.activeElement !== view || view.getBoundingClientRect().bottom < 100)) return;
-let dir = 0;
-if (["ArrowDown","ArrowRight","PageDown"].includes(e.key)) dir = 1;
-if (["ArrowUp","ArrowLeft","PageUp"].includes(e.key)) dir = -1;
-if (e.key === " ") dir = e.shiftKey ? -1 : 1;
-if (dir && e.repeat) { e.preventDefault(); return; }
-if (dir && stepBy(dir)) e.preventDefault();
-else if (dir > 0 && index === last && pinned()) {
-e.preventDefault();
-exitDeck(false);
-}
+  if (["Tab","Home","End"].includes(e.key)) { resetInput(); return; }
+  if (!visible || ignoreInput(e) || e.metaKey || e.altKey) return;
+  if (e.key === " " && e.target.closest?.("a,button")) return;
+  if (!inDeck(position()) && document.activeElement !== view) return;
+  let dir = 0;
+  if (["ArrowDown","ArrowRight","PageDown"].includes(e.key)) dir = 1;
+  if (["ArrowUp","ArrowLeft","PageUp"].includes(e.key)) dir = -1;
+  if (e.key === " ") dir = e.shiftKey ? -1 : 1;
+  if (!dir || !canStep(dir)) return;
+  consume(e);
+  if (!e.repeat) stepFrom(e, dir);
 });
+
 const mouse = { x: 0, y: 0, sx: 0, sy: 0 };
 window.addEventListener("pointermove", (e) => {
 mouse.x = (e.clientX / window.innerWidth)  * 2 - 1;
@@ -1247,6 +1246,7 @@ function formatViews() { views.textContent = document.documentElement.lang === "
 run.dataset.active = "";
 formatViews();
 function setupRenderer() {
+resetInput();
 if (frame) cancelAnimationFrame(frame);
 frame = 0;
 transition = null;
@@ -1266,14 +1266,13 @@ else if (query.addListener) query.addListener(handler);
 }
 watchMediaChange(mobileDeck, setupRenderer);
 window.addEventListener("scroll", sync, {passive:true});
-window.addEventListener("pageshow", resizeDeck);
+window.addEventListener("pageshow", () => { resetInput(); resizeDeck(); });
 window.addEventListener("resize", resizeDeck, {passive:true});
 if (window.visualViewport) {
-window.visualViewport.addEventListener("scroll", sync, {passive:true});
 window.visualViewport.addEventListener("resize", resizeDeck, {passive:true});
 }
 document.addEventListener("visibilitychange", () => {
-if (document.hidden) releaseCard();
+if (document.hidden) resetInput();
 sync();
 });
 document.addEventListener("chazky-language", () => { formatViews(); resizeDeck(); });
@@ -1295,10 +1294,10 @@ if (mobileDeck.matches) setTimeout(resizeDeck, 250);
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(resizeDeck);
 })();
 </script>
-<button id="preview-pill" type="button" hidden aria-haspopup="dialog" aria-controls="hero-preview" aria-label="Participa"><svg viewBox="0 -2 111 23" aria-hidden="true" focusable="false" shape-rendering="crispEdges">
+<a id="preview-pill" href="participa.html" hidden aria-label="Participa"><svg viewBox="0 -2 111 23" aria-hidden="true" focusable="false" shape-rendering="crispEdges">
 <defs><linearGradient id="pixel-participa-gold" x2="0%" y2="100%"><stop stop-color="#ffe62a"/><stop offset=".56" stop-color="#ffd500"/><stop offset="1" stop-color="#ffb700"/></linearGradient><g id="pixel-participa" fill-rule="evenodd"><path transform="translate(2 0)" d="M1 0H8V1H10V3H11V9H10V10H9V11H4V17H3V18H1V17H0V1H1ZM4 4V7H7V4Z"/><path transform="translate(15 0)" d="M3 0H10V1H11V2H12V4H13V17H12V18H10V17H9V14H4V17H3V18H1V17H0V4H1V2H2V1H3ZM6.5 3L8 6H11L8.5 8L9.5 11L6.5 9.5L3.5 11L4.5 8L2 6H5Z"/><path transform="translate(30 0)" d="M1 0H8V1H10V3H11V8H10V9H9V11H10V13H11V15H12V17H11V18H8V17H7V15H6V13H5V11H4V17H3V18H1V17H0V1H1ZM4 4V7H7V4Z"/><path transform="translate(44 0)" d="M1 0H11V1H12V3H11V4H8V17H7V18H5V17H4V4H1V3H0V1H1Z"/><path transform="translate(58 0)" d="M1 0H3V1H4V17H3V18H1V17H0V1H1Z"/><path transform="translate(64 0)" d="M3 0H8V1H10V3H11V5H10V6H8V5H7V4H5V5H4V13H5V14H7V13H8V12H10V13H11V15H10V17H8V18H3V17H2V16H1V14H0V4H1V2H2V1H3Z"/><path transform="translate(77 0)" d="M1 0H3V1H4V17H3V18H1V17H0V1H1Z"/><path transform="translate(83 0)" d="M1 0H8V1H10V3H11V9H10V10H9V11H4V17H3V18H1V17H0V1H1ZM4 4V7H7V4Z"/><path transform="translate(96 0)" d="M3 0H10V1H11V2H12V4H13V17H12V18H10V17H9V14H4V17H3V18H1V17H0V4H1V2H2V1H3ZM6.5 3L8 6H11L8.5 8L9.5 11L6.5 9.5L3.5 11L4.5 8L2 6H5Z"/></g></defs><use href="#pixel-participa" stroke="#000" stroke-width="3" y="1"/><use href="#pixel-participa" y="1" fill="#b56900"/><use href="#pixel-participa" fill="url(#pixel-participa-gold)"/><g fill="#fff9b0"><path transform="translate(2 0)" d="M1 3V2H2V1H8V2H2V3Z"/><path transform="translate(15 0)" d="M2 4V2H3V1H10V2H3V4Z"/><path transform="translate(30 0)" d="M1 3V2H2V1H8V2H2V3Z"/><path transform="translate(44 0)" d="M1 1H10V2H1Z"/><path transform="translate(58 0)" d="M1 1H3V2H1Z"/><path transform="translate(64 0)" d="M2 4V2H3V1H8V2H3V4Z"/><path transform="translate(77 0)" d="M1 1H3V2H1Z"/><path transform="translate(83 0)" d="M1 3V2H2V1H8V2H2V3Z"/><path transform="translate(96 0)" d="M2 4V2H3V1H10V2H3V4Z"/></g></svg><svg viewBox="0 -2 68 23" aria-hidden="true" focusable="false" shape-rendering="crispEdges">
 <defs><linearGradient id="pixel-enter-gold" x2="0%" y2="100%"><stop stop-color="#ffe62a"/><stop offset=".56" stop-color="#ffd500"/><stop offset="1" stop-color="#ffb700"/></linearGradient><g id="pixel-enter" fill-rule="evenodd"><path transform="translate(2 0)" d="M1 0H9V1H10V3H9V4H4V7H8V8H9V10H8V11H4V14H9V15H10V17H9V18H1V17H0V1H1Z"/><path transform="translate(14 0)" d="M1 0H4V1H5V4H6V6H7V8H8V1H9V0H11V1H12V17H11V18H8V17H7V14H6V12H5V10H4V17H3V18H1V17H0V1H1Z"/><path transform="translate(28 0)" d="M1 0H11V1H12V3H11V4H8V17H7V18H5V17H4V4H1V3H0V1H1Z"/><path transform="translate(42 0)" d="M1 0H9V1H10V3H9V4H4V7H8V8H9V10H8V11H4V14H9V15H10V17H9V18H1V17H0V1H1Z"/><path transform="translate(54 0)" d="M1 0H8V1H10V3H11V8H10V9H9V11H10V13H11V15H12V17H11V18H8V17H7V15H6V13H5V11H4V17H3V18H1V17H0V1H1ZM4 4V7H7V4Z"/></g></defs><use href="#pixel-enter" stroke="#000" stroke-width="3" y="1"/><use href="#pixel-enter" y="1" fill="#b56900"/><use href="#pixel-enter" fill="url(#pixel-enter-gold)"/><g fill="#fff9b0"><path transform="translate(2 0)" d="M1 3V1H9V2H2V3Z"/><path transform="translate(14 0)" d="M1 1H4V2H1ZM9 1H11V2H9Z"/><path transform="translate(28 0)" d="M1 1H10V2H1Z"/><path transform="translate(42 0)" d="M1 3V1H9V2H2V3Z"/><path transform="translate(54 0)" d="M1 3V2H2V1H8V2H2V3Z"/></g></svg>
-</button>
+</a>
 <script>
 (() => {
 const preview = document.getElementById("hero-preview");
@@ -1388,7 +1387,6 @@ document.getElementById("cSimDays").focus({preventScroll:true});
 pill.focus({preventScroll:true});
 }
 }
-pill.addEventListener("click", openPreview);
 preview.addEventListener("cancel", event => { event.preventDefault(); fold(); });
 preview.addEventListener("click", event => {
 if (preview.hasAttribute("data-folding") || (event.target === image && performance.now() < ignoreClickUntil)) return;
