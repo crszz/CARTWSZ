@@ -84,6 +84,9 @@ main>#unete{background-image:linear-gradient(to bottom,var(--pasos)),linear-grad
 main>.editorial-band{overflow-x:clip}
 .income-examples,.viral-story{position:relative;isolation:isolate}
 .origin-set[data-ready] .origin-window{touch-action:pan-y pinch-zoom}
+/* Entre los extremos, la sección gestiona el gesto sin arrastre nativo adicional. */
+#origen .origin-run[data-stepping],
+#origen .origin-run[data-stepping] .origin-window{touch-action:pinch-zoom}
 /* Móvil: cada tarjeta se mueve en su propia capa dentro de una única pantalla. */
 #origen [data-mobile-deck] .origin-fade{-webkit-mask-image:none;mask-image:none}
 #origen [data-mobile-deck] .origin-window{overflow:hidden;-webkit-perspective:none;perspective:none}
@@ -908,11 +911,11 @@ const b=base[i]||(base[i]={}); b.x=x; b.y=y; b.sx=sx; b.sy=sy; b.tilt=tilt; b.op
 function setActive(i) {
 status.querySelector("b").textContent = String(i + 1).padStart(2, "0");
 cards.forEach((c, k) => c.classList.toggle("is-center", k === i));
+run.toggleAttribute("data-stepping", i > 0 && i < last);
 }
 let transition = null;
 let frame = 0;
 let visible = false;
-let lockUntil = 0;
 function scheduleFrame() {
 if (mobileDeck.matches) return;
 if (!frame && !document.hidden && geometry && visible && !reduceMotion)
@@ -936,7 +939,6 @@ function goTo(i) {
 if (mobileDeck.matches) { jumpTo(i); return; }
 if (reduceMotion || !visible) { jumpTo(i); return; }
 transition = {from:state.pos, start:null};
-lockUntil = performance.now() + 350;
 index = i;
 setActive(i);
 scheduleFrame();
@@ -953,16 +955,73 @@ ambient(0);
 }
 const run = outer.parentElement;
 let step = 0;
+const SWIPE_PX = 14;
+const WHEEL_PX = 5;
+const QUIET_MS = 200;
+let swipe = null;
+let lastWheel = -Infinity, wheelUsed = false, wheelDistance = 0;
+let busyUntil = 0, holdUntil = 0;
+let wasPinned = false, approach = 0, approachUntil = 0;
+let navigating = false;
+function holdCard() {
+holdUntil = Math.max(busyUntil, performance.now() + QUIET_MS);
+}
+function alignCard() {
+const top = scrollY + run.getBoundingClientRect().top + step * index;
+window.scrollTo({top, behavior:"instant"});
+}
+function releaseCard() {
+holdUntil = busyUntil = approachUntil = 0;
+approach = 0;
+wasPinned = false;
+swipe = null;
+lastWheel = -Infinity;
+}
+function allowNavigation() {
+releaseCard();
+navigating = true;
+}
 function resizeDeck() {
+const previousStep = step;
 step = Math.round(Math.max(245, outer.clientHeight * .58));
 run.style.setProperty("--distance", step * last + "px");
 measure();
+if (wasPinned && previousStep !== step && !navigating && !document.hidden) holdCard();
 sync();
 if (geometry && reduceMotion && !mobileDeck.matches) ambient(0);
 }
-function sync() {
+function sync(event) {
 const bounds = run.getBoundingClientRect();
 const position = -bounds.top;
+const now = performance.now();
+const inside = position >= -1 && position <= last * step + 1;
+const drift = position - index * step;
+// Un scroll tardío del mismo gesto solo puede volver al destino ya elegido.
+if (!document.hidden && (swipe?.done || now < holdUntil) && Math.abs(drift) > 1) {
+holdCard();
+alignCard();
+return;
+}
+const activeInput = swipe || now - lastWheel < QUIET_MS;
+if ((event?.type === "scroll" || activeInput || now < approachUntil) && !document.hidden && !navigating) {
+// Una entrada rápida se detiene en el borde, incluso si el navegador tomó el gesto.
+if (approach && (swipe || now < approachUntil)) {
+approachUntil = now + QUIET_MS;
+if (approach > 0 ? position >= -1 : position <= last * step + 1) {
+landOnEdge(approach);
+return;
+}
+}
+// Si no se pudo cancelar el scroll, usar solo su dirección, nunca su magnitud.
+const canAdvance = drift > 0 ? index < last : index > 0;
+if (wasPinned && canAdvance && (inside || activeInput) && Math.abs(drift) >= SWIPE_PX) {
+if (swipe) swipe.done = true;
+if (now - lastWheel < QUIET_MS) wheelUsed = true;
+stepBy(Math.sign(drift));
+return;
+}
+}
+wasPinned = inside;
 visible = !document.hidden && bounds.top < innerHeight + 160 && bounds.bottom > -160;
 const next = Math.min(last, Math.max(0, Math.round(position / step)));
 if (mobileDeck.matches) {
@@ -980,24 +1039,62 @@ if (next !== index) goTo(next);
 scheduleFrame();
 }
 function stepBy(dir) {
+const now = performance.now();
+navigating = false;
+if (now < busyUntil || transition) {
+holdCard();
+alignCard();
+return true;
+}
 const next = index + dir;
 if (next < 0 || next > last) return false;
-const start = scrollY + run.getBoundingClientRect().top;
-// Safari puede notificar la nueva posición de scroll en el siguiente fotograma.
-if (next !== index) goTo(next);
-window.scrollTo({top:start + step * next, behavior:"instant"});
+approach = 0;
+busyUntil = now + DURATION;
+holdCard();
+goTo(next);
+alignCard();
 return true;
 }
 function pinned() {
 const top = run.getBoundingClientRect().top;
 return top <= 1 && top >= -last * step - 1;
 }
+function landOnEdge(dir) {
+approach = 0;
+if (swipe) swipe.done = true;
+if (performance.now() - lastWheel < QUIET_MS) wheelUsed = true;
+holdCard();
+jumpTo(dir > 0 ? 0 : last);
+alignCard();
+}
+function noteApproach() {
+const top = run.getBoundingClientRect().top;
+approach = top > 1 ? 1 : top < -last * step - 1 ? -1 : 0;
+approachUntil = performance.now() + QUIET_MS;
+}
+// El dedo o el trackpad pueden iniciar el gesto justo fuera de la sección.
+// Solo observar la llegada; nunca cancelar el gesto en otros elementos.
+function watchEntry(e) {
+if (!visible || e.ctrlKey || e.defaultPrevented || section.contains(e.target) ||
+    e.target.closest?.("dialog") || (e.touches && e.touches.length !== 1)) return;
+navigating = false;
+if (e.type === "wheel") {
+const now = performance.now();
+if (now - lastWheel >= QUIET_MS) { wheelUsed = false; wheelDistance = 0; }
+lastWheel = now;
+}
+if (!wasPinned) noteApproach();
+}
+window.addEventListener("touchstart", watchEntry, {passive:true});
+window.addEventListener("wheel", watchEntry, {passive:true});
 function enterDeck(delta) {
 const top = run.getBoundingClientRect().top;
 const distance = delta > 0 ? top : -top - last * step;
-if (distance <= 1 || distance > Math.abs(delta)) return false;
-window.scrollTo({top:scrollY + Math.sign(delta) * distance, behavior:"instant"});
-sync();
+if (distance <= 1) return false;
+approach = Math.sign(delta);
+approachUntil = performance.now() + QUIET_MS;
+if (distance > Math.abs(delta)) return false;
+landOnEdge(approach);
 return true;
 }
 let wheelTail, exitStarted;
@@ -1015,6 +1112,7 @@ clearTimeout(wheelTail);
 wheelTail = setTimeout(releaseWheel, 150);
 }
 function exitDeck(fromWheel) {
+releaseCard();
 if (fromWheel) {
 exitStarted = performance.now();
 window.addEventListener("wheel", absorbTail, {capture:true, passive:false});
@@ -1024,74 +1122,80 @@ const links = section.querySelector(".origin-more");
 const top = links.getBoundingClientRect().top + scrollY - Math.max(96, innerHeight * .23);
 window.scrollTo({top, behavior:reduceMotion ? "instant" : "smooth"});
 }
-let lastWheel = -Infinity, direction = 0, previousDelta = 0;
 section.addEventListener("wheel", e => {
-if (!e.cancelable || e.ctrlKey || e.defaultPrevented) return;
+if (e.ctrlKey || e.defaultPrevented) return;
+navigating = false;
 const delta = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
 if (!delta) return;
 const now = performance.now();
-const dir = Math.sign(delta);
-if (!pinned()) {
-if (enterDeck(delta * (e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? innerHeight : 1))) {
-e.preventDefault();
-direction = dir;
-lastWheel = now;
-lockUntil = now + 280;
+const scale = e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? innerHeight : 1;
+// Un nuevo pico del trackpad no es otro gesto. Solo se rearma tras una pausa.
+if (now - lastWheel >= QUIET_MS) {
+wheelDistance = 0;
+wheelUsed = now < busyUntil || !!transition;
 }
+lastWheel = now;
+if (wheelUsed) {
+if (e.cancelable) e.preventDefault();
+holdCard();
 return;
 }
-const inertia = dir === direction && now - lastWheel < 110 &&
-(now < lockUntil || Math.abs(delta) < Math.max(8,previousDelta * 1.4));
-lastWheel = now;
-direction = dir;
-previousDelta = Math.abs(delta);
-if (inertia || (transition && now < lockUntil) || stepBy(dir)) e.preventDefault();
-else if (dir > 0 && index === last && e.deltaY > 0) {
-e.preventDefault();
-exitDeck(true);
+if (!pinned()) {
+if (e.deltaY && enterDeck(e.deltaY * scale) && e.cancelable) e.preventDefault();
+return;
 }
-else direction = 0;
+if (index === 0 && delta < 0) { releaseCard(); return; }
+if (e.cancelable) e.preventDefault();
+wheelDistance += delta * scale;
+if (Math.abs(wheelDistance) < WHEEL_PX) return;
+wheelUsed = true;
+const dir = Math.sign(wheelDistance);
+if (!stepBy(dir) && dir > 0 && e.deltaY > 0) exitDeck(true);
 }, {passive:false});
-let swipe;
 section.addEventListener("touchstart", e => {
-swipe = e.touches.length === 1 ? {x:e.touches[0].clientX,y:e.touches[0].clientY,done:false} : null;
+if (e.touches.length !== 1) { allowNavigation(); return; }
+navigating = false;
+const finger = e.touches[0];
+swipe = {x:finger.clientX, y:finger.clientY, done:performance.now() < busyUntil || !!transition};
+noteApproach();
 }, {passive:true});
-section.addEventListener("touchmove", e => {
-if (!swipe || !e.cancelable || e.touches.length !== 1) return;
-if (swipe.done) { e.preventDefault(); return; }
-const dx = swipe.x - e.touches[0].clientX, dy = swipe.y - e.touches[0].clientY;
+function handleSwipe(e, finger) {
+if (!swipe || !finger) return;
+if (swipe.done) { if (e.cancelable) e.preventDefault(); return; }
+const dx = swipe.x - finger.clientX, dy = swipe.y - finger.clientY;
 const horizontal = Math.abs(dx) > Math.abs(dy);
 if (!pinned() && (!horizontal || !view.contains(e.target))) {
-if (enterDeck(dy)) { e.preventDefault(); swipe.done = true; }
+if (dy && enterDeck(dy) && e.cancelable) e.preventDefault();
 return;
 }
 const delta = horizontal ? dx : dy;
-const next = index + Math.sign(delta);
-if (!delta || next < 0) return;
-if (next > last) {
-if (horizontal) return;
-e.preventDefault();
-if (dy >= 28) {
-swipe.done = true;
-exitDeck(false);
-}
+if (!delta) return;
+if (index === 0 && delta < 0) {
+if (!horizontal) holdUntil = 0;
 return;
 }
-e.preventDefault();
-if (Math.abs(delta) >= 28) swipe.done = stepBy(Math.sign(delta));
+if (e.cancelable) e.preventDefault();
+if (Math.abs(delta) < SWIPE_PX) return;
+swipe.done = true;
+if (!stepBy(Math.sign(delta)) && !horizontal) exitDeck(false);
+}
+section.addEventListener("touchmove", e => {
+if (e.touches.length === 1) handleSwipe(e, e.touches[0]);
 }, {passive:false});
-// Algunos navegadores entregan un gesto lateral sin un touchmove cancelable.
-section.addEventListener("touchend", e => {
-const start = swipe;
+function finishSwipe() {
+if (swipe?.done) holdCard();
 swipe = null;
-if (!start || start.done || e.touches.length || !view.contains(e.target)) return;
-const end = e.changedTouches[0];
-if (!end) return;
-const dx = start.x - end.clientX, dy = start.y - end.clientY;
-if (Math.abs(dx) >= 28 && Math.abs(dx) > Math.abs(dy)) stepBy(Math.sign(dx));
-}, {passive:true});
-section.addEventListener("touchcancel", () => { swipe = null; }, {passive:true});
+}
+section.addEventListener("touchend", e => {
+if (swipe && !swipe.done && !e.touches.length) handleSwipe(e, e.changedTouches[0]);
+finishSwipe();
+}, {passive:false});
+section.addEventListener("touchcancel", finishSwipe, {passive:true});
+document.addEventListener("click", e => {
+if (e.target.closest?.("a[href],dialog")) allowNavigation();
+}, {capture:true});
 window.addEventListener("keydown", e => {
+if (["Tab","Home","End"].includes(e.key)) { allowNavigation(); return; }
 if (e.defaultPrevented || e.ctrlKey || e.metaKey || e.altKey ||
 e.target.closest?.("a,button,input,select,textarea,dialog,[contenteditable=true]")) return;
 if (!pinned() && (document.activeElement !== view || view.getBoundingClientRect().bottom < 100)) return;
@@ -1168,7 +1272,10 @@ if (window.visualViewport) {
 window.visualViewport.addEventListener("scroll", sync, {passive:true});
 window.visualViewport.addEventListener("resize", resizeDeck, {passive:true});
 }
-document.addEventListener("visibilitychange", sync);
+document.addEventListener("visibilitychange", () => {
+if (document.hidden) releaseCard();
+sync();
+});
 document.addEventListener("chazky-language", () => { formatViews(); resizeDeck(); });
 watchMediaChange(motion, () => { reduceMotion = motion.matches; jumpTo(index); sync(); });
 if (window.ResizeObserver) {
