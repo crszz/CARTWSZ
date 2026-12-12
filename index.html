@@ -898,6 +898,7 @@ let transition = null;
 let frame = 0;
 let visible = false;
 let lockUntil = 0;
+let mobileLockUntil = 0, mobilePinned = false, mobileLastY = 0;
 function scheduleFrame() {
 if (mobileDeck.matches) return;
 if (!frame && !document.hidden && geometry && visible && !reduceMotion)
@@ -952,7 +953,35 @@ visible = !document.hidden && bounds.top < innerHeight + 160 && bounds.bottom > 
 const next = Math.min(last, Math.max(0, Math.round(position / step)));
 if (mobileDeck.matches) {
 outer.toggleAttribute("data-moving", visible);
+const inRun = bounds.top <= 1 && bounds.top >= -last * step - 1;
+const nowT = performance.now();
+const startY = scrollY + bounds.top;
+const goingDown = scrollY >= mobileLastY;
+mobileLastY = scrollY;
+if (!inRun) {                                  // fuera del tramo: comportamiento normal
+mobilePinned = false;
 if (next !== index) jumpTo(next);
+return;
+}
+if (!mobilePinned) {                           // acaba de entrar: arranca en el extremo por donde entró
+mobilePinned = true;
+const entry = goingDown ? 0 : last;
+jumpTo(entry);
+mobileLockUntil = nowT + 450;
+jumpScroll(startY + step * entry);
+return;
+}
+if (nowT < mobileLockUntil) {                  // enfriamiento: absorbe la inercia del gesto anterior
+const want = startY + step * index;
+if (Math.abs(scrollY - want) > 2) jumpScroll(want);
+return;
+}
+if (next !== index) {                          // un gesto = una sola card, sin importar la inercia
+const to = index + Math.sign(next - index);
+jumpTo(to);
+mobileLockUntil = nowT + 600;
+jumpScroll(startY + step * to);
+}
 return;
 }
 if (!visible || reduceMotion) {
@@ -970,6 +999,7 @@ if (next < 0 || next > last) return false;
 const start = scrollY + run.getBoundingClientRect().top;
 // Safari puede notificar la nueva posición de scroll en el siguiente fotograma.
 if (next !== index) goTo(next);
+if (mobileDeck.matches) mobileLockUntil = performance.now() + 600;
 jumpScroll(start + step * next);
 return true;
 }
@@ -1000,6 +1030,7 @@ clearTimeout(wheelTail);
 wheelTail = setTimeout(releaseWheel, 150);
 }
 function exitDeck(fromWheel) {
+mobileLockUntil = 0;
 if (fromWheel) {
 exitStarted = performance.now();
 window.addEventListener("wheel", absorbTail, {capture:true, passive:false});
