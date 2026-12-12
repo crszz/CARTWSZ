@@ -84,6 +84,36 @@ main>#unete{background-image:linear-gradient(to bottom,var(--pasos)),linear-grad
 main>.editorial-band{overflow-x:clip}
 .income-examples,.viral-story{position:relative;isolation:isolate}
 .origin-set[data-ready] .origin-window{touch-action:pan-y pinch-zoom}
+/* Móvil: cada tarjeta se mueve en su propia capa dentro de una única pantalla. */
+#origen [data-mobile-deck] .origin-fade{-webkit-mask-image:none;mask-image:none}
+#origen [data-mobile-deck] .origin-window{overflow:hidden;perspective:none}
+#origen [data-mobile-deck] .origin-track{
+ width:100%;flex:none;display:grid;grid-template:100% / 100%;place-items:center;
+ padding:0;gap:0;transform-style:flat
+}
+#origen [data-mobile-deck] .origin-sheet{
+ grid-area:1/1;transform-style:flat;transform-origin:85% center;
+ transform:translateX(var(--slide-x,0px)) perspective(950px) rotateY(var(--turn,0deg)) translateY(var(--rise,0px));
+ opacity:var(--alpha,1);pointer-events:none
+}
+#origen [data-mobile-deck] .origin-panel{transform-style:flat}
+#origen [data-mobile-deck] .origin-shadow{
+ transform:translate(var(--slide-x,0px),30%) scale(1.25);opacity:var(--glow,0)
+}
+@media(prefers-reduced-motion:no-preference){
+ #origen [data-mobile-deck][data-moving] :is(.origin-sheet,.origin-shadow){
+  transition:transform .55s cubic-bezier(.22,.8,.25,1),opacity .38s ease-out
+ }
+ #origen [data-mobile-deck][data-moving] .origin-panel.is-center{
+  animation:origin-mobile-float 4.8s ease-in-out infinite
+ }
+ @keyframes origin-mobile-float{
+  0%,100%{transform:translateY(0) rotate(0)}
+  25%{transform:translateY(-10px) rotate(-.55deg)}
+  75%{transform:translateY(10px) rotate(.55deg)}
+ }
+}
+.origin-set[data-ready] .origin-window{-webkit-perspective:1200px}.origin-set[data-ready] .origin-track,.origin-set[data-ready] .origin-sheet,.origin-set[data-ready] .origin-panel{-webkit-transform-style:preserve-3d;-webkit-backface-visibility:visible}.origin-set .origin-shadow{will-change:transform,opacity}
 </style>
 <!-- Librerías GSAP (el catálogo CHAZKY_MEDIA y lógica viven al final del body) -->
 </head>
@@ -744,6 +774,7 @@ we()};pageLanguage.localize(re);let dt=!1;new IntersectionObserver(([D],X)=>{D.i
 (function () {
 "use strict";
 const section = document.getElementById("origen");
+const jumpScroll = (top) => { try { window.scrollTo({top, behavior:"instant"}); } catch (_) { window.scrollTo(0, top); } };
 const outer = section.querySelector(".origin-set");
 const view = outer.querySelector(".origin-window");
 const track = outer.querySelector(".origin-track");
@@ -765,6 +796,7 @@ return shadow;
 const last     = cards.length - 1;
 const mid      = Math.floor(cards.length / 2);
 const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+const mobileDeck = window.matchMedia("(pointer:coarse), (max-width:759px) and (hover:none)");
 let reduceMotion = motion.matches;
 const DURATION = 550;
 const lerp = (a, b, t) => a + (b - a) * t;
@@ -773,6 +805,21 @@ const state = { pos: 0 };
 const base  = [];
 let index = 0;
 let geometry;
+// En teléfonos no se desplaza la tira 3D completa ni se espera a requestAnimationFrame.
+function placeMobileCards() {
+const stride = geometry.vw * (geometry.vw < 640 ? .87 : geometry.vw <= 1025 ? .63 : .43);
+wrappers.forEach((sheet,i) => {
+const delta = i - index;
+const side = Math.sign(delta);
+const x = Math.max(-2, Math.min(2,delta)) * stride;
+sheet.style.setProperty("--slide-x", x+"px");
+sheet.style.setProperty("--turn", (side > 0 ? -55 : side < 0 ? 48 : 0)+"deg");
+sheet.style.setProperty("--rise", (side * (i < mid ? -22 : 22))+"px");
+sheet.style.setProperty("--alpha", Math.abs(delta)>1 ? "0" : delta ? ".82" : "1");
+shadows[i].style.setProperty("--slide-x",x+"px");
+shadows[i].style.setProperty("--glow",delta ? "0" : ".85");
+});
+}
 function measure() {
 const vw = view.clientWidth;
 const isMobile = vw < 640;
@@ -791,7 +838,9 @@ for (const sh of shadows) {
 sh.style.width  = w + "px";
 sh.style.height = h + "px";
 sh.style.top    = (vh - h) / 2 + "px";
+if (mobileDeck.matches) sh.style.left = (vw - w) / 2 + "px";
 }
+if (mobileDeck.matches) { placeMobileCards(); return; }
 render();
 }
 function render() {
@@ -840,6 +889,7 @@ let frame = 0;
 let visible = false;
 let lockUntil = 0;
 function scheduleFrame() {
+if (mobileDeck.matches) return;
 if (!frame && !document.hidden && geometry && visible && !reduceMotion)
 frame = requestAnimationFrame(drawFrame);
 }
@@ -858,6 +908,7 @@ ambient(now / 1000);
 scheduleFrame();
 }
 function goTo(i) {
+if (mobileDeck.matches) { jumpTo(i); return; }
 if (reduceMotion || !visible) { jumpTo(i); return; }
 transition = {from:state.pos, start:null};
 lockUntil = performance.now() + 350;
@@ -871,6 +922,7 @@ index = i;
 state.pos = i;
 setActive(i);
 if (!geometry) return;
+if (mobileDeck.matches) { placeMobileCards(); return; }
 render();
 ambient(0);
 }
@@ -881,13 +933,18 @@ step = Math.round(Math.max(245, outer.clientHeight * .58));
 run.style.setProperty("--distance", step * last + "px");
 measure();
 sync();
-if (geometry && reduceMotion) ambient(0);
+if (geometry && reduceMotion && !mobileDeck.matches) ambient(0);
 }
 function sync() {
 const bounds = run.getBoundingClientRect();
 const position = -bounds.top;
 visible = !document.hidden && bounds.top < innerHeight + 160 && bounds.bottom > -160;
 const next = Math.min(last, Math.max(0, Math.round(position / step)));
+if (mobileDeck.matches) {
+outer.toggleAttribute("data-moving", visible && !reduceMotion);
+if (next !== index) jumpTo(next);
+return;
+}
 if (!visible || reduceMotion) {
 if (frame) cancelAnimationFrame(frame);
 frame = 0;
@@ -903,7 +960,7 @@ if (next < 0 || next > last) return false;
 const start = scrollY + run.getBoundingClientRect().top;
 // Safari puede notificar la nueva posición de scroll en el siguiente fotograma.
 if (next !== index) goTo(next);
-window.scrollTo({top:start + step * next, behavior:"instant"});
+jumpScroll(start + step * next);
 return true;
 }
 function pinned() {
@@ -914,7 +971,7 @@ function enterDeck(delta) {
 const top = run.getBoundingClientRect().top;
 const distance = delta > 0 ? top : -top - last * step;
 if (distance <= 1 || distance > Math.abs(delta)) return false;
-window.scrollTo({top:scrollY + Math.sign(delta) * distance, behavior:"instant"});
+jumpScroll(scrollY + Math.sign(delta) * distance);
 sync();
 return true;
 }
@@ -1060,8 +1117,21 @@ function formatViews() { views.textContent = document.documentElement.lang === "
 // No depender de la primera notificación de IntersectionObserver para escuchar el scroll.
 run.dataset.active = "";
 formatViews();
+function setupRenderer() {
+if (frame) cancelAnimationFrame(frame);
+frame = 0;
+transition = null;
+outer.removeAttribute("data-moving");
+outer.toggleAttribute("data-mobile-deck",mobileDeck.matches);
+track.style.removeProperty("transform");
+for (const item of [...wrappers,...cards,...shadows]) {
+for (const prop of ["transform","opacity","visibility","left"]) item.style.removeProperty(prop);
+}
 resizeDeck();
 jumpTo(index);
+}
+setupRenderer();
+(mobileDeck.addEventListener ? mobileDeck.addEventListener("change", setupRenderer) : mobileDeck.addListener(setupRenderer));
 window.addEventListener("scroll", sync, {passive:true});
 window.addEventListener("pageshow", resizeDeck);
 window.addEventListener("resize", resizeDeck, {passive:true});
@@ -1071,8 +1141,11 @@ window.visualViewport.addEventListener("resize", resizeDeck, {passive:true});
 }
 document.addEventListener("visibilitychange", sync);
 document.addEventListener("chazky-language", () => { formatViews(); resizeDeck(); });
-motion.addListener(() => { reduceMotion = motion.matches; jumpTo(index); sync(); });
-if (window.ResizeObserver) new ResizeObserver(resizeDeck).observe(outer);
+const onMotion = () => { reduceMotion = motion.matches; jumpTo(index); sync(); };
+motion.addEventListener ? motion.addEventListener("change", onMotion) : motion.addListener(onMotion);
+if (window.ResizeObserver) { const ro = new ResizeObserver(resizeDeck); ro.observe(outer); ro.observe(view); }
+window.addEventListener("load", () => { resizeDeck(); requestAnimationFrame(resizeDeck); });
+window.addEventListener("orientationchange", () => setTimeout(resizeDeck, 250));
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(resizeDeck);
 })();
 </script>
