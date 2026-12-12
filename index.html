@@ -83,6 +83,7 @@ main>#unete{background-image:linear-gradient(to bottom,var(--pasos)),linear-grad
 .pi-scroll:not(.near) .pi-hint svg{animation-play-state:paused}
 main>.editorial-band{overflow-x:clip}
 .income-examples,.viral-story{position:relative;isolation:isolate}
+.origin-set[data-ready] .origin-window{touch-action:pan-y pinch-zoom}
 </style>
 <!-- Librerías GSAP (el catálogo CHAZKY_MEDIA y lógica viven al final del body) -->
 </head>
@@ -750,7 +751,8 @@ const wrappers = Array.from(track.children);
 const cards = wrappers.map(wrapper => wrapper.querySelector(".origin-panel"));
 const shadowsLayer = outer.querySelector(".origin-shadows");
 const status = outer.querySelector(".origin-status");
-if (!window.gsap || !window.ScrollTrigger) return;
+// Este bloque puede arrancar aunque el paquete de animaciones no esté disponible.
+if (!cards.length || outer.hasAttribute("data-ready")) return;
 outer.dataset.ready = "";
 status.hidden = false;
 const shadows = cards.map((card, i) => {
@@ -762,9 +764,9 @@ return shadow;
 });
 const last     = cards.length - 1;
 const mid      = Math.floor(cards.length / 2);
-gsap.registerPlugin(ScrollTrigger);
-const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-const DURATION = 0.55;
+const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+let reduceMotion = motion.matches;
+const DURATION = 550;
 const lerp = (a, b, t) => a + (b - a) * t;
 const clamp01 = (v) => Math.min(1, Math.max(0, v));
 const state = { pos: 0 };
@@ -779,10 +781,11 @@ const step      = isMobile ? 2   : isTablet ? 6   : 10;
 const rotateIn  = isMobile ? -60 : isTablet ? -80 : -100;
 const rotateOut = isMobile ? 50  : isTablet ? 65  : 80;
 const w    = wrappers[0].offsetWidth;
-const gap  = parseFloat(getComputedStyle(track).gap) || 0;
-const unit = parseFloat(getComputedStyle(wrappers[0]).width) + gap;
+const gap = parseFloat(getComputedStyle(track).columnGap) || 0;
+const unit = (parseFloat(getComputedStyle(wrappers[0]).width) || w) + gap;
 const h = wrappers[0].offsetHeight;
 const vh = view.clientHeight;
+if (!vw || !vh || !w || !h) return;
 geometry = {vw,vh,w,unit,h,step,rotateIn,rotateOut};
 for (const sh of shadows) {
 sh.style.width  = w + "px";
@@ -832,30 +835,44 @@ function setActive(i) {
 status.querySelector("b").textContent = String(i + 1).padStart(2, "0");
 cards.forEach((c, k) => c.classList.toggle("is-center", k === i));
 }
-let animating = false;
+let transition = null;
+let frame = 0;
+let visible = false;
 let lockUntil = 0;
+function scheduleFrame() {
+if (!frame && !document.hidden && geometry && visible && !reduceMotion)
+frame = requestAnimationFrame(drawFrame);
+}
+function drawFrame(now) {
+frame = 0;
+if (document.hidden || !visible || reduceMotion) return;
+if (transition) {
+// Misma curva power3.out y duración. Un gesto nuevo parte del fotograma actual.
+if (transition.start === null) transition.start = now;
+const progress = clamp01((now - transition.start) / DURATION);
+state.pos = lerp(transition.from, index, 1 - Math.pow(1 - progress, 4));
+if (progress === 1) { state.pos = index; transition = null; }
+render();
+}
+ambient(now / 1000);
+scheduleFrame();
+}
 function goTo(i) {
-if (reduceMotion) { jumpTo(i); ambient(0); return; }
-animating = true;
+if (reduceMotion || !visible) { jumpTo(i); return; }
+transition = {from:state.pos, start:null};
 lockUntil = performance.now() + 350;
 index = i;
 setActive(i);
-gsap.to(state, {
-pos: i,
-duration: DURATION,
-ease: "power3.out",
-overwrite: true,
-onUpdate: render,
-onComplete: () => { animating = false; }
-});
+scheduleFrame();
 }
 function jumpTo(i) {
-gsap.killTweensOf(state);
-animating = false;
+transition = null;
 index = i;
 state.pos = i;
 setActive(i);
+if (!geometry) return;
 render();
+ambient(0);
 }
 const run = outer.parentElement;
 let step = 0;
@@ -864,40 +881,35 @@ step = Math.round(Math.max(245, outer.clientHeight * .58));
 run.style.setProperty("--distance", step * last + "px");
 measure();
 sync();
+if (geometry && reduceMotion) ambient(0);
 }
 function sync() {
-const position = -run.getBoundingClientRect().top;
+const bounds = run.getBoundingClientRect();
+const position = -bounds.top;
+visible = !document.hidden && bounds.top < innerHeight + 160 && bounds.bottom > -160;
 const next = Math.min(last, Math.max(0, Math.round(position / step)));
-if (next === index) return;
-if (position < -step || position > (last + 1) * step) jumpTo(next);
-else goTo(next);
+if (!visible || reduceMotion) {
+if (frame) cancelAnimationFrame(frame);
+frame = 0;
+if (next !== index || transition) jumpTo(next);
+return;
+}
+if (next !== index) goTo(next);
+scheduleFrame();
 }
 function stepBy(dir) {
 const next = index + dir;
 if (next < 0 || next > last) return false;
 const start = scrollY + run.getBoundingClientRect().top;
+// Safari puede notificar la nueva posición de scroll en el siguiente fotograma.
+if (next !== index) goTo(next);
 window.scrollTo({top:start + step * next, behavior:"instant"});
-sync();
 return true;
 }
 function pinned() {
 const top = run.getBoundingClientRect().top;
 return top <= 1 && top >= -last * step - 1;
 }
-run.dataset.active = "";
-resizeDeck();
-let observingDeck = false;
-const deckObserver = new IntersectionObserver(([entry]) => {
-if (observingDeck === entry.isIntersecting) return;
-observingDeck = entry.isIntersecting;
-if (observingDeck) window.addEventListener("scroll", sync, {passive:true});
-else window.removeEventListener("scroll", sync);
-sync();
-}, {rootMargin:"100% 0px"});
-deckObserver.observe(run);
-window.addEventListener("pageshow", sync);
-window.addEventListener("resize", resizeDeck, {passive:true});
-document.addEventListener("chazky-language", resizeDeck);
 function enterDeck(delta) {
 const top = run.getBoundingClientRect().top;
 const distance = delta > 0 ? top : -top - last * step;
@@ -951,7 +963,7 @@ const inertia = dir === direction && now - lastWheel < 110 &&
 lastWheel = now;
 direction = dir;
 previousDelta = Math.abs(delta);
-if (inertia || (animating && now < lockUntil) || stepBy(dir)) e.preventDefault();
+if (inertia || (transition && now < lockUntil) || stepBy(dir)) e.preventDefault();
 else if (dir > 0 && index === last && e.deltaY > 0) {
 e.preventDefault();
 exitDeck(true);
@@ -1006,8 +1018,8 @@ window.addEventListener("pointermove", (e) => {
 mouse.x = (e.clientX / window.innerWidth)  * 2 - 1;
 mouse.y = (e.clientY / window.innerHeight) * 2 - 1;
 }, { passive: true });
-const AMBIENT = reduceMotion ? 0 : 1;
 function ambient(time) {
+const AMBIENT = reduceMotion ? 0 : 1;
 mouse.sx += (mouse.x - mouse.sx) * 0.06;
 mouse.sy += (mouse.y - mouse.sy) * 0.06;
 for (let i = 0; i < shadows.length; i++) {
@@ -1032,28 +1044,25 @@ shadows[i].style.transform =
 `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) rotate(${tilt.toFixed(2)}deg) scale(${(b.sx * depth).toFixed(3)}, ${(b.sy * depth).toFixed(3)})`;
 }
 }
-let visible = false;
-function runAmbient() {
-gsap.ticker.remove(ambient);
-if (visible && !document.hidden && !reduceMotion) gsap.ticker.add(ambient);
-else if (reduceMotion) ambient(0);
-}
-const observer = new IntersectionObserver(([entry]) => {
-visible = entry.isIntersecting;
-runAmbient();
-}, {rootMargin:"160px"});
-observer.observe(outer);
-document.addEventListener("visibilitychange", runAmbient);
 const views = cards[0].querySelector(".origin-figure");
 function formatViews() { views.textContent = document.documentElement.lang === "en" ? "1,000" : "1.000"; }
-document.addEventListener("chazky-language", formatViews);
+// No depender de la primera notificación de IntersectionObserver para escuchar el scroll.
+run.dataset.active = "";
 formatViews();
+resizeDeck();
 jumpTo(index);
-ambient(0);
-ScrollTrigger.addEventListener("refresh", measure);
-if (document.fonts && document.fonts.ready) {
-document.fonts.ready.then(measure);
+window.addEventListener("scroll", sync, {passive:true});
+window.addEventListener("pageshow", resizeDeck);
+window.addEventListener("resize", resizeDeck, {passive:true});
+if (window.visualViewport) {
+window.visualViewport.addEventListener("scroll", sync, {passive:true});
+window.visualViewport.addEventListener("resize", resizeDeck, {passive:true});
 }
+document.addEventListener("visibilitychange", sync);
+document.addEventListener("chazky-language", () => { formatViews(); resizeDeck(); });
+motion.addListener(() => { reduceMotion = motion.matches; jumpTo(index); sync(); });
+if (window.ResizeObserver) new ResizeObserver(resizeDeck).observe(outer);
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(resizeDeck);
 })();
 </script>
 <button id="preview-pill" type="button" hidden aria-haspopup="dialog" aria-controls="hero-preview" aria-label="Participa"><svg viewBox="0 -2 111 23" aria-hidden="true" focusable="false" shape-rendering="crispEdges">
