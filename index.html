@@ -100,10 +100,20 @@ main>.editorial-band{overflow-x:clip}
 #origen [data-mobile-deck] .origin-shadow{
  transform:translate(var(--slide-x,0px),30%) scale(1.25);opacity:var(--glow,0)
 }
-@media(prefers-reduced-motion:no-preference){
- #origen [data-mobile-deck][data-moving] :is(.origin-sheet,.origin-shadow){
+/* La transición entre cards se mantiene siempre (con "Reducir movimiento" también),
+   porque es el cambio de card en sí; solo la flotación continua respeta esa opción. */
+#origen [data-mobile-deck][data-moving] :is(.origin-sheet,.origin-shadow){
   transition:transform .55s cubic-bezier(.22,.8,.25,1),opacity .38s ease-out
+}
+@media(prefers-reduced-motion:reduce){
+ /* Excepción a la regla global *{transition-duration:.01ms!important}: el cambio de card debe verse */
+ #origen [data-mobile-deck][data-moving] :is(.origin-sheet,.origin-shadow){
+  transition-property:transform,opacity!important;
+  transition-duration:.55s,.38s!important;
+  transition-timing-function:cubic-bezier(.22,.8,.25,1),ease-out!important
  }
+}
+@media(prefers-reduced-motion:no-preference){
  #origen [data-mobile-deck][data-moving] .origin-panel.is-center{
   animation:origin-mobile-float 4.8s ease-in-out infinite
  }
@@ -941,7 +951,7 @@ const position = -bounds.top;
 visible = !document.hidden && bounds.top < innerHeight + 160 && bounds.bottom > -160;
 const next = Math.min(last, Math.max(0, Math.round(position / step)));
 if (mobileDeck.matches) {
-outer.toggleAttribute("data-moving", visible && !reduceMotion);
+outer.toggleAttribute("data-moving", visible);
 if (next !== index) jumpTo(next);
 return;
 }
